@@ -3,6 +3,7 @@
  * Jede Allianz gehört zu einer Ecke der Karte, dort steht ihre Festung.
  */
 
+import { StatIcon } from "@/components/stat-icon"
 import { useLanguage } from "@/i18n/language-provider"
 import type { Messages } from "@/i18n/de"
 import type { ScenarioMeta } from "@/lib/conquest/editor"
@@ -56,7 +57,8 @@ export function AllianceSettings({
                 style={{ background: allianceStyles[slot].fill }}
               />
               <span className="flex-1">{text.corners[slot]}</span>
-              <span className="tabular-nums">
+              <span className="flex items-center gap-1 tabular-nums">
+                <StatIcon name="towers" className="size-3.5" />
                 {text.towers(towers[slot], number.format(towers[slot]))}
               </span>
             </div>

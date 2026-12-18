@@ -1,10 +1,4 @@
-import {
-  Calculator,
-  Database,
-  ShieldCheck,
-  ShieldAlert,
-  Sparkles,
-} from "lucide-react"
+import { Calculator, Database } from "lucide-react"
 import { Link, Navigate, NavLink, useNavigate, useParams } from "react-router"
 
 import { cn } from "@workspace/ui/lib/utils"
@@ -14,7 +8,7 @@ import {
   LevelRangeFields,
   UpgradeSummary,
 } from "@/components/upgrade-calculator"
-import { WikiIcon } from "@/components/wiki-icon"
+import { StatIcon } from "@/components/stat-icon"
 import { WikiSource } from "@/components/wiki-source"
 import rawUpgrades from "@/data/upgrades.json"
 import rawData from "@/data/wiki.json"
@@ -275,12 +269,12 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
                   className="flex justify-between gap-4 border-b border-line/60 pb-2 last:border-0 last:pb-0"
                 >
                   <dt className="flex items-center gap-2 text-ink-muted">
-                    <WikiIcon name={stat.key} reserve />
+                    <StatIcon name={stat.key} reserve />
                     {t.wiki.stats[stat.key] ?? stat.key}
                   </dt>
                   <dd className="flex items-center justify-end gap-1.5 text-right font-medium text-ink">
                     {(stat.key === "damage" || stat.key === "type") && (
-                      <WikiIcon name={stat.value} />
+                      <StatIcon name={stat.value} />
                     )}
                     {statValue(stat.key, stat.value)}
                   </dd>
@@ -294,7 +288,7 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
             <section className="panel-card flex flex-col gap-5 p-6">
               <TypedList
                 title={t.wiki.resistances}
-                icon={ShieldCheck}
+                icon="resistances"
                 items={tower.resistances}
                 type={type}
                 value={value}
@@ -302,7 +296,7 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
               />
               <TypedList
                 title={t.wiki.weaknesses}
-                icon={ShieldAlert}
+                icon="weaknesses"
                 items={tower.weaknesses}
                 type={type}
                 value={value}
@@ -310,7 +304,7 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
               />
               <TypedList
                 title={t.wiki.perks}
-                icon={Sparkles}
+                icon="perks"
                 items={tower.perks}
                 type={type}
                 value={value}
@@ -356,7 +350,7 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
                       )}
                     >
                       <span className="inline-flex items-center gap-1.5">
-                        <WikiIcon
+                        <StatIcon
                           name={columnKey(column)}
                           className="size-3.5"
                         />
@@ -492,14 +486,15 @@ function CostCard({
 
 function TypedList({
   title,
-  icon: Icon,
+  icon,
   items,
   type,
   value,
   empty,
 }: {
   title: string
-  icon: typeof ShieldCheck
+  /** Schlüssel für StatIcon, z. B. "resistances" */
+  icon: string
   items: TypedValue[]
   type: (key: string) => string
   value: (text: string) => string
@@ -508,7 +503,7 @@ function TypedList({
   return (
     <div>
       <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
-        <Icon aria-hidden="true" className="size-4 text-gold-500" />
+        <StatIcon name={icon} />
         {title}
       </h3>
       {items.length === 0 ? (
@@ -518,7 +513,7 @@ function TypedList({
           {items.map((item, index) => (
             <li key={index} className="flex justify-between gap-4">
               <span className="flex items-center gap-2 text-ink-muted">
-                <WikiIcon name={item.type} reserve />
+                <StatIcon name={item.type} reserve />
                 {type(item.type)}
               </span>
               <span className="font-medium text-ink tabular-nums">

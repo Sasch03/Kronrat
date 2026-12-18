@@ -2,12 +2,12 @@
  * Bausteine des Upgrade-Rechners, die Rechner-Seite und Wiki gemeinsam nutzen.
  */
 
-import { AlertTriangle, Clock, Coins, Gem, Sparkles } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { AlertTriangle } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
 import { SelectField } from "@/components/select-field"
+import { StatIcon } from "@/components/stat-icon"
 import { useLanguage } from "@/i18n/language-provider"
 import type { LevelRange } from "@/lib/upgrade-selection"
 import {
@@ -21,11 +21,12 @@ import {
   type UpgradeItem,
 } from "@/lib/upgrades"
 
-const currencyIcons: Record<Currency, LucideIcon> = {
-  gold: Coins,
-  pearls: Sparkles,
-  gems: Gem,
-  unknown: Coins,
+/** Symbol je Währung; unbekannte Währung = allgemeine Kosten */
+const currencyIcons: Record<Currency, string> = {
+  gold: "gold",
+  pearls: "pearls",
+  gems: "gems",
+  unknown: "cost",
 }
 
 function useFormat() {
@@ -131,12 +132,11 @@ export function UpgradeSummary({
           ) : (
             <ul className="mt-2 flex flex-col gap-2">
               {costs.map(([currency, amount]) => {
-                const CurrencyIcon = currencyIcons[currency]
                 return (
                   <li key={currency} className="flex items-start gap-3">
-                    <CurrencyIcon
-                      aria-hidden="true"
-                      className="mt-1.5 size-6 shrink-0 text-gold-500"
+                    <StatIcon
+                      name={currencyIcons[currency]}
+                      className="mt-1.5 size-6"
                     />
                     <span className="flex min-w-0 flex-col">
                       <span className={big}>
@@ -161,10 +161,7 @@ export function UpgradeSummary({
             {t.upgrades.time}
           </h3>
           <p className="mt-2 flex items-center gap-3">
-            <Clock
-              aria-hidden="true"
-              className="size-6 shrink-0 text-gold-500"
-            />
+            <StatIcon name="time" className="size-6" />
             <span className={big}>{duration(result.seconds)}</span>
           </p>
         </div>
@@ -208,10 +205,16 @@ export function UpgradeSummary({
                     {t.upgrades.columns.level}
                   </th>
                   <th className="py-2 pr-4 text-right font-medium">
-                    {t.upgrades.columns.cost}
+                    <span className="inline-flex items-center gap-1.5">
+                      <StatIcon name="cost" className="size-3.5" />
+                      {t.upgrades.columns.cost}
+                    </span>
                   </th>
                   <th className="py-2 text-right font-medium">
-                    {t.upgrades.columns.time}
+                    <span className="inline-flex items-center gap-1.5">
+                      <StatIcon name="time" className="size-3.5" />
+                      {t.upgrades.columns.time}
+                    </span>
                   </th>
                 </tr>
               </thead>

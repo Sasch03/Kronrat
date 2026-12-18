@@ -6,6 +6,7 @@
 import { AlertTriangle, MapPin, Swords } from "lucide-react"
 
 import { SelectField } from "@/components/select-field"
+import { StatIcon } from "@/components/stat-icon"
 import { useLanguage } from "@/i18n/language-provider"
 import { columnLabel, formatHex, type Hex } from "@/lib/conquest/hex"
 import { mapNeighbors, type MapLayout } from "@/lib/conquest/map"
@@ -123,18 +124,29 @@ export function TileDetails({
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
           {values.passable ? (
             <>
-              <Value label={text.movementCost} value={values.movementCost} />
-              <Value label={text.points} value={signed.format(values.points)} />
               <Value
+                icon="movementcost"
+                label={text.movementCost}
+                value={values.movementCost}
+              />
+              <Value
+                icon="points"
+                label={text.points}
+                value={signed.format(values.points)}
+              />
+              <Value
+                icon="attack"
                 label={text.attack}
                 value={`× ${factor.format(values.attack ?? 0)}`}
               />
               <Value
+                icon="defense"
                 label={text.defense}
                 value={`× ${factor.format(values.defense ?? 0)}`}
               />
               <div className="col-span-2">
                 <Value
+                  icon="watchtower"
                   label={text.watchtower}
                   value={values.buildable ? text.buildable : text.notBuildable}
                 />
@@ -239,18 +251,22 @@ export function TileDetails({
         {tower && (
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
             <Value
+              icon="territory"
               label={text.territory}
               value={text.tiles(number.format(tower.tilesCovered))}
             />
             <Value
+              icon="towerdefense"
               label={text.towerDefense}
               value={`× ${factor.format(tower.defense)}`}
             />
             <Value
+              icon="vision"
               label={text.vision}
               value={text.tiles(number.format(tower.vision))}
             />
             <Value
+              icon="maxtroops"
               label={text.maxTroops}
               value={number.format(tower.maxTroops)}
             />
@@ -361,15 +377,21 @@ function ClaimInfo({
 }
 
 function Value({
+  icon,
   label,
   value,
 }: {
+  /** Schlüssel für StatIcon */
+  icon: string
   label: string
   value: string | number | null
 }) {
   return (
     <div>
-      <dt className="text-xs text-ink-muted">{label}</dt>
+      <dt className="flex items-center gap-1.5 text-xs text-ink-muted">
+        <StatIcon name={icon} className="size-3.5" />
+        {label}
+      </dt>
       <dd className="font-medium text-ink tabular-nums">{value ?? "–"}</dd>
     </div>
   )

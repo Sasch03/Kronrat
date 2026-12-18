@@ -1,5 +1,10 @@
 /**
- * Farbige Symbole für Schadensarten, Kennwerte und Tabellenspalten im Wiki.
+ * Farbige Symbole für Werte auf der ganzen Seite: Schadensarten und
+ * Kennwerte im Wiki, Währungen und Bauzeit im Rechner, Feldwerte und
+ * Wachtürme im Simulator. Gleiche Bedeutung = gleiches Symbol.
+ *
+ * Bedienelemente (Zoom, Rückgängig, Navigation …) bleiben schwarz-weiß;
+ * die Farben sind den Werten vorbehalten.
  *
  * Die Farben sind eigene, gut unterscheidbare Töne – nicht die Farben aus
  * dem Spiel. Gelb und Hellgrün sind eine Stufe dunkler gewählt, damit sie
@@ -9,27 +14,36 @@
 import {
   Anvil,
   ArrowUpRight,
+  Award,
   BatteryCharging,
   Biohazard,
   Bomb,
   Clock,
+  Columns3,
   Coins,
   Crosshair,
   Droplet,
+  Eye,
   Factory,
   Flag,
   Flame,
+  Footprints,
   Gauge,
+  Gem,
   Gift,
   Hammer,
   Heart,
   HeartPlus,
   HeartPulse,
+  Hexagon,
   Hourglass,
   LockOpen,
   Mountain,
   Rocket,
+  Rows3,
   Shield,
+  ShieldAlert,
+  ShieldCheck,
   Snowflake,
   Sparkle,
   Sparkles,
@@ -37,6 +51,9 @@ import {
   Sword,
   Swords,
   Timer,
+  TowerControl,
+  Trophy,
+  Users,
   WandSparkles,
   Warehouse,
   Waves,
@@ -131,10 +148,37 @@ const icons: Record<string, IconStyle> = {
   wavetime: style(Timer, "blue"),
   attacktime: style(Timer, "rose"),
   maxmorale: style(Flag, "violet"),
+
+  // Überschriften im Wiki-Steckbrief
+  resistances: style(ShieldCheck, "emerald"),
+  weaknesses: style(ShieldAlert, "red"),
+  perks: style(Award, "violet"),
+
+  // Rechner: Währungen und Summen
+  gold: style(Coins, "gold"),
+  pearls: style(Sparkles, "pink"),
+  gems: style(Gem, "violet"),
+  cost: style(Coins, "gold"),
+  time: style(Clock, "slate"),
+
+  // Simulator: Gelände, Wachtürme und Gebiete
+  movementcost: style(Footprints, "slate"),
+  points: style(Trophy, "yellow"),
+  attack: style(Swords, "rose"),
+  defense: style(Shield, "blue"),
+  towerdefense: style(Shield, "blue"),
+  watchtower: style(TowerControl, "slate"),
+  towers: style(TowerControl, "slate"),
+  territory: style(Hexagon, "indigo"),
+  tiles: style(Hexagon, "indigo"),
+  vision: style(Eye, "cyan"),
+  maxtroops: style(Users, "slate"),
+  columns: style(Columns3, "slate"),
+  rows: style(Rows3, "slate"),
 }
 
-/** Symbol zu einem Schlüssel aus dem Wiki, z. B. "poison" oder "Attack Rate" */
-export function wikiIcon(key: string): IconStyle | undefined {
+/** Symbol zu einem Schlüssel, z. B. "poison", "Attack Rate" oder "gold" */
+export function statIcon(key: string): IconStyle | undefined {
   return icons[key.replace(/[^a-z]/gi, "").toLowerCase()]
 }
 
@@ -143,7 +187,7 @@ export function wikiIcon(key: string): IconStyle | undefined {
  * daneben trägt die Bedeutung. Mit `reserve` bleibt ohne Symbol ein
  * gleich breiter Platz, damit Listen bündig bleiben.
  */
-export function WikiIcon({
+export function StatIcon({
   name,
   reserve = false,
   className,
@@ -152,7 +196,7 @@ export function WikiIcon({
   reserve?: boolean
   className?: string
 }) {
-  const found = wikiIcon(name)
+  const found = statIcon(name)
   if (!found) {
     return reserve ? (
       <span aria-hidden="true" className={cn("size-4 shrink-0", className)} />

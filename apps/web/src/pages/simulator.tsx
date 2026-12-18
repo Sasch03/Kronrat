@@ -18,6 +18,7 @@ import { terrainStyles } from "@/components/conquest/terrain-style"
 import { TileDetails } from "@/components/conquest/tile-details"
 import { useScenarioEditor } from "@/components/conquest/use-scenario-editor"
 import { Segmented } from "@/components/segmented"
+import { StatIcon } from "@/components/stat-icon"
 import { useLanguage } from "@/i18n/language-provider"
 import {
   brushArea,
@@ -542,16 +543,21 @@ function MapInfo({
         </div>
       </div>
 
-      <ul className="flex flex-col gap-0.5 text-ink-soft">
-        <li>
+      <ul className="flex flex-col gap-1 text-ink-soft">
+        <li className="flex items-center gap-2">
+          <StatIcon name="columns" className="size-3.5" />
           {t.simulator.info.columns(
             columnLabel(0),
             columnLabel(layout.columns - 1),
             layout.columns
           )}
         </li>
-        <li>{t.simulator.info.rows(layout.rows)}</li>
-        <li>
+        <li className="flex items-center gap-2">
+          <StatIcon name="rows" className="size-3.5" />
+          {t.simulator.info.rows(layout.rows)}
+        </li>
+        <li className="flex items-center gap-2">
+          <StatIcon name="tiles" className="size-3.5" />
           {t.simulator.info.tiles(number.format(tileCount))} · {first}–{last}
         </li>
       </ul>

@@ -5,6 +5,7 @@
 
 import { Swords } from "lucide-react"
 
+import { StatIcon } from "@/components/stat-icon"
 import { useLanguage } from "@/i18n/language-provider"
 import { formatHex, type Hex } from "@/lib/conquest/hex"
 import {
@@ -56,10 +57,16 @@ export function TerritorySummary({
                 {text.columns.alliance}
               </th>
               <th scope="col" className="pb-1.5 pl-3 text-right font-normal">
-                {text.columns.tiles}
+                <span className="inline-flex items-center gap-1">
+                  <StatIcon name="tiles" className="size-3.5" />
+                  {text.columns.tiles}
+                </span>
               </th>
               <th scope="col" className="pb-1.5 pl-3 text-right font-normal">
-                {text.columns.points}
+                <span className="inline-flex items-center gap-1">
+                  <StatIcon name="points" className="size-3.5" />
+                  {text.columns.points}
+                </span>
               </th>
             </tr>
           </thead>
