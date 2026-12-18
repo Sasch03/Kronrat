@@ -7,22 +7,24 @@
 import { formatHex, parseHex, type Hex } from "./hex.ts"
 import { CONQUEST_MAP, isOnMap, mapTiles, type MapLayout } from "./map.ts"
 import { isTerrainId, type TerrainId } from "./terrain.ts"
+import {
+  isFeatureId,
+  isWatchtowerLevel,
+  type FeatureId,
+  type WatchtowerLevel,
+} from "./watchtower.ts"
 
-/** Die vier Allianzen einer Eroberung, eine startet in jeder Ecke */
-export type AllianceSlot = 1 | 2 | 3 | 4
+export { featureIds, type FeatureId } from "./watchtower.ts"
 
-/** Rohstoff-Felder laut Wiki-Seite „Conquest Event“ */
-export const featureIds = [
-  "abandoned-mine",
-  "ancient-library",
-  "remote-village",
-  "pearl-mine",
-  "magic-potion",
-] as const
+/**
+ * Die vier Allianzen einer Eroberung. Jede beginnt mit ihrer Festung in
+ * einer Ecke der Karte: 1 oben links, 2 oben rechts, 3 unten links,
+ * 4 unten rechts.
+ */
+export const allianceSlots = [1, 2, 3, 4] as const
+export type AllianceSlot = (typeof allianceSlots)[number]
 
-export type FeatureId = (typeof featureIds)[number]
-
-export type Watchtower = { alliance: AllianceSlot; level: number }
+export type Watchtower = { alliance: AllianceSlot; level: WatchtowerLevel }
 
 export type TileSetup = {
   terrain?: TerrainId
@@ -37,6 +39,8 @@ export type Scenario = {
   layout: MapLayout
   /** Die eigene Allianz, für Wege und Turmplanung */
   ownAlliance: AllianceSlot | null
+  /** Namen der Allianzen 1–4; leer = nur die Ecke anzeigen */
+  allianceNames: [string, string, string, string]
   /** Nur Felder mit Angaben; Schlüssel wie im Spiel, z. B. "AB12" */
   tiles: Record<string, TileSetup>
 }
@@ -44,7 +48,7 @@ export type Scenario = {
 const FORMAT = "rr2-conquest-map"
 const VERSION = 1
 /** Schutz vor unsinnig großen Karten aus fremden Dateien */
-const MAX_SIDE = 200
+const MAX_SIDE = 100
 
 export function createScenario(layout: MapLayout = CONQUEST_MAP): Scenario {
   return {
@@ -53,6 +57,7 @@ export function createScenario(layout: MapLayout = CONQUEST_MAP): Scenario {
     name: "",
     layout,
     ownAlliance: null,
+    allianceNames: ["", "", "", ""],
     tiles: {},
   }
 }
@@ -94,6 +99,35 @@ export function exportScenario(scenario: Scenario): string {
   return JSON.stringify({ ...scenario, tiles }, null, 2)
 }
 
+/** Längster erlaubter Karten- oder Allianzname */
+export const NAME_MAX_LENGTH = 80
+
+/**
+ * Dateiname für den Export, z. B. "rr2-eroberung-dezember-2026-12-18.json".
+ * Ohne Kartennamen wird `fallback` verwendet.
+ */
+export function exportFileName(name: string, fallback: string, date: Date) {
+  const slug = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue")
+      .replace(/ß/g, "ss")
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "") // Akzente: é → e
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40)
+      .replace(/-+$/g, "")
+  const day = [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-")
+  return `rr2-${slug(name) || slug(fallback)}-${day}.json`
+}
+
 export type ImportError =
   "invalid-json" | "wrong-format" | "unsupported-version" | "invalid-layout"
 
@@ -131,8 +165,10 @@ export function importScenario(text: string): ImportResult {
 
   const scenario: Scenario = {
     ...createScenario({ columns: layout.columns, rows: layout.rows }),
-    name: typeof data.name === "string" ? data.name : "",
+    name:
+      typeof data.name === "string" ? data.name.slice(0, NAME_MAX_LENGTH) : "",
     ownAlliance: isAlliance(data.ownAlliance) ? data.ownAlliance : null,
+    allianceNames: readNames(data.allianceNames),
   }
 
   const skipped: string[] = []
@@ -159,21 +195,31 @@ function readTile(raw: unknown): TileSetup | null {
     tile.terrain = raw.terrain
   }
   if (raw.feature !== undefined) {
-    if (!featureIds.includes(raw.feature as FeatureId)) return null
-    tile.feature = raw.feature as FeatureId
+    if (!isFeatureId(raw.feature)) return null
+    tile.feature = raw.feature
   }
   if (raw.watchtower !== undefined) {
     const tower = raw.watchtower
     if (
       !isRecord(tower) ||
       !isAlliance(tower.alliance) ||
-      !isCount(tower.level, 1)
+      !isWatchtowerLevel(tower.level)
     ) {
       return null
     }
     tile.watchtower = { alliance: tower.alliance, level: tower.level }
   }
   return tile
+}
+
+/** Ältere Dateien ohne Allianznamen bekommen leere Namen */
+function readNames(raw: unknown): Scenario["allianceNames"] {
+  const names = Array.isArray(raw) ? raw : []
+  const name = (index: number) =>
+    typeof names[index] === "string"
+      ? (names[index] as string).slice(0, NAME_MAX_LENGTH)
+      : ""
+  return [name(0), name(1), name(2), name(3)]
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

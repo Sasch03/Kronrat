@@ -118,15 +118,41 @@ export const en: Messages = {
   },
   simulator: {
     intro:
-      "The Conquest Event map with every tile and its coordinates. Terrain, buildings, route planning and tower planning will follow step by step.",
+      "The Conquest Event map with every tile and its coordinates. Paint in the terrain and add watchtowers and special tiles – route planning and tower planning will follow.",
     map: {
       label: "Conquest map",
       description: (count) => `Hex map with ${count} tiles`,
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
       fit: "Show the whole map",
-      hint: "Drag to move the map, Ctrl + mouse wheel to zoom, click to select a tile.",
+      hints: {
+        view: "Drag to move the map, Ctrl + mouse wheel to zoom, click to select a tile.",
+        paint:
+          "Press and drag to paint the selected terrain. Move the map with the middle mouse button, the scrollbars or the “View” tool.",
+        fill: "A click fills the connected area of the same terrain – an empty area too, up to its borders.",
+        build:
+          "A click places the selected building. A new tower replaces the old one on that tile. Move the map with the middle mouse button or the “View” tool.",
+      },
     },
+    tools: {
+      label: "Tool",
+      view: "View",
+      paint: "Paint",
+      fill: "Fill",
+      build: "Build",
+      hints: {
+        view: "Move the map and select tiles",
+        paint: "Paint terrain onto tiles",
+        fill: "Fill a connected area with terrain",
+        build: "Place watchtowers and special tiles",
+      },
+    },
+    brush: {
+      label: "Brush",
+      size: (count) => (count === 1 ? "1 tile" : `${count} tiles`),
+    },
+    undo: "Undo (Ctrl+Z)",
+    redo: "Redo (Ctrl+Y)",
     coordinates: "Coordinates",
     on: "On",
     off: "Off",
@@ -135,26 +161,161 @@ export const en: Messages = {
     search: {
       label: "Find tile",
       placeholder: "e.g. AB12",
-      submit: "Show",
+      submit: "Show tile",
       invalid: (first, last) =>
         `This tile isn't on the map. Tiles range from ${first} to ${last}.`,
     },
+    palette: {
+      label: "Selection",
+      terrain: "Terrain",
+      buildings: "Buildings",
+      hint: "Pick a terrain and paint it onto the map. The number shows how many tiles already have it.",
+      groups: {
+        buildable: "Buildable",
+        walkable: "Walkable, not buildable",
+        impassable: "Impassable",
+      },
+      eraser: "Remove terrain",
+    },
+    buildings: {
+      hint: "Pick a building and click a tile. For a watchtower, the light area shows the territory it covers.",
+      watchtower: "Watchtower",
+      alliance: "Alliance",
+      level: "Level",
+      levelValue: (level) => `Level ${level}`,
+      stats: (tiles, defense, troops) =>
+        `Territory ${tiles} tiles · defense × ${defense} · up to ${troops} troops`,
+      features: "Special tiles",
+      remove: "Remove building",
+    },
+    features: {
+      names: {
+        "abandoned-mine": "Abandoned Mine",
+        "ancient-library": "Ancient Library",
+        "remote-village": "Remote Village",
+        "pearl-mine": "Pearl Mine",
+        "magic-potion": "Magic Potion",
+      },
+      effects: {
+        "abandoned-mine": "Boosts stone generation speed.",
+        "ancient-library": "Boosts wisdom generation speed.",
+        "remote-village": "Boosts troop generation speed.",
+        "pearl-mine": "Gives a one-time burst of pearls.",
+        "magic-potion": "Gives a one-time burst of magic potions.",
+      },
+    },
+    alliances: {
+      title: "Alliances",
+      hint: "Each alliance starts with its stronghold in one corner of the map. Name them and mark your own – its towers get a ring.",
+      corners: {
+        1: "Top left",
+        2: "Top right",
+        3: "Bottom left",
+        4: "Bottom right",
+      },
+      namePlaceholder: "Alliance name",
+      nameLabel: (corner) => `Alliance name (${corner})`,
+      own: "Ours",
+      noOwn: "Don't mark any alliance as ours",
+      towers: (count, formatted) =>
+        count === 1 ? "1 tower" : `${formatted} towers`,
+    },
+    terrains: {
+      grassland: "Grassland",
+      "green-hills": "Green Hills",
+      forest: "Forest",
+      swamp: "Swamp",
+      desert: "Desert",
+      "mysterious-shrine": "Mysterious Shrine",
+      boneyard: "Boneyard",
+      "rocky-hills": "Rocky Hills",
+      "dragon-skull": "Dragon Skull",
+      mountains: "Mountains",
+      water: "Water",
+    },
+    file: {
+      title: "File",
+      hint: "Save the map as a file, share it with your alliance or load a map. You can also drop a file here.",
+      name: "Map name",
+      namePlaceholder: "e.g. Conquest December",
+      defaultName: "Conquest map",
+      export: "Export",
+      import: "Import",
+      exported: (file) => `Saved as “${file}”.`,
+      imported: (name, count) => {
+        const tiles =
+          count === 1
+            ? "1 tile"
+            : `${new Intl.NumberFormat("en").format(count)} tiles`
+        return name
+          ? `Loaded “${name}” – ${tiles} with data.`
+          : `Map loaded – ${tiles} with data.`
+      },
+      skipped: (tiles) =>
+        `These tiles were invalid and have been skipped: ${tiles}`,
+      undoHint: "Use “Undo” to bring back the previous map.",
+      errors: {
+        "invalid-json":
+          "The file couldn't be read. Is it a JSON file from this simulator?",
+        "wrong-format": "This isn't a map from this simulator.",
+        "unsupported-version":
+          "This file comes from a newer version of the simulator. Reload the page and try again.",
+        "invalid-layout": "The map size in this file is invalid.",
+        "too-large": "The file is too large for a map (2 MB at most).",
+        "read-failed": "The file couldn't be opened.",
+      },
+    },
     tile: {
       title: "Tile",
-      none: "Click a tile or find it by its coordinate.",
+      none: "Click a tile with the “View” tool or find it by its coordinate.",
       column: "Column",
       row: "Row",
+      terrain: "Terrain",
+      noTerrain: "Not set",
+      movementCost: "Movement cost",
+      points: "Points",
+      attack: "Attack",
+      defense: "Defense",
+      watchtower: "Watchtower",
+      buildable: "can be built here",
+      notBuildable: "can't be built here",
+      impassable: "Impassable – heroes can't enter this tile.",
       neighbors: "Neighbouring tiles",
-      setupSoon:
-        "You'll set terrain, buildings and watchtowers here in one of the next steps.",
+      feature: "Special tile",
+      noFeature: "None",
+      tower: "Watchtower",
+      noTower: "No tower",
+      level: "Level",
+      territory: "Territory",
+      towerDefense: "Tower defense",
+      vision: "Vision range",
+      maxTroops: "Max. troops",
+      tiles: (count) => `${count} tiles`,
+      conflicts: {
+        terrain:
+          "According to the wiki, no watchtower can stand on this terrain. Is the terrain right?",
+        feature:
+          "According to the wiki, no watchtower can stand on special tiles.",
+      },
+      source:
+        "Values from the Royal Revolt 2 Wiki, pages “Conquest Tiles” and “Watchtower” (CC BY-SA).",
     },
     info: {
       title: "Map",
+      progress: (filled, total) => `${filled} of ${total} tiles have terrain`,
+      progressLabel: "Mapping progress",
       columns: (first, last, count) => `${count} columns (${first} to ${last})`,
       rows: (count) => `${count} rows`,
       tiles: (count) => `${count} tiles`,
-      layout:
-        "Every other column (A, C, E …) sits half a tile lower and has one row fewer.",
+      saved:
+        "Saved automatically in this browser. Use export for other devices or your alliance.",
+      conflicts: (count, formatted) =>
+        count === 1
+          ? "1 watchtower stands where, according to the wiki, none can:"
+          : `${formatted} watchtowers stand where, according to the wiki, none can:`,
+      clear: "Clear the whole map",
+      clearConfirm:
+        "Remove terrain, special tiles and watchtowers from every tile? You can bring it back with “Undo” while the page is open.",
     },
   },
   wiki: {

@@ -125,15 +125,41 @@ export const de = {
   },
   simulator: {
     intro:
-      "Die Karte des Eroberungsevents mit allen Feldern und Koordinaten. Gelände, Gebäude, Wegberechnung und Turmplanung kommen Schritt für Schritt dazu.",
+      "Die Karte des Eroberungsevents mit allen Feldern und Koordinaten. Male das Gelände ab und trage Wachtürme und Sonderfelder ein – Wegberechnung und Turmplanung folgen.",
     map: {
       label: "Eroberungskarte",
       description: (count: string) => `Sechseck-Karte mit ${count} Feldern`,
       zoomIn: "Vergrößern",
       zoomOut: "Verkleinern",
       fit: "Ganze Karte zeigen",
-      hint: "Ziehen verschiebt die Karte, Strg + Mausrad zoomt, ein Klick wählt ein Feld.",
+      hints: {
+        view: "Ziehen verschiebt die Karte, Strg + Mausrad zoomt, ein Klick wählt ein Feld.",
+        paint:
+          "Drücken und ziehen malt das gewählte Gelände. Verschieben mit der mittleren Maustaste, den Scrollleisten oder im Werkzeug „Ansehen“.",
+        fill: "Ein Klick füllt die zusammenhängende Fläche mit gleichem Gelände – auch eine leere Fläche bis zu ihren Grenzen.",
+        build:
+          "Ein Klick setzt das gewählte Gebäude. Ein neuer Turm ersetzt den alten auf dem Feld. Verschieben mit der mittleren Maustaste oder im Werkzeug „Ansehen“.",
+      },
     },
+    tools: {
+      label: "Werkzeug",
+      view: "Ansehen",
+      paint: "Malen",
+      fill: "Füllen",
+      build: "Bauen",
+      hints: {
+        view: "Karte verschieben und Felder auswählen",
+        paint: "Gelände auf Felder malen",
+        fill: "Zusammenhängende Fläche mit Gelände füllen",
+        build: "Wachtürme und Sonderfelder setzen",
+      },
+    },
+    brush: {
+      label: "Pinsel",
+      size: (count: number) => (count === 1 ? "1 Feld" : `${count} Felder`),
+    },
+    undo: "Rückgängig (Strg+Z)",
+    redo: "Wiederholen (Strg+Y)",
     coordinates: "Koordinaten",
     on: "An",
     off: "Aus",
@@ -142,27 +168,164 @@ export const de = {
     search: {
       label: "Feld suchen",
       placeholder: "z. B. AB12",
-      submit: "Anzeigen",
+      submit: "Feld anzeigen",
       invalid: (first: string, last: string) =>
         `Dieses Feld gibt es auf der Karte nicht. Die Felder reichen von ${first} bis ${last}.`,
     },
+    palette: {
+      label: "Auswahl",
+      terrain: "Gelände",
+      buildings: "Gebäude",
+      hint: "Wähle ein Gelände und male es auf die Karte. Die Zahl zeigt, wie viele Felder es schon hat.",
+      groups: {
+        buildable: "Bebaubar",
+        walkable: "Begehbar, nicht bebaubar",
+        impassable: "Unpassierbar",
+      },
+      eraser: "Gelände entfernen",
+    },
+    buildings: {
+      hint: "Wähle ein Gebäude und klicke auf ein Feld. Beim Wachturm zeigt die helle Fläche das Gebiet, das er abdeckt.",
+      watchtower: "Wachturm",
+      alliance: "Allianz",
+      level: "Stufe",
+      levelValue: (level: number) => `Stufe ${level}`,
+      stats: (tiles: string, defense: string, troops: string) =>
+        `Gebiet ${tiles} Felder · Verteidigung × ${defense} · bis ${troops} Truppen`,
+      features: "Sonderfelder",
+      remove: "Gebäude entfernen",
+    },
+    /** Eigene Übersetzungen der englischen Wiki-Namen */
+    features: {
+      names: {
+        "abandoned-mine": "Verlassene Mine",
+        "ancient-library": "Alte Bibliothek",
+        "remote-village": "Abgelegenes Dorf",
+        "pearl-mine": "Perlenmine",
+        "magic-potion": "Zaubertrank",
+      },
+      effects: {
+        "abandoned-mine": "Steine werden schneller erzeugt.",
+        "ancient-library": "Weisheit wird schneller erzeugt.",
+        "remote-village": "Truppen werden schneller erzeugt.",
+        "pearl-mine": "Bringt einmalig Perlen.",
+        "magic-potion": "Bringt einmalig Zaubertränke.",
+      },
+    },
+    alliances: {
+      title: "Allianzen",
+      hint: "Jede Allianz startet mit ihrer Festung in einer Ecke der Karte. Gib ihnen Namen und markiere deine eigene – ihre Türme bekommen einen Ring.",
+      corners: {
+        1: "Oben links",
+        2: "Oben rechts",
+        3: "Unten links",
+        4: "Unten rechts",
+      },
+      namePlaceholder: "Name der Allianz",
+      nameLabel: (corner: string) => `Name der Allianz (${corner})`,
+      own: "Eigene",
+      noOwn: "Keine Allianz als eigene markieren",
+      towers: (count: number, formatted: string) =>
+        count === 1 ? "1 Turm" : `${formatted} Türme`,
+    },
+    /** Nur „Wiese“ ist aus dem Spiel bekannt, die übrigen sind eigene Übersetzungen */
+    terrains: {
+      grassland: "Wiese",
+      "green-hills": "Grüne Hügel",
+      forest: "Wald",
+      swamp: "Sumpf",
+      desert: "Wüste",
+      "mysterious-shrine": "Mysteriöser Schrein",
+      boneyard: "Knochenfeld",
+      "rocky-hills": "Felsige Hügel",
+      "dragon-skull": "Drachenschädel",
+      mountains: "Berge",
+      water: "Wasser",
+    },
+    file: {
+      title: "Datei",
+      hint: "Sichere die Karte als Datei, teile sie mit deiner Allianz oder lade eine Karte. Du kannst eine Datei auch hierher ziehen.",
+      name: "Name der Karte",
+      namePlaceholder: "z. B. Eroberung Dezember",
+      defaultName: "Eroberungskarte",
+      export: "Exportieren",
+      import: "Importieren",
+      exported: (file: string) => `Gespeichert als „${file}“.`,
+      imported: (name: string, count: number) => {
+        const tiles =
+          count === 1
+            ? "1 Feld"
+            : `${new Intl.NumberFormat("de").format(count)} Felder`
+        return name
+          ? `„${name}“ geladen – ${tiles} mit Angaben.`
+          : `Karte geladen – ${tiles} mit Angaben.`
+      },
+      skipped: (tiles: string) =>
+        `Diese Felder waren ungültig und wurden übersprungen: ${tiles}`,
+      undoHint: "Mit „Rückgängig“ holst du die vorherige Karte zurück.",
+      errors: {
+        "invalid-json":
+          "Die Datei ließ sich nicht lesen. Ist es eine JSON-Datei aus diesem Simulator?",
+        "wrong-format": "Das ist keine Karte aus diesem Simulator.",
+        "unsupported-version":
+          "Diese Datei stammt aus einer neueren Version des Simulators. Lade die Seite neu und versuche es noch einmal.",
+        "invalid-layout": "Die Kartengröße in der Datei ist ungültig.",
+        "too-large": "Die Datei ist zu groß für eine Karte (höchstens 2 MB).",
+        "read-failed": "Die Datei konnte nicht geöffnet werden.",
+      },
+    },
     tile: {
       title: "Feld",
-      none: "Klicke ein Feld an oder suche es über seine Koordinate.",
+      none: "Klicke im Werkzeug „Ansehen“ ein Feld an oder suche es über seine Koordinate.",
       column: "Spalte",
       row: "Zeile",
+      terrain: "Gelände",
+      noTerrain: "Nicht festgelegt",
+      movementCost: "Bewegungskosten",
+      points: "Punkte",
+      attack: "Angriff",
+      defense: "Verteidigung",
+      watchtower: "Wachturm",
+      buildable: "kann hier gebaut werden",
+      notBuildable: "kann hier nicht gebaut werden",
+      impassable: "Unpassierbar – Helden können das Feld nicht betreten.",
       neighbors: "Nachbarfelder",
-      setupSoon:
-        "Gelände, Gebäude und Wachtürme legst du hier in einem der nächsten Schritte fest.",
+      feature: "Sonderfeld",
+      noFeature: "Keins",
+      tower: "Wachturm",
+      noTower: "Kein Turm",
+      level: "Stufe",
+      territory: "Gebiet",
+      towerDefense: "Turm-Verteidigung",
+      vision: "Sichtweite",
+      maxTroops: "Max. Truppen",
+      tiles: (count: string) => `${count} Felder`,
+      conflicts: {
+        terrain:
+          "Laut Wiki kann auf diesem Gelände kein Wachturm stehen. Stimmt das Gelände?",
+        feature: "Laut Wiki kann auf Sonderfeldern kein Wachturm stehen.",
+      },
+      source:
+        "Werte aus dem Royal Revolt 2 Wiki, Seiten „Conquest Tiles“ und „Watchtower“ (CC BY-SA).",
     },
     info: {
       title: "Karte",
+      progress: (filled: string, total: string) =>
+        `${filled} von ${total} Feldern mit Gelände`,
+      progressLabel: "Fortschritt beim Abmalen",
       columns: (first: string, last: string, count: number) =>
         `${count} Spalten (${first} bis ${last})`,
       rows: (count: number) => `${count} Zeilen`,
       tiles: (count: string) => `${count} Felder`,
-      layout:
-        "Jede zweite Spalte (A, C, E …) liegt ein halbes Feld tiefer und hat eine Zeile weniger.",
+      saved:
+        "Wird automatisch in diesem Browser gespeichert. Für andere Geräte oder deine Allianz nutze den Export.",
+      conflicts: (count: number, formatted: string) =>
+        count === 1
+          ? "1 Wachturm steht, wo laut Wiki keiner stehen kann:"
+          : `${formatted} Wachtürme stehen, wo laut Wiki keine stehen können:`,
+      clear: "Ganze Karte leeren",
+      clearConfirm:
+        "Gelände, Sonderfelder und Wachtürme aller Felder entfernen? Mit „Rückgängig“ lässt sich das zurückholen, solange die Seite offen ist.",
     },
   },
   wiki: {

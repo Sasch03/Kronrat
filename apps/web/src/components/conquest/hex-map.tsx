@@ -1,6 +1,10 @@
 /**
- * Sechseck-Karte des Eroberungsevents: Verschieben per Ziehen, Zoom über
- * Knöpfe oder Strg + Mausrad, Feldauswahl per Klick.
+ * Sechseck-Karte des Eroberungsevents.
+ *
+ * Ansehen: Ziehen verschiebt die Karte, ein Klick wählt ein Feld.
+ * Malen und Bauen: Drücken und Ziehen liefert die überstrichenen Felder;
+ * verschoben wird dann mit der mittleren Maustaste oder den Scrollleisten.
+ * Zoom immer über die Knöpfe oder Strg + Mausrad.
  */
 
 import { Maximize, Minus, Plus } from "lucide-react"
@@ -8,6 +12,7 @@ import {
   memo,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type PointerEvent,
@@ -16,17 +21,31 @@ import {
 import { useLanguage } from "@/i18n/language-provider"
 import {
   formatHex,
+  hexAtPoint,
   hexCenter,
   hexCorners,
-  parseHex,
+  hexLine,
+  sameHex,
   type Hex,
 } from "@/lib/conquest/hex"
 import {
+  isOnMap,
   mapNeighbors,
   mapSize,
   mapTiles,
   type MapLayout,
 } from "@/lib/conquest/map"
+import type { AllianceSlot, FeatureId, Scenario } from "@/lib/conquest/scenario"
+import type { TerrainId } from "@/lib/conquest/terrain"
+import { buildConflict } from "@/lib/conquest/watchtower"
+
+import {
+  allianceStyles,
+  CONFLICT_COLOR,
+  FEATURE_BADGE,
+  featureIcons,
+} from "./building-style"
+import { TERRAIN_STROKE, terrainStyles } from "./terrain-style"
 
 /** Kantenlänge eines Felds in Kartenpunkten; der Zoom skaliert sie */
 const SIZE = 30
@@ -36,21 +55,45 @@ const ZOOM_STEP = 1.25
 /** Ab dieser Strecke in Pixeln gilt ein Klick als Verschieben */
 const DRAG_THRESHOLD = 5
 
+export type DrawHandlers = {
+  /** Felder, die der Pinsel an dieser Stelle trifft – für die Vorschau */
+  preview: (hex: Hex) => Hex[]
+  /** Farbe der Vorschau; null = Radierer */
+  color: string | null
+  /** Vorschau als helle Fläche statt deckend, z. B. für Turmgebiete */
+  area?: boolean
+  onStart: (hex: Hex) => void
+  onDraw: (hexes: Hex[]) => void
+  onEnd: () => void
+}
+
 type HexMapProps = {
   layout: MapLayout
+  tiles: Scenario["tiles"]
   showLabels: boolean
   selected: Hex | null
   onSelect: (hex: Hex) => void
+  /** Gesetzt = Malmodus */
+  draw?: DrawHandlers
+  /** Eigene Allianz: ihre Türme bekommen einen zusätzlichen Ring */
+  ownAlliance: AllianceSlot | null
+  /** Hervorgehobene Fläche, z. B. das Gebiet des gewählten Turms */
+  area?: { hexes: Hex[]; color: string }
 }
 
 export function HexMap({
   layout,
+  tiles,
   showLabels,
   selected,
   onSelect,
+  draw,
+  ownAlliance,
+  area,
 }: HexMapProps) {
   const { t, locale } = useLanguage()
   const viewport = useRef<HTMLDivElement>(null)
+  const svg = useRef<SVGSVGElement>(null)
   const [zoom, setZoom] = useState(1)
   const { width, height } = mapSize(layout, SIZE)
 
@@ -145,37 +188,88 @@ export function HexMap({
   }, [selected])
 
   /* -------------------------------------------------------------- */
-  /* Ziehen zum Verschieben, kurzer Klick wählt ein Feld              */
+  /* Zeiger: Verschieben, Auswählen oder Malen                        */
   /* -------------------------------------------------------------- */
 
-  const drag = useRef<{
+  /** Feld unter dem Zeiger, null außerhalb der Karte */
+  const hexAt = (event: PointerEvent): Hex | null => {
+    const box = svg.current?.getBoundingClientRect()
+    if (!box) return null
+    const scale = box.width / width
+    const hex = hexAtPoint(
+      (event.clientX - box.left) / scale,
+      (event.clientY - box.top) / scale,
+      SIZE
+    )
+    return isOnMap(layout, hex) ? hex : null
+  }
+
+  const pan = useRef<{
     id: number
     x: number
     y: number
     left: number
     top: number
     moved: boolean
+    /** Kurzer Klick ohne Verschieben wählt dieses Feld */
     hex: Hex | null
   }>(null)
+  const stroke = useRef<{ id: number; last: Hex }>(null)
   const [dragging, setDragging] = useState(false)
+  const [hovered, setHovered] = useState<Hex | null>(null)
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return
     const element = event.currentTarget
-    const target = (event.target as Element).closest("[data-hex]")
-    drag.current = {
+    const middle = event.button === 1
+    if (event.button !== 0 && !middle) return
+
+    if (draw && !middle) {
+      const hex = hexAt(event)
+      if (!hex) return
+      element.setPointerCapture(event.pointerId)
+      stroke.current = { id: event.pointerId, last: hex }
+      draw.onStart(hex)
+      draw.onDraw([hex])
+      return
+    }
+
+    if (middle) event.preventDefault()
+    pan.current = {
       id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
       left: element.scrollLeft,
       top: element.scrollTop,
       moved: false,
-      hex: target ? parseHex(target.getAttribute("data-hex") ?? "") : null,
+      hex: middle ? null : hexAt(event),
     }
   }
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const state = drag.current
+    const line = stroke.current
+    if (draw && line && line.id === event.pointerId) {
+      const hex = hexAt(event)
+      if (hex && !sameHex(hex, line.last)) {
+        draw.onDraw(
+          hexLine(line.last, hex)
+            .slice(1)
+            .filter((h) => isOnMap(layout, h))
+        )
+        line.last = hex
+      }
+    }
+
+    if (draw) {
+      const hex = hexAt(event)
+      if (
+        (hex === null) !== (hovered === null) ||
+        (hex && hovered && !sameHex(hex, hovered))
+      ) {
+        setHovered(hex)
+      }
+    }
+
+    const state = pan.current
     if (!state || state.id !== event.pointerId) return
     const dx = event.clientX - state.x
     const dy = event.clientY - state.y
@@ -190,14 +284,20 @@ export function HexMap({
   }
 
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    const state = drag.current
+    if (stroke.current?.id === event.pointerId) {
+      stroke.current = null
+      draw?.onEnd()
+    }
+    const state = pan.current
     if (!state || state.id !== event.pointerId) return
     if (!state.moved && state.hex) onSelect(state.hex)
-    drag.current = null
+    pan.current = null
     setDragging(false)
   }
 
-  const neighbors = selected ? mapNeighbors(layout, selected) : []
+  const neighbors =
+    selected && !draw && !area ? mapNeighbors(layout, selected) : []
+  const preview = draw && hovered ? draw.preview(hovered) : []
   const percent = new Intl.NumberFormat(locale, { style: "percent" })
 
   return (
@@ -211,13 +311,23 @@ export function HexMap({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={() => setHovered(null)}
+        onMouseDown={(event) => {
+          // Mittlere Maustaste: verschieben statt automatisch scrollen
+          if (event.button === 1) event.preventDefault()
+        }}
         data-zoom={zoom}
         className={
           "h-[70vh] min-h-80 touch-none overflow-auto overscroll-contain rounded-xl border-2 border-trim-800 bg-ground select-none focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md clean:border " +
-          (dragging ? "cursor-grabbing" : "cursor-grab")
+          (dragging
+            ? "cursor-grabbing"
+            : draw
+              ? "cursor-crosshair"
+              : "cursor-grab")
         }
       >
         <svg
+          ref={svg}
           role="img"
           aria-label={t.simulator.map.description(
             new Intl.NumberFormat(locale).format(mapTiles(layout).length)
@@ -227,10 +337,26 @@ export function HexMap({
           height={height * zoom}
           className="mx-auto block"
         >
-          <HexGrid layout={layout} showLabels={showLabels} />
+          <HexGrid
+            layout={layout}
+            tiles={tiles}
+            showLabels={showLabels}
+            hover={!draw}
+            ownAlliance={ownAlliance}
+          />
 
-          {/* Auswahl und Nachbarn über dem Raster */}
+          {/* Auswahl, Nachbarn und Pinselvorschau über dem Raster */}
           <g className="pointer-events-none">
+            {!draw &&
+              area?.hexes.map((hex) => (
+                <HexShape
+                  key={formatHex(hex)}
+                  hex={hex}
+                  fill={area.color}
+                  stroke={area.color}
+                  className="[stroke-width:1.5] [fill-opacity:0.22]"
+                />
+              ))}
             {neighbors.map((hex) => (
               <HexShape
                 key={formatHex(hex)}
@@ -238,12 +364,26 @@ export function HexMap({
                 className="fill-gold-400/10 stroke-gold-500/60 [stroke-width:1.5]"
               />
             ))}
-            {selected && (
+            {selected && !draw && (
               <HexShape
                 hex={selected}
                 className="fill-gold-400/25 stroke-gold-400 [stroke-width:3]"
               />
             )}
+            {preview.map((hex) => (
+              <HexShape
+                key={formatHex(hex)}
+                hex={hex}
+                fill={draw?.color ?? undefined}
+                className={
+                  !draw?.color
+                    ? "fill-transparent stroke-white [stroke-width:2] [stroke-dasharray:6_4]"
+                    : draw.area
+                      ? "stroke-white [stroke-width:1.5] [fill-opacity:0.3]"
+                      : "stroke-white [stroke-width:2] [fill-opacity:0.7]"
+                }
+              />
+            ))}
           </g>
         </svg>
       </div>
@@ -292,56 +432,238 @@ function zoomFactor(element: HTMLElement): number {
 }
 
 /* ------------------------------------------------------------------ */
-/* Raster: über 2.000 Felder, wird nur bei Änderung der Karte neu gebaut */
+/* Raster: über 2.000 Felder. Jedes Feld zeichnet sich nur neu, wenn   */
+/* sich sein Gelände oder die Beschriftung ändert.                     */
 /* ------------------------------------------------------------------ */
 
 const corners = hexCorners(SIZE)
 
 const HexGrid = memo(function HexGrid({
   layout,
+  tiles,
   showLabels,
+  hover,
+  ownAlliance,
 }: {
   layout: MapLayout
+  tiles: Scenario["tiles"]
   showLabels: boolean
+  hover: boolean
+  ownAlliance: AllianceSlot | null
 }) {
-  return (
-    <g>
-      {mapTiles(layout).map((hex) => {
-        const label = formatHex(hex)
+  const cells = useMemo(
+    () =>
+      mapTiles(layout).map((hex) => {
         const { x, y } = hexCenter(hex, SIZE)
+        return { label: formatHex(hex), x: round(x), y: round(y) }
+      }),
+    [layout]
+  )
+
+  return (
+    <g className={hover ? "[&>g:hover]:opacity-80" : undefined}>
+      {cells.map((cell) => {
+        const tile = tiles[cell.label]
+        const tower = tile?.watchtower
         return (
-          <g
-            key={label}
-            data-hex={label}
-            transform={`translate(${round(x)} ${round(y)})`}
-            className="group"
-          >
-            <polygon
-              points={corners}
-              className="fill-panel stroke-trim-800 [stroke-width:1.5] transition-colors group-hover:fill-gold-400/15 clean:fill-panel-raised clean:stroke-line"
-            />
-            {showLabels && (
-              <text
-                textAnchor="middle"
-                dominantBaseline="central"
-                className="pointer-events-none fill-ink-muted text-[11px] font-semibold"
-              >
-                {label}
-              </text>
-            )}
-          </g>
+          <HexCell
+            key={cell.label}
+            {...cell}
+            terrain={tile?.terrain}
+            feature={tile?.feature}
+            towerAlliance={tower?.alliance}
+            towerLevel={tower?.level}
+            own={tower !== undefined && tower.alliance === ownAlliance}
+            conflict={tower !== undefined && buildConflict(tile) !== null}
+            showLabel={showLabels}
+          />
         )
       })}
     </g>
   )
 })
 
-function HexShape({ hex, className }: { hex: Hex; className: string }) {
+const HexCell = memo(function HexCell({
+  label,
+  x,
+  y,
+  terrain,
+  feature,
+  towerAlliance,
+  towerLevel,
+  own,
+  conflict,
+  showLabel,
+}: {
+  label: string
+  x: number
+  y: number
+  terrain: TerrainId | undefined
+  feature: FeatureId | undefined
+  towerAlliance: AllianceSlot | undefined
+  towerLevel: number | undefined
+  own: boolean
+  conflict: boolean
+  showLabel: boolean
+}) {
+  const style = terrain ? terrainStyles[terrain] : null
+  const hasTower = towerAlliance !== undefined && towerLevel !== undefined
+  const hasBuilding = hasTower || feature !== undefined
+  // Mit Gebäude rückt die Koordinate nach oben, das Symbol in die Mitte
+  const labelY = hasBuilding ? -15 : 0
+  const symbolY = showLabel ? 7 : 0
+  const both = hasTower && feature !== undefined
+  return (
+    <g data-hex={label} transform={`translate(${x} ${y})`}>
+      {style ? (
+        <polygon
+          points={corners}
+          fill={style.fill}
+          stroke={TERRAIN_STROKE}
+          strokeWidth={1.5}
+        />
+      ) : (
+        <polygon
+          points={corners}
+          className="fill-panel stroke-trim-800 [stroke-width:1.5] clean:fill-panel-raised clean:stroke-line"
+        />
+      )}
+      {showLabel && (
+        <text
+          y={labelY}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill={style?.text}
+          className={
+            "pointer-events-none font-semibold" +
+            (hasBuilding ? " text-[10px]" : " text-[11px]") +
+            (style ? "" : " fill-ink-muted")
+          }
+        >
+          {label}
+        </text>
+      )}
+      {feature && (
+        <FeatureBadge feature={feature} x={both ? 9 : 0} y={symbolY} />
+      )}
+      {hasTower && (
+        <TowerBadge
+          alliance={towerAlliance}
+          level={towerLevel}
+          own={own}
+          conflict={conflict}
+          x={both ? -9 : 0}
+          y={symbolY}
+        />
+      )}
+    </g>
+  )
+})
+
+function FeatureBadge({
+  feature,
+  x,
+  y,
+}: {
+  feature: FeatureId
+  x: number
+  y: number
+}) {
+  const Icon = featureIcons[feature]
+  return (
+    <g transform={`translate(${x} ${y})`} className="pointer-events-none">
+      <rect
+        x={-11}
+        y={-11}
+        width={22}
+        height={22}
+        rx={6}
+        fill={FEATURE_BADGE}
+        fillOpacity={0.85}
+        stroke="#ffffff"
+        strokeWidth={1.5}
+      />
+      <Icon x={-7} y={-7} size={14} color="#ffffff" strokeWidth={2.25} />
+    </g>
+  )
+}
+
+function TowerBadge({
+  alliance,
+  level,
+  own,
+  conflict,
+  x,
+  y,
+}: {
+  alliance: AllianceSlot
+  level: number
+  own: boolean
+  conflict: boolean
+  x: number
+  y: number
+}) {
+  const style = allianceStyles[alliance]
+  return (
+    <g transform={`translate(${x} ${y})`} className="pointer-events-none">
+      {own && (
+        <circle r={15} fill="none" stroke={style.fill} strokeWidth={2.5} />
+      )}
+      <circle
+        r={11}
+        fill={style.fill}
+        stroke={conflict ? CONFLICT_COLOR : "#ffffff"}
+        strokeWidth={2}
+        strokeDasharray={conflict ? "4 3" : undefined}
+      />
+      <text
+        textAnchor="middle"
+        dominantBaseline="central"
+        fill={style.text}
+        className="text-[13px] font-bold"
+      >
+        {level}
+      </text>
+      {conflict && (
+        <g transform="translate(12 -10)">
+          <circle
+            r={6.5}
+            fill={CONFLICT_COLOR}
+            stroke="#ffffff"
+            strokeWidth={1.5}
+          />
+          <text
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#ffffff"
+            className="text-[10px] font-bold"
+          >
+            !
+          </text>
+        </g>
+      )}
+    </g>
+  )
+}
+
+function HexShape({
+  hex,
+  className,
+  fill,
+  stroke,
+}: {
+  hex: Hex
+  className: string
+  fill?: string
+  stroke?: string
+}) {
   const { x, y } = hexCenter(hex, SIZE)
   return (
     <polygon
       points={corners}
       transform={`translate(${round(x)} ${round(y)})`}
+      fill={fill}
+      stroke={stroke}
       className={className}
     />
   )

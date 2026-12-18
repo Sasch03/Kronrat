@@ -98,6 +98,53 @@ export function sameHex(a: Hex, b: Hex): boolean {
   return a.col === b.col && a.row === b.row
 }
 
+/** Alle Felder mit höchstens `radius` Schritten Abstand, ohne Kartenrand */
+export function hexesInRange(center: Hex, radius: number): Hex[] {
+  const { q, r } = toAxial(center)
+  const result: Hex[] = []
+  for (let dq = -radius; dq <= radius; dq++) {
+    const from = Math.max(-radius, -dq - radius)
+    const to = Math.min(radius, -dq + radius)
+    for (let dr = from; dr <= to; dr++) result.push(fromAxial(q + dq, r + dr))
+  }
+  return result
+}
+
+/**
+ * Lückenlose Felderkette von a nach b, beide eingeschlossen. Beim Malen
+ * verhindert sie Lücken, wenn der Zeiger schnell über die Karte fährt.
+ */
+export function hexLine(a: Hex, b: Hex): Hex[] {
+  const steps = distance(a, b)
+  if (steps === 0) return [a]
+  const p = toAxial(a)
+  const s = toAxial(b)
+  // Kleiner Versatz, damit Punkte genau auf einer Kante eindeutig fallen
+  const nudge = 1e-6
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps
+    return roundAxial(
+      p.q + nudge + (s.q - p.q) * t,
+      p.r + nudge + (s.r - p.r) * t
+    )
+  })
+}
+
+/** Gerundetes Feld zu gebrochenen axialen Koordinaten */
+function roundAxial(q: number, r: number): Hex {
+  const s = -q - r
+  let rq = Math.round(q)
+  let rr = Math.round(r)
+  const rs = Math.round(s)
+  const dq = Math.abs(rq - q)
+  const dr = Math.abs(rr - r)
+  const ds = Math.abs(rs - s)
+  if (dq > dr && dq > ds) rq = -rr - rs
+  else if (dr > ds) rr = -rq - rs
+  // „+ 0“ macht aus -0 eine normale 0
+  return fromAxial(rq + 0, rr + 0)
+}
+
 /* ------------------------------------------------------------------ */
 /* Lage auf dem Bildschirm                                             */
 /* ------------------------------------------------------------------ */
@@ -124,4 +171,13 @@ export function hexCorners(size: number): string {
     const y = Math.round(size * Math.sin(angle) * 100) / 100
     return `${x},${y}`
   }).join(" ")
+}
+
+/** Feld unter einem Punkt der Karte (Umkehrung von hexCenter) */
+export function hexAtPoint(x: number, y: number, size: number): Hex {
+  const dx = x - size
+  const dy = y - hexHeight(size)
+  const q = ((2 / 3) * dx) / size
+  const r = ((-1 / 3) * dx + (Math.sqrt(3) / 3) * dy) / size
+  return roundAxial(q, r)
 }

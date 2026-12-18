@@ -1,28 +1,172 @@
-import { Info, MapPin, Search } from "lucide-react"
+import { AlertTriangle, Info, Redo2, Search, Trash2, Undo2 } from "lucide-react"
 import { useEffect, useId, useState, type FormEvent } from "react"
 
-import { HexMap } from "@/components/conquest/hex-map"
+import { AllianceSettings } from "@/components/conquest/alliance-settings"
+import {
+  BuildingPalette,
+  type BuildChoice,
+} from "@/components/conquest/building-palette"
+import {
+  allianceStyles,
+  FEATURE_BADGE,
+} from "@/components/conquest/building-style"
+import { HexMap, type DrawHandlers } from "@/components/conquest/hex-map"
+import { ScenarioFile } from "@/components/conquest/scenario-file"
+import { TerrainPalette } from "@/components/conquest/terrain-palette"
+import { terrainStyles } from "@/components/conquest/terrain-style"
+import { TileDetails } from "@/components/conquest/tile-details"
+import { useScenarioEditor } from "@/components/conquest/use-scenario-editor"
 import { CornerGems, Divider } from "@/components/ornament"
 import { Segmented } from "@/components/segmented"
 import { useLanguage } from "@/i18n/language-provider"
+import {
+  brushArea,
+  brushRadii,
+  buildingSummary,
+  connectedArea,
+  terrainCounts,
+  type BrushRadius,
+} from "@/lib/conquest/editor"
 import { columnLabel, formatHex, parseHex, type Hex } from "@/lib/conquest/hex"
 import {
-  CONQUEST_MAP,
   isOnMap,
   mapBounds,
-  mapNeighbors,
   mapTiles,
+  type MapLayout,
 } from "@/lib/conquest/map"
+import type { TileSetup, Watchtower } from "@/lib/conquest/scenario"
+import type { TerrainId } from "@/lib/conquest/terrain"
+import { getWatchtowerStats } from "@/lib/conquest/watchtower"
 import { getTool } from "@/tools"
 
-const layout = CONQUEST_MAP
 const LABELS_KEY = "conquest-map-labels"
+
+type Tool = "view" | "paint" | "fill" | "build"
+type PaletteKind = "terrain" | "buildings"
+const tools: Tool[] = ["view", "paint", "fill", "build"]
 
 export function Simulator() {
   const { t } = useLanguage()
   const Icon = getTool("simulator").icon
-  const [selected, setSelected] = useState<Hex | null>(null)
+  const [picked, setSelected] = useState<Hex | null>(null)
   const [showLabels, setShowLabels] = useStoredFlag(LABELS_KEY, true)
+
+  const { scenario, dispatch, canUndo, canRedo } = useScenarioEditor()
+  // Die Kartengröße steht in der Datei; geladene Karten bringen ihre mit
+  const layout = scenario.layout
+  // Nach dem Laden einer kleineren Karte kann das gewählte Feld fehlen
+  const selected = picked && isOnMap(layout, picked) ? picked : null
+  const [tool, setTool] = useState<Tool>("view")
+  const [brush, setBrush] = useState<BrushRadius>(0)
+  const [terrain, setTerrain] = useState<TerrainId | null>("grassland")
+  const [build, setBuild] = useState<BuildChoice>("watchtower")
+  const [tower, setTower] = useState<Watchtower>(() => ({
+    alliance: scenario.ownAlliance ?? 1,
+    level: 1,
+  }))
+  // Welche Auswahl in der Seitenleiste steht; Malen/Füllen und Bauen
+  // schalten sie mit um
+  const [palette, setPalette] = useState<PaletteKind>("terrain")
+  const summary = buildingSummary(scenario)
+  const selectedTile = selected
+    ? scenario.tiles[formatHex(selected)]
+    : undefined
+
+  const chooseTool = (next: Tool) => {
+    setTool(next)
+    if (next === "build") setPalette("buildings")
+    else if (next !== "view") setPalette("terrain")
+  }
+
+  const choosePalette = (next: PaletteKind) => {
+    setPalette(next)
+    if (tool === "view") return
+    if (next === "buildings") setTool("build")
+    else if (tool === "build") setTool("paint")
+  }
+
+  const buildChange = (): Partial<TileSetup> =>
+    build === "watchtower"
+      ? { watchtower: { ...tower } }
+      : build === "remove"
+        ? { watchtower: undefined, feature: undefined }
+        : { feature: build }
+
+  const buildDraw: DrawHandlers = {
+    color:
+      build === "watchtower"
+        ? allianceStyles[tower.alliance].fill
+        : build === "remove"
+          ? null
+          : FEATURE_BADGE,
+    // Beim Turm zeigt die Vorschau das Gebiet, das er abdecken würde
+    area: build === "watchtower",
+    preview: (hex) =>
+      build === "watchtower"
+        ? brushArea(layout, hex, getWatchtowerStats(tower.level).territory)
+        : [hex],
+    onStart: (hex) => {
+      dispatch({ type: "stroke-start" })
+      dispatch({ type: "update", hex, change: buildChange() })
+      setSelected(hex)
+    },
+    onDraw: () => {},
+    onEnd: () => dispatch({ type: "stroke-end" }),
+  }
+
+  const draw: DrawHandlers | undefined =
+    tool === "view"
+      ? undefined
+      : tool === "build"
+        ? buildDraw
+        : {
+            color: terrain ? terrainStyles[terrain].fill : null,
+            preview: (hex) =>
+              tool === "fill"
+                ? connectedArea(scenario, hex)
+                : brushArea(layout, hex, brush),
+            onStart: (hex) => {
+              dispatch({ type: "stroke-start" })
+              // Füllen wirkt nur auf das Feld, auf dem der Klick beginnt
+              if (tool === "fill") dispatch({ type: "fill", hex, terrain })
+            },
+            onDraw: (hexes) => {
+              if (tool !== "paint") return
+              dispatch({
+                type: "paint",
+                hexes: hexes.flatMap((hex) => brushArea(layout, hex, brush)),
+                terrain,
+              })
+            },
+            onEnd: () => dispatch({ type: "stroke-end" }),
+          }
+
+  const pickTerrain = (next: TerrainId | null) => {
+    setTerrain(next)
+    if (tool !== "paint" && tool !== "fill") chooseTool("paint")
+  }
+
+  const pickBuild = (next: BuildChoice) => {
+    setBuild(next)
+    if (tool !== "build") chooseTool("build")
+  }
+
+  // Gebiet des gewählten Turms anzeigen
+  const selectedTower = selectedTile?.watchtower
+  const towerArea =
+    selected && selectedTower
+      ? {
+          hexes: brushArea(
+            layout,
+            selected,
+            getWatchtowerStats(selectedTower.level).territory
+          ),
+          color: allianceStyles[selectedTower.alliance].fill,
+        }
+      : undefined
+
+  const brushLabel = (radius: BrushRadius) =>
+    t.simulator.brush.size(1 + 3 * radius * (radius + 1))
 
   return (
     <main className="relative flex-1">
@@ -43,13 +187,67 @@ export function Simulator() {
           </p>
         </header>
 
-        <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_18rem]">
-          {/* Karte */}
-          <section className="panel-card flex min-w-0 flex-col gap-4 p-4 sm:p-6">
+        <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_19rem]">
+          {/* Karte mit Werkzeugen */}
+          {/* Bleibt beim Scrollen der Seitenleiste im Blick */}
+          <section className="panel-card flex min-w-0 flex-col gap-4 p-4 sm:p-6 lg:sticky lg:top-20">
             <CornerGems />
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-medium text-ink-soft">
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Segmented
+                label={t.simulator.tools.label}
+                value={tool}
+                options={tools.map((id) => ({
+                  value: id,
+                  label: t.simulator.tools[id],
+                  title: t.simulator.tools.hints[id],
+                }))}
+                onChange={chooseTool}
+              />
+
+              {tool === "paint" && (
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-ink-soft">
+                    {t.simulator.brush.label}
+                  </span>
+                  <Segmented
+                    label={t.simulator.brush.label}
+                    value={String(brush)}
+                    options={brushRadii.map((radius) => ({
+                      value: String(radius),
+                      label: String(1 + 3 * radius * (radius + 1)),
+                      title: brushLabel(radius),
+                    }))}
+                    onChange={(value) => setBrush(Number(value) as BrushRadius)}
+                  />
+                </div>
+              )}
+
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="knob size-10 disabled:pointer-events-none disabled:opacity-40"
+                  aria-label={t.simulator.undo}
+                  title={t.simulator.undo}
+                  disabled={!canUndo}
+                  onClick={() => dispatch({ type: "undo" })}
+                >
+                  <Undo2 aria-hidden="true" className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  className="knob size-10 disabled:pointer-events-none disabled:opacity-40"
+                  aria-label={t.simulator.redo}
+                  title={t.simulator.redo}
+                  disabled={!canRedo}
+                  onClick={() => dispatch({ type: "redo" })}
+                >
+                  <Redo2 aria-hidden="true" className="size-4" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 sm:ml-auto">
+                <span className="text-sm text-ink-soft">
                   {t.simulator.coordinates}
                 </span>
                 <Segmented
@@ -70,25 +268,110 @@ export function Simulator() {
                   onChange={(value) => setShowLabels(value === "on")}
                 />
               </div>
-              <TileSearch onFound={setSelected} />
             </div>
 
             <HexMap
               layout={layout}
+              tiles={scenario.tiles}
               showLabels={showLabels}
               selected={selected}
               onSelect={setSelected}
+              draw={draw}
+              ownAlliance={scenario.ownAlliance}
+              area={towerArea}
             />
 
-            <p className="text-xs leading-5 text-ink-faint">
-              {t.simulator.map.hint}
-            </p>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <p className="max-w-xl text-xs leading-5 text-ink-faint">
+                {t.simulator.map.hints[tool]}
+              </p>
+              <TileSearch layout={layout} onFound={setSelected} />
+            </div>
           </section>
 
           {/* Seitenleiste */}
           <aside className="flex flex-col gap-6">
-            <TileDetails selected={selected} onSelect={setSelected} />
-            <MapInfo />
+            <section className="panel-card flex flex-col gap-4 p-5">
+              <CornerGems />
+              <Segmented
+                label={t.simulator.palette.label}
+                value={palette}
+                options={[
+                  {
+                    value: "terrain",
+                    label: t.simulator.palette.terrain,
+                    title: t.simulator.palette.terrain,
+                  },
+                  {
+                    value: "buildings",
+                    label: t.simulator.palette.buildings,
+                    title: t.simulator.palette.buildings,
+                  },
+                ]}
+                onChange={choosePalette}
+                className="self-start"
+              />
+              <p className="-mt-1 text-xs leading-5 text-ink-faint">
+                {palette === "terrain"
+                  ? t.simulator.palette.hint
+                  : t.simulator.buildings.hint}
+              </p>
+              {palette === "terrain" ? (
+                <TerrainPalette
+                  active={terrain}
+                  counts={terrainCounts(scenario)}
+                  onPick={pickTerrain}
+                />
+              ) : (
+                <BuildingPalette
+                  choice={build}
+                  tower={tower}
+                  allianceNames={scenario.allianceNames}
+                  summary={summary}
+                  onChoice={pickBuild}
+                  onTower={setTower}
+                />
+              )}
+            </section>
+            <TileDetails
+              layout={layout}
+              selected={selected}
+              tile={selectedTile ?? {}}
+              allianceNames={scenario.allianceNames}
+              onSelect={setSelected}
+              onChange={(change) =>
+                selected && dispatch({ type: "update", hex: selected, change })
+              }
+            />
+            <AllianceSettings
+              names={scenario.allianceNames}
+              ownAlliance={scenario.ownAlliance}
+              towers={summary.towers}
+              onChange={(change) => dispatch({ type: "meta", change })}
+            />
+            <ScenarioFile
+              scenario={scenario}
+              onLoad={(loaded) => dispatch({ type: "load", scenario: loaded })}
+              onRename={(name) => dispatch({ type: "meta", change: { name } })}
+            />
+            <MapInfo
+              layout={layout}
+              filled={
+                Object.values(scenario.tiles).filter((tile) => tile.terrain)
+                  .length
+              }
+              empty={Object.keys(scenario.tiles).length === 0}
+              conflicts={summary.conflicts}
+              onSelect={(hex) => {
+                chooseTool("view")
+                setSelected(hex)
+              }}
+              onClear={() => {
+                if (window.confirm(t.simulator.info.clearConfirm)) {
+                  dispatch({ type: "clear" })
+                }
+              }}
+            />
           </aside>
         </div>
       </section>
@@ -100,7 +383,13 @@ export function Simulator() {
 /* Feldsuche                                                          */
 /* ------------------------------------------------------------------ */
 
-function TileSearch({ onFound }: { onFound: (hex: Hex) => void }) {
+function TileSearch({
+  layout,
+  onFound,
+}: {
+  layout: MapLayout
+  onFound: (hex: Hex) => void
+}) {
   const { t } = useLanguage()
   const id = useId()
   const [text, setText] = useState("")
@@ -121,10 +410,10 @@ function TileSearch({ onFound }: { onFound: (hex: Hex) => void }) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-ink-soft">
-        {t.simulator.search.label}
-      </label>
-      <div className="flex gap-2">
+      <div className="flex items-center gap-2">
+        <label htmlFor={id} className="text-sm text-ink-soft">
+          {t.simulator.search.label}
+        </label>
         <input
           id={id}
           value={text}
@@ -137,11 +426,15 @@ function TileSearch({ onFound }: { onFound: (hex: Hex) => void }) {
           aria-describedby={invalid ? `${id}-error` : undefined}
           autoComplete="off"
           spellCheck={false}
-          className="field w-36 cursor-text pr-3 uppercase placeholder:normal-case"
+          className="field w-32 cursor-text pr-3 uppercase placeholder:normal-case"
         />
-        <button type="submit" className="button-action">
+        <button
+          type="submit"
+          className="knob size-10"
+          aria-label={t.simulator.search.submit}
+          title={t.simulator.search.submit}
+        >
           <Search aria-hidden="true" className="size-4" />
-          {t.simulator.search.submit}
         </button>
       </div>
       {invalid && (
@@ -158,84 +451,58 @@ function TileSearch({ onFound }: { onFound: (hex: Hex) => void }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Seitenleiste                                                       */
+/* Kartenübersicht mit Fortschritt                                    */
 /* ------------------------------------------------------------------ */
 
-function TileDetails({
-  selected,
+function MapInfo({
+  layout,
+  filled,
+  empty,
+  conflicts,
   onSelect,
+  onClear,
 }: {
-  selected: Hex | null
+  layout: MapLayout
+  filled: number
+  empty: boolean
+  /** Türme an Stellen, an denen laut Wiki keiner stehen kann */
+  conflicts: Hex[]
   onSelect: (hex: Hex) => void
+  onClear: () => void
 }) {
-  const { t } = useLanguage()
-
-  return (
-    <section aria-live="polite" className="panel-card flex flex-col gap-4 p-6">
-      <CornerGems />
-      <p className="eyebrow text-trim-500">{t.simulator.tile.title}</p>
-
-      {selected ? (
-        <>
-          <div className="flex items-center gap-3">
-            <MapPin aria-hidden="true" className="size-6 text-gold-500" />
-            <span className="font-display text-3xl font-bold text-gold-400">
-              {formatHex(selected)}
-            </span>
-          </div>
-          <dl className="grid grid-cols-2 gap-3 text-sm">
-            <div>
-              <dt className="text-ink-muted">{t.simulator.tile.column}</dt>
-              <dd className="font-medium text-ink">
-                {columnLabel(selected.col)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-ink-muted">{t.simulator.tile.row}</dt>
-              <dd className="font-medium text-ink">{selected.row + 1}</dd>
-            </div>
-          </dl>
-
-          <div>
-            <h2 className="text-sm text-ink-muted">
-              {t.simulator.tile.neighbors}
-            </h2>
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {mapNeighbors(layout, selected).map((hex) => (
-                <li key={formatHex(hex)}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(hex)}
-                    className="cursor-pointer rounded-full border border-trim-800 bg-panel px-2.5 py-0.5 text-xs font-medium text-ink-soft transition-colors hover:border-trim-700 hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md"
-                  >
-                    {formatHex(hex)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p className="border-t border-line pt-4 text-xs leading-5 text-ink-faint">
-            {t.simulator.tile.setupSoon}
-          </p>
-        </>
-      ) : (
-        <p className="text-sm text-ink-muted">{t.simulator.tile.none}</p>
-      )}
-    </section>
-  )
-}
-
-function MapInfo() {
   const { t, locale } = useLanguage()
   const { first, last } = mapBounds(layout)
-  const count = new Intl.NumberFormat(locale).format(mapTiles(layout).length)
+  const tileCount = mapTiles(layout).length
+  const number = new Intl.NumberFormat(locale)
 
   return (
-    <section className="panel-card flex flex-col gap-3 p-6 text-sm">
+    <section className="panel-card flex flex-col gap-3 p-5 text-sm">
       <CornerGems />
-      <p className="eyebrow text-trim-500">{t.simulator.info.title}</p>
-      <ul className="flex flex-col gap-1 font-medium text-ink">
+      <h2 className="eyebrow text-trim-500">{t.simulator.info.title}</h2>
+
+      <div>
+        <p className="font-medium text-ink">
+          {t.simulator.info.progress(
+            number.format(filled),
+            number.format(tileCount)
+          )}
+        </p>
+        <div
+          role="progressbar"
+          aria-label={t.simulator.info.progressLabel}
+          aria-valuemin={0}
+          aria-valuemax={tileCount}
+          aria-valuenow={filled}
+          className="mt-2 h-2 overflow-hidden rounded-full bg-royal/20 clean:bg-royal"
+        >
+          <div
+            className="h-full rounded-full bg-gold-500 transition-[width]"
+            style={{ width: `${(filled / tileCount) * 100}%` }}
+          />
+        </div>
+      </div>
+
+      <ul className="flex flex-col gap-0.5 text-ink-soft">
         <li>
           {t.simulator.info.columns(
             columnLabel(0),
@@ -245,13 +512,52 @@ function MapInfo() {
         </li>
         <li>{t.simulator.info.rows(layout.rows)}</li>
         <li>
-          {t.simulator.info.tiles(count)} · {first}–{last}
+          {t.simulator.info.tiles(number.format(tileCount))} · {first}–{last}
         </li>
       </ul>
+
+      {conflicts.length > 0 && (
+        <div className="flex flex-col gap-2 rounded-lg border border-red-500/50 bg-red-500/10 p-2.5 text-xs leading-5 text-ink clean:rounded-md">
+          <p className="flex gap-2">
+            <AlertTriangle
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-red-500"
+            />
+            {t.simulator.info.conflicts(
+              conflicts.length,
+              number.format(conflicts.length)
+            )}
+          </p>
+          <ul className="flex flex-wrap gap-1.5">
+            {conflicts.map((hex) => (
+              <li key={formatHex(hex)}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(hex)}
+                  className="cursor-pointer rounded-full border border-red-500/50 bg-panel px-2.5 py-0.5 font-medium text-ink-soft transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md"
+                >
+                  {formatHex(hex)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <p className="flex gap-2 text-xs leading-5 text-ink-faint">
         <Info aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-        {t.simulator.info.layout}
+        {t.simulator.info.saved}
       </p>
+
+      <button
+        type="button"
+        onClick={onClear}
+        disabled={empty}
+        className="inline-flex cursor-pointer items-center gap-2 self-start text-xs text-ink-muted underline decoration-trim-800 underline-offset-2 hover:text-gold-400 disabled:pointer-events-none disabled:opacity-40"
+      >
+        <Trash2 aria-hidden="true" className="size-3.5" />
+        {t.simulator.info.clear}
+      </button>
     </section>
   )
 }

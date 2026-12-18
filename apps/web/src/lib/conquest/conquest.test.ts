@@ -20,6 +20,7 @@ import {
 } from "./map.ts"
 import {
   createScenario,
+  exportFileName,
   exportScenario,
   getTile,
   importScenario,
@@ -223,5 +224,24 @@ describe("Export und Import", () => {
       A1: { terrain: "forest" },
     })
     expect(result.ok && result.skipped).toEqual(["AS46", "B2", "C3", "xyz"])
+  })
+})
+
+describe("Dateiname für den Export", () => {
+  const date = new Date(2026, 11, 8)
+
+  it.each([
+    ["Eroberung Dezember", "rr2-eroberung-dezember-2026-12-08.json"],
+    ["Grüne Ecke – Süd/Ost", "rr2-gruene-ecke-sued-ost-2026-12-08.json"],
+    ["Café Élan", "rr2-cafe-elan-2026-12-08.json"],
+    ["", "rr2-eroberungskarte-2026-12-08.json"],
+    ["!!!", "rr2-eroberungskarte-2026-12-08.json"],
+  ])("%j → %s", (name, expected) => {
+    expect(exportFileName(name, "Eroberungskarte", date)).toBe(expected)
+  })
+
+  it("kürzt lange Namen", () => {
+    const name = exportFileName("a".repeat(100), "x", date)
+    expect(name).toBe(`rr2-${"a".repeat(40)}-2026-12-08.json`)
   })
 })
