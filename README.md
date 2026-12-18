@@ -2,7 +2,7 @@
 
 Rechner, Wiki und Planer für das Handyspiel **Royal Revolt 2** – auf Deutsch und Englisch, im hellen und dunklen Modus.
 
-🌐 **Live:** [sasch03.github.io/rr2-tools](https://sasch03.github.io/rr2-tools/)
+🌐 **Live:** [sasch03.github.io/Kronrat](https://sasch03.github.io/Kronrat/)
 
 > Inoffizielles Fan-Projekt. Nicht mit flaregames verbunden oder von flaregames unterstützt.
 > Royal Revolt 2 und alle zugehörigen Namen gehören ihren jeweiligen Rechteinhabern.
@@ -74,7 +74,7 @@ npm install
 npm run dev
 ```
 
-Die Seite läuft dann unter http://localhost:5173/rr2-tools/.
+Die Seite läuft dann unter http://localhost:5173/Kronrat/.
 
 ## Befehle
 
