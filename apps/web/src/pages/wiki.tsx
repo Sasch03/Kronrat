@@ -14,6 +14,7 @@ import {
   LevelRangeFields,
   UpgradeSummary,
 } from "@/components/upgrade-calculator"
+import { WikiIcon } from "@/components/wiki-icon"
 import { WikiSource } from "@/components/wiki-source"
 import rawUpgrades from "@/data/upgrades.json"
 import rawData from "@/data/wiki.json"
@@ -273,10 +274,14 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
                   key={`${stat.key}-${index}`}
                   className="flex justify-between gap-4 border-b border-line/60 pb-2 last:border-0 last:pb-0"
                 >
-                  <dt className="text-ink-muted">
+                  <dt className="flex items-center gap-2 text-ink-muted">
+                    <WikiIcon name={stat.key} reserve />
                     {t.wiki.stats[stat.key] ?? stat.key}
                   </dt>
-                  <dd className="text-right font-medium text-ink">
+                  <dd className="flex items-center justify-end gap-1.5 text-right font-medium text-ink">
+                    {(stat.key === "damage" || stat.key === "type") && (
+                      <WikiIcon name={stat.value} />
+                    )}
                     {statValue(stat.key, stat.value)}
                   </dd>
                 </div>
@@ -350,7 +355,13 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
                         index === 0 ? "pr-4 pl-2 text-left" : "px-3 text-right"
                       )}
                     >
-                      {t.wiki.columns[columnKey(column)] ?? column}
+                      <span className="inline-flex items-center gap-1.5">
+                        <WikiIcon
+                          name={columnKey(column)}
+                          className="size-3.5"
+                        />
+                        {t.wiki.columns[columnKey(column)] ?? column}
+                      </span>
                     </th>
                   ))}
                 </tr>
@@ -506,7 +517,10 @@ function TypedList({
         <ul className="mt-2 flex flex-col gap-1.5 text-sm">
           {items.map((item, index) => (
             <li key={index} className="flex justify-between gap-4">
-              <span className="text-ink-muted">{type(item.type)}</span>
+              <span className="flex items-center gap-2 text-ink-muted">
+                <WikiIcon name={item.type} reserve />
+                {type(item.type)}
+              </span>
               <span className="font-medium text-ink tabular-nums">
                 {value(item.value)}
               </span>
