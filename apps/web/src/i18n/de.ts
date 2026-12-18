@@ -117,7 +117,7 @@ export const de = {
   },
   simulator: {
     intro:
-      "Die Karte des Eroberungsevents mit allen Feldern und Koordinaten. Male das Gelände ab und trage Wachtürme und Sonderfelder ein – Wegberechnung und Turmplanung folgen.",
+      "Die Karte des Eroberungsevents mit allen Feldern und Koordinaten. Male das Gelände ab, trage Wachtürme und Sonderfelder ein und sieh, welche Allianz welche Felder hält – Wegberechnung und Turmplanung folgen.",
     map: {
       label: "Eroberungskarte",
       description: (count: string) => `Sechseck-Karte mit ${count} Feldern`,
@@ -157,6 +157,8 @@ export const de = {
     off: "Aus",
     showCoordinates: "Koordinaten anzeigen",
     hideCoordinates: "Koordinaten ausblenden",
+    showTerritory: "Gebiete einfärben",
+    hideTerritory: "Gebiete ausblenden",
     search: {
       label: "Feld suchen",
       placeholder: "z. B. AB12",
@@ -219,6 +221,27 @@ export const de = {
       noOwn: "Keine Allianz als eigene markieren",
       towers: (count: number, formatted: string) =>
         count === 1 ? "1 Turm" : `${formatted} Türme`,
+    },
+    territory: {
+      title: "Gebiete",
+      hint: "Jeder Wachturm beansprucht die Felder in seinem Gebiet. Überschneiden sich gegnerische Gebiete, bekommt die höhere Stufe die Felder.",
+      empty:
+        "Noch keine Wachtürme gesetzt. Sobald du Türme baust, steht hier, wie viele Felder und Punkte jede Allianz hält.",
+      columns: { alliance: "Allianz", tiles: "Felder", points: "Punkte" },
+      own: "eigene",
+      unknownPoints: (count: number, formatted: string) =>
+        count === 1
+          ? "1 Feld ohne bekannte Punkte"
+          : `${formatted} Felder ohne bekannte Punkte`,
+      contested: (count: number, formatted: string) =>
+        count === 1
+          ? "1 Feld ist umkämpft:"
+          : `${formatted} Felder sind umkämpft:`,
+      more: (count: string) => `+ ${count} weitere`,
+      contestedHint:
+        "Hier überschneiden sich gleich hohe Türme gegnerischer Allianzen. Im Spiel gewinnt der Turm mit dem kürzesten Countdown – den kennt der Simulator nicht, deshalb zählen diese Felder für niemanden.",
+      pointsHint:
+        "Punkte sind die Summe der Feldpunkte laut Wiki; sie zählen, sobald ein Turm fertig gebaut ist. Für Sonderfelder und Felder ohne Gelände sind keine Punkte bekannt.",
     },
     /** Nur „Wiese“ ist aus dem Spiel bekannt, die übrigen sind eigene Übersetzungen */
     terrains: {
@@ -292,6 +315,14 @@ export const de = {
       vision: "Sichtweite",
       maxTroops: "Max. Truppen",
       tiles: (count: string) => `${count} Felder`,
+      claim: {
+        label: "Gehört zu",
+        none: "keinem Gebiet",
+        /** Danach folgen die Koordinaten der Türme */
+        towers: (level: number, count: number) =>
+          count === 1 ? `Turm Stufe ${level} auf` : `Türme Stufe ${level} auf`,
+        contested: (names: string) => `Umkämpft: ${names}`,
+      },
       conflicts: {
         terrain:
           "Laut Wiki kann auf diesem Gelände kein Wachturm stehen. Stimmt das Gelände?",

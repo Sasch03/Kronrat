@@ -25,6 +25,8 @@ import {
   hexCenter,
   hexCorners,
   hexLine,
+  parseHex,
+  neighbors as hexNeighbors,
   sameHex,
   type Hex,
 } from "@/lib/conquest/hex"
@@ -37,6 +39,7 @@ import {
 } from "@/lib/conquest/map"
 import type { AllianceSlot, FeatureId, Scenario } from "@/lib/conquest/scenario"
 import type { TerrainId } from "@/lib/conquest/terrain"
+import { claimOwner, type Territory } from "@/lib/conquest/territory"
 import { buildConflict } from "@/lib/conquest/watchtower"
 
 import {
@@ -54,6 +57,12 @@ const MAX_ZOOM = 2
 const ZOOM_STEP = 1.25
 /** Ab dieser Strecke in Pixeln gilt ein Klick als Verschieben */
 const DRAG_THRESHOLD = 5
+/** Deckkraft der Allianzfarbe auf Gebietsfeldern; das Gelände bleibt sichtbar */
+const TERRITORY_OPACITY = 0.32
+/** Gebietsgrenzen liegen etwas innerhalb des Felds, damit sich die Grenzen
+ * zweier Allianzen nicht überdecken */
+const BORDER_INSET = 0.86
+const CONTESTED_PATTERN = "conquest-contested"
 
 export type DrawHandlers = {
   /** Felder, die der Pinsel an dieser Stelle trifft – für die Vorschau */
@@ -79,6 +88,8 @@ type HexMapProps = {
   ownAlliance: AllianceSlot | null
   /** Hervorgehobene Fläche, z. B. das Gebiet des gewählten Turms */
   area?: { hexes: Hex[]; color: string }
+  /** Gesetzt = Allianzgebiete einfärben und umranden */
+  territory?: Territory
 }
 
 export function HexMap({
@@ -90,6 +101,7 @@ export function HexMap({
   draw,
   ownAlliance,
   area,
+  territory,
 }: HexMapProps) {
   const { t, locale } = useLanguage()
   const viewport = useRef<HTMLDivElement>(null)
@@ -318,7 +330,7 @@ export function HexMap({
         }}
         data-zoom={zoom}
         className={
-          "h-[70vh] min-h-80 touch-none overflow-auto overscroll-contain rounded-md border border-trim-800 bg-ground select-none focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none" +
+          "h-[70vh] min-h-80 touch-none overflow-auto overscroll-contain rounded-md border border-trim-800 bg-ground select-none focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none " +
           (dragging
             ? "cursor-grabbing"
             : draw
@@ -337,13 +349,42 @@ export function HexMap({
           height={height * zoom}
           className="mx-auto block"
         >
+          <defs>
+            {/* Umkämpfte Felder: rote Schraffur */}
+            <pattern
+              id={CONTESTED_PATTERN}
+              width={10}
+              height={10}
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <rect
+                width={10}
+                height={10}
+                fill={CONFLICT_COLOR}
+                fillOpacity={0.12}
+              />
+              <rect
+                width={4}
+                height={10}
+                fill={CONFLICT_COLOR}
+                fillOpacity={0.5}
+              />
+            </pattern>
+          </defs>
+
           <HexGrid
             layout={layout}
             tiles={tiles}
+            claims={territory?.claims}
             showLabels={showLabels}
             hover={!draw}
             ownAlliance={ownAlliance}
           />
+
+          {territory && (
+            <TerritoryBorders layout={layout} claims={territory.claims} />
+          )}
 
           {/* Auswahl, Nachbarn und Pinselvorschau über dem Raster */}
           <g className="pointer-events-none">
@@ -441,12 +482,15 @@ const corners = hexCorners(SIZE)
 const HexGrid = memo(function HexGrid({
   layout,
   tiles,
+  claims,
   showLabels,
   hover,
   ownAlliance,
 }: {
   layout: MapLayout
   tiles: Scenario["tiles"]
+  /** Fehlt = Gebiete ausgeblendet */
+  claims: Territory["claims"] | undefined
   showLabels: boolean
   hover: boolean
   ownAlliance: AllianceSlot | null
@@ -470,6 +514,7 @@ const HexGrid = memo(function HexGrid({
             key={cell.label}
             {...cell}
             terrain={tile?.terrain}
+            owner={claimOwner(claims?.[cell.label])}
             feature={tile?.feature}
             towerAlliance={tower?.alliance}
             towerLevel={tower?.level}
@@ -488,6 +533,7 @@ const HexCell = memo(function HexCell({
   x,
   y,
   terrain,
+  owner,
   feature,
   towerAlliance,
   towerLevel,
@@ -499,6 +545,8 @@ const HexCell = memo(function HexCell({
   x: number
   y: number
   terrain: TerrainId | undefined
+  /** Gebiet, zu dem das Feld gehört */
+  owner: AllianceSlot | "contested" | null
   feature: FeatureId | undefined
   towerAlliance: AllianceSlot | undefined
   towerLevel: number | undefined
@@ -526,6 +574,17 @@ const HexCell = memo(function HexCell({
         <polygon
           points={corners}
           className="fill-panel-raised stroke-line [stroke-width:1.5]"
+        />
+      )}
+      {owner !== null && (
+        <polygon
+          points={corners}
+          fill={
+            owner === "contested"
+              ? `url(#${CONTESTED_PATTERN})`
+              : allianceStyles[owner].fill
+          }
+          fillOpacity={owner === "contested" ? 1 : TERRITORY_OPACITY}
         />
       )}
       {showLabel && (
@@ -556,6 +615,69 @@ const HexCell = memo(function HexCell({
           y={symbolY}
         />
       )}
+    </g>
+  )
+})
+
+/* ------------------------------------------------------------------ */
+/* Gebietsgrenzen: eine Linie überall dort, wo das Nachbarfeld nicht   */
+/* zur selben Allianz gehört                                           */
+/* ------------------------------------------------------------------ */
+
+/** Ecke i eines Felds relativ zur Mitte, wie in hexCorners */
+function corner(i: number) {
+  const angle = (Math.PI / 3) * (i % 6)
+  return { x: SIZE * Math.cos(angle), y: SIZE * Math.sin(angle) }
+}
+
+const TerritoryBorders = memo(function TerritoryBorders({
+  layout,
+  claims,
+}: {
+  layout: MapLayout
+  claims: Territory["claims"]
+}) {
+  const paths = useMemo(() => {
+    const segments = new Map<AllianceSlot, string[]>()
+    for (const [key, claim] of Object.entries(claims)) {
+      if (claim.status !== "claimed") continue
+      const hex = parseHex(key)
+      if (!hex) continue
+      const center = hexCenter(hex, SIZE)
+      for (const next of hexNeighbors(hex)) {
+        const same =
+          isOnMap(layout, next) &&
+          claimOwner(claims[formatHex(next)]) === claim.alliance
+        if (same) continue
+        // Die Kante zum Nachbarn liegt in seiner Richtung
+        const other = hexCenter(next, SIZE)
+        const degrees =
+          (Math.atan2(other.y - center.y, other.x - center.x) * 180) / Math.PI
+        const edge = ((Math.round((degrees - 30) / 60) % 6) + 6) % 6
+        const a = corner(edge)
+        const b = corner(edge + 1)
+        const list = segments.get(claim.alliance) ?? []
+        list.push(
+          `M${round(center.x + a.x * BORDER_INSET)} ${round(center.y + a.y * BORDER_INSET)}` +
+            `L${round(center.x + b.x * BORDER_INSET)} ${round(center.y + b.y * BORDER_INSET)}`
+        )
+        segments.set(claim.alliance, list)
+      }
+    }
+    return [...segments]
+  }, [layout, claims])
+
+  return (
+    <g className="pointer-events-none" fill="none">
+      {paths.map(([alliance, list]) => (
+        <path
+          key={alliance}
+          d={list.join("")}
+          stroke={allianceStyles[alliance].fill}
+          strokeWidth={3}
+          strokeLinecap="round"
+        />
+      ))}
     </g>
   )
 })

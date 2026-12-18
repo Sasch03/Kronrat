@@ -110,7 +110,7 @@ export const en: Messages = {
   },
   simulator: {
     intro:
-      "The Conquest Event map with every tile and its coordinates. Paint in the terrain and add watchtowers and special tiles – route planning and tower planning will follow.",
+      "The Conquest Event map with every tile and its coordinates. Paint in the terrain, add watchtowers and special tiles and see which alliance holds which tiles – route planning and tower planning will follow.",
     map: {
       label: "Conquest map",
       description: (count) => `Hex map with ${count} tiles`,
@@ -150,6 +150,8 @@ export const en: Messages = {
     off: "Off",
     showCoordinates: "Show coordinates",
     hideCoordinates: "Hide coordinates",
+    showTerritory: "Colour territories",
+    hideTerritory: "Hide territories",
     search: {
       label: "Find tile",
       placeholder: "e.g. AB12",
@@ -211,6 +213,27 @@ export const en: Messages = {
       noOwn: "Don't mark any alliance as ours",
       towers: (count, formatted) =>
         count === 1 ? "1 tower" : `${formatted} towers`,
+    },
+    territory: {
+      title: "Territories",
+      hint: "Every watchtower claims the tiles in its territory. Where opposing territories overlap, the higher level gets the tiles.",
+      empty:
+        "No watchtowers placed yet. Once you build towers, this shows how many tiles and points each alliance holds.",
+      columns: { alliance: "Alliance", tiles: "Tiles", points: "Points" },
+      own: "ours",
+      unknownPoints: (count, formatted) =>
+        count === 1
+          ? "1 tile without known points"
+          : `${formatted} tiles without known points`,
+      contested: (count, formatted) =>
+        count === 1
+          ? "1 tile is contested:"
+          : `${formatted} tiles are contested:`,
+      more: (count) => `+ ${count} more`,
+      contestedHint:
+        "Towers of the same level from opposing alliances overlap here. In the game the tower with the lowest countdown wins – the simulator doesn't know it, so these tiles count for nobody.",
+      pointsHint:
+        "Points are the sum of the tile points from the wiki; they count once a tower has finished building. Special tiles and tiles without terrain have no known points.",
     },
     terrains: {
       grassland: "Grassland",
@@ -283,6 +306,13 @@ export const en: Messages = {
       vision: "Vision range",
       maxTroops: "Max. troops",
       tiles: (count) => `${count} tiles`,
+      claim: {
+        label: "Belongs to",
+        none: "no territory",
+        towers: (level, count) =>
+          count === 1 ? `Level ${level} tower on` : `Level ${level} towers on`,
+        contested: (names) => `Contested: ${names}`,
+      },
       conflicts: {
         terrain:
           "According to the wiki, no watchtower can stand on this terrain. Is the terrain right?",

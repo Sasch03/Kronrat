@@ -1,5 +1,5 @@
 import { AlertTriangle, Info, Redo2, Search, Trash2, Undo2 } from "lucide-react"
-import { useEffect, useId, useState, type FormEvent } from "react"
+import { useEffect, useId, useMemo, useState, type FormEvent } from "react"
 
 import { AllianceSettings } from "@/components/conquest/alliance-settings"
 import {
@@ -13,6 +13,7 @@ import {
 import { HexMap, type DrawHandlers } from "@/components/conquest/hex-map"
 import { ScenarioFile } from "@/components/conquest/scenario-file"
 import { TerrainPalette } from "@/components/conquest/terrain-palette"
+import { TerritorySummary } from "@/components/conquest/territory-summary"
 import { terrainStyles } from "@/components/conquest/terrain-style"
 import { TileDetails } from "@/components/conquest/tile-details"
 import { useScenarioEditor } from "@/components/conquest/use-scenario-editor"
@@ -35,10 +36,12 @@ import {
 } from "@/lib/conquest/map"
 import type { TileSetup, Watchtower } from "@/lib/conquest/scenario"
 import type { TerrainId } from "@/lib/conquest/terrain"
+import { computeTerritory } from "@/lib/conquest/territory"
 import { getWatchtowerStats } from "@/lib/conquest/watchtower"
 import { getTool } from "@/tools"
 
 const LABELS_KEY = "conquest-map-labels"
+const TERRITORY_KEY = "conquest-map-territory"
 
 type Tool = "view" | "paint" | "fill" | "build"
 type PaletteKind = "terrain" | "buildings"
@@ -49,6 +52,7 @@ export function Simulator() {
   const Icon = getTool("simulator").icon
   const [picked, setSelected] = useState<Hex | null>(null)
   const [showLabels, setShowLabels] = useStoredFlag(LABELS_KEY, true)
+  const [showTerritory, setShowTerritory] = useStoredFlag(TERRITORY_KEY, true)
 
   const { scenario, dispatch, canUndo, canRedo } = useScenarioEditor()
   // Die Kartengröße steht in der Datei; geladene Karten bringen ihre mit
@@ -67,6 +71,9 @@ export function Simulator() {
   // schalten sie mit um
   const [palette, setPalette] = useState<PaletteKind>("terrain")
   const summary = buildingSummary(scenario)
+  // Nur neu berechnen, wenn sich die Karte ändert – die Karte zeichnet
+  // dann nur die Felder neu, deren Gebiet sich geändert hat
+  const territory = useMemo(() => computeTerritory(scenario), [scenario])
   const selectedTile = selected
     ? scenario.tiles[formatHex(selected)]
     : undefined
@@ -239,26 +246,20 @@ export function Simulator() {
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 sm:ml-auto">
-                <span className="text-sm text-ink-soft">
-                  {t.simulator.coordinates}
-                </span>
-                <Segmented
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:ml-auto">
+                <ViewToggle
+                  label={t.simulator.territory.title}
+                  value={showTerritory}
+                  showTitle={t.simulator.showTerritory}
+                  hideTitle={t.simulator.hideTerritory}
+                  onChange={setShowTerritory}
+                />
+                <ViewToggle
                   label={t.simulator.coordinates}
-                  value={showLabels ? "on" : "off"}
-                  options={[
-                    {
-                      value: "on",
-                      label: t.simulator.on,
-                      title: t.simulator.showCoordinates,
-                    },
-                    {
-                      value: "off",
-                      label: t.simulator.off,
-                      title: t.simulator.hideCoordinates,
-                    },
-                  ]}
-                  onChange={(value) => setShowLabels(value === "on")}
+                  value={showLabels}
+                  showTitle={t.simulator.showCoordinates}
+                  hideTitle={t.simulator.hideCoordinates}
+                  onChange={setShowLabels}
                 />
               </div>
             </div>
@@ -272,6 +273,7 @@ export function Simulator() {
               draw={draw}
               ownAlliance={scenario.ownAlliance}
               area={towerArea}
+              territory={showTerritory ? territory : undefined}
             />
 
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -329,11 +331,24 @@ export function Simulator() {
               layout={layout}
               selected={selected}
               tile={selectedTile ?? {}}
+              claim={
+                selected ? territory.claims[formatHex(selected)] : undefined
+              }
               allianceNames={scenario.allianceNames}
               onSelect={setSelected}
               onChange={(change) =>
                 selected && dispatch({ type: "update", hex: selected, change })
               }
+            />
+            <TerritorySummary
+              territory={territory}
+              towers={summary.towers}
+              allianceNames={scenario.allianceNames}
+              ownAlliance={scenario.ownAlliance}
+              onSelect={(hex) => {
+                chooseTool("view")
+                setSelected(hex)
+              }}
             />
             <AllianceSettings
               names={scenario.allianceNames}
@@ -368,6 +383,40 @@ export function Simulator() {
         </div>
       </section>
     </main>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* An/Aus-Schalter für die Kartenanzeige                               */
+/* ------------------------------------------------------------------ */
+
+function ViewToggle({
+  label,
+  value,
+  showTitle,
+  hideTitle,
+  onChange,
+}: {
+  label: string
+  value: boolean
+  showTitle: string
+  hideTitle: string
+  onChange: (value: boolean) => void
+}) {
+  const { t } = useLanguage()
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-sm text-ink-soft">{label}</span>
+      <Segmented
+        label={label}
+        value={value ? "on" : "off"}
+        options={[
+          { value: "on", label: t.simulator.on, title: showTitle },
+          { value: "off", label: t.simulator.off, title: hideTitle },
+        ]}
+        onChange={(next) => onChange(next === "on")}
+      />
+    </div>
   )
 }
 

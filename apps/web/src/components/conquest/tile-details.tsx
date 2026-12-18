@@ -3,7 +3,7 @@
  * Spielwerten und Nachbarn.
  */
 
-import { AlertTriangle, MapPin } from "lucide-react"
+import { AlertTriangle, MapPin, Swords } from "lucide-react"
 
 import { SelectField } from "@/components/select-field"
 import { useLanguage } from "@/i18n/language-provider"
@@ -18,6 +18,7 @@ import {
   type TileSetup,
 } from "@/lib/conquest/scenario"
 import { getTerrain, terrains, type TerrainId } from "@/lib/conquest/terrain"
+import type { TileClaim } from "@/lib/conquest/territory"
 import {
   buildConflict,
   getWatchtowerStats,
@@ -35,6 +36,7 @@ export function TileDetails({
   layout,
   selected,
   tile,
+  claim,
   allianceNames,
   onSelect,
   onChange,
@@ -42,6 +44,8 @@ export function TileDetails({
   layout: MapLayout
   selected: Hex | null
   tile: TileSetup
+  /** Gebiet, zu dem das Feld gehört; fehlt = keinem */
+  claim: TileClaim | undefined
   allianceNames: Scenario["allianceNames"]
   onSelect: (hex: Hex) => void
   /** `undefined` entfernt eine Angabe */
@@ -81,6 +85,12 @@ export function TileDetails({
           {selected.row + 1}
         </span>
       </div>
+
+      <ClaimInfo
+        claim={claim}
+        allianceNames={allianceNames}
+        onSelect={onSelect}
+      />
 
       <div className="flex items-end gap-2">
         <span
@@ -269,6 +279,84 @@ export function TileDetails({
         {text.source}
       </p>
     </section>
+  )
+}
+
+/** Zu welchem Gebiet das Feld gehört und welche Türme es halten */
+function ClaimInfo({
+  claim,
+  allianceNames,
+  onSelect,
+}: {
+  claim: TileClaim | undefined
+  allianceNames: Scenario["allianceNames"]
+  onSelect: (hex: Hex) => void
+}) {
+  const { t, locale } = useLanguage()
+  const text = t.simulator.tile.claim
+  const list = new Intl.ListFormat(locale, { type: "conjunction" })
+
+  if (!claim) {
+    return (
+      <p className="text-sm text-ink-muted">
+        {text.label} {text.none}
+      </p>
+    )
+  }
+
+  const towers = claim.towers.map((hex) => (
+    <button
+      key={formatHex(hex)}
+      type="button"
+      onClick={() => onSelect(hex)}
+      className="cursor-pointer font-medium text-ink underline decoration-trim-800 underline-offset-2 hover:text-gold-400"
+    >
+      {formatHex(hex)}
+    </button>
+  ))
+  // Turmkoordinaten als Knöpfe, durch Kommas getrennt
+  const towerList = towers.flatMap((button, index) =>
+    index === 0 ? [button] : [<span key={`sep-${index}`}>, </span>, button]
+  )
+  const contested = claim.status === "contested"
+  return (
+    <div
+      className={
+        "flex gap-2.5 rounded-md border p-2.5 text-sm leading-5 " +
+        (contested
+          ? "border-red-500/50 bg-red-500/10"
+          : "border-trim-800 bg-panel-raised")
+      }
+    >
+      {contested ? (
+        <Swords
+          aria-hidden="true"
+          className="mt-0.5 size-4 shrink-0 text-red-500"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="mt-1 size-3 shrink-0 rounded-full"
+          style={{ background: allianceStyles[claim.alliance].fill }}
+        />
+      )}
+      <div className="min-w-0">
+        <p className="font-medium text-ink">
+          {contested
+            ? text.contested(
+                list.format(
+                  claim.alliances.map((slot) =>
+                    allianceName(allianceNames, slot, t)
+                  )
+                )
+              )
+            : `${text.label} ${allianceName(allianceNames, claim.alliance, t)}`}
+        </p>
+        <p className="text-xs text-ink-muted">
+          {text.towers(claim.level, claim.towers.length)} {towerList}
+        </p>
+      </div>
+    </div>
   )
 }
 

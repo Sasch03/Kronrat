@@ -11,11 +11,11 @@ _English: Kronrat is an unofficial fan site with an upgrade calculator, a quick-
 
 ## Funktionen
 
-| Werkzeug        | Was es kann                                                                                               | Stand     |
-| --------------- | --------------------------------------------------------------------------------------------------------- | --------- |
-| Upgrade-Rechner | Gold und Bauzeit für die Upgrades von Türmen und Gebäuden zwischen zwei Stufen                            | verfügbar |
-| Wiki            | Steckbrief und alle Stufenwerte jedes Turms und Gebäudes zum schnellen Nachschlagen, mit Baukostenrechner | verfügbar |
-| Simulator       | Karte des Eroberungsevents: Gelände abmalen, Wachtürme und Sonderfelder eintragen, Karte als Datei teilen | in Arbeit |
+| Werkzeug        | Was es kann                                                                                                                  | Stand     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Upgrade-Rechner | Gold und Bauzeit für die Upgrades von Türmen und Gebäuden zwischen zwei Stufen                                               | verfügbar |
+| Wiki            | Steckbrief und alle Stufenwerte jedes Turms und Gebäudes zum schnellen Nachschlagen, mit Baukostenrechner                    | verfügbar |
+| Simulator       | Karte des Eroberungsevents: Gelände abmalen, Wachtürme und Sonderfelder eintragen, Gebiete berechnen, Karte als Datei teilen | in Arbeit |
 
 ### Simulator – Stand und Plan
 
@@ -24,13 +24,15 @@ Fertig:
 - Sechseck-Karte mit allen 2.047 Feldern und den Koordinaten aus dem Spiel (A1 bis AS45)
 - Gelände malen, füllen und radieren, mit Rückgängig und Wiederholen
 - Wachtürme (Allianz, Stufe 1–4) und Sonderfelder setzen, mit Gebietsvorschau und Warnung bei unmöglichen Standorten
+- Gebiete berechnen: welche Allianz welches Feld hält, mit Feldern und Punkten pro Allianz. Bei Überschneidungen
+  gewinnt die höhere Turmstufe; gleich hohe Türme gegnerischer Allianzen werden als umkämpft markiert, weil der
+  Countdown, der im Spiel entscheidet, nicht bekannt ist.
 - Automatisches Speichern im Browser sowie Export und Import als JSON-Datei
 
 Geplant:
 
-1. Gebiete berechnen – welche Allianz welches Feld hält
-2. Kürzeste Wege über die Karte
-3. Vorschläge für gute Turmstandorte
+1. Kürzeste Wege über die Karte
+2. Vorschläge für gute Turmstandorte
 
 ## Datenquellen und Lizenzen
 
