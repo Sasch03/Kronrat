@@ -13,6 +13,7 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 
 import { Divider } from "@/components/ornament"
+import { StyleToggle } from "@/components/style-toggle"
 import { useLanguage } from "@/i18n/language-provider"
 import { tools } from "@/tools"
 
@@ -46,13 +47,16 @@ export function NavigationMenu() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="group knob size-11" aria-label={t.nav.open}>
+      <SheetTrigger
+        className="group knob size-11 clean:md:hidden"
+        aria-label={t.nav.open}
+      >
         {rivets.map((position) => (
           <span
             key={position}
             aria-hidden="true"
             className={cn(
-              "absolute size-1 rounded-full bg-knob-edge shadow-inner",
+              "absolute ornament size-1 rounded-full bg-knob-edge shadow-inner",
               position
             )}
           />
@@ -64,7 +68,7 @@ export function NavigationMenu() {
       <SheetContent
         side="left"
         closeLabel={t.nav.close}
-        className="w-80 border-r-2 border-trim-500 bg-panel text-ink shadow-rr-sheet"
+        className="w-80 border-r-2 border-trim-500 bg-panel text-ink shadow-rr-sheet clean:border-r"
       >
         <SheetHeader className="border-b border-trim-800 pb-5">
           <div className="mb-2 flex items-center gap-3">
@@ -73,7 +77,7 @@ export function NavigationMenu() {
             </div>
 
             <div>
-              <SheetTitle className="font-serif text-xl tracking-wide text-gold-400">
+              <SheetTitle className="font-display text-xl text-gold-400">
                 {t.header.brand}
               </SheetTitle>
 
@@ -95,9 +99,9 @@ export function NavigationMenu() {
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-sm transition-colors",
+                  "flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-sm transition-colors clean:rounded-md clean:border clean:px-3 clean:py-2",
                   isActive
-                    ? "border-royal-edge bg-royal font-medium text-on-royal hover:bg-royal-hover"
+                    ? "border-royal-edge bg-royal font-medium text-on-royal hover:bg-royal-hover clean:border-transparent"
                     : "border-transparent text-ink-soft hover:border-trim-900 hover:bg-panel-raised hover:text-gold-400"
                 )
               }
@@ -107,6 +111,11 @@ export function NavigationMenu() {
             </NavLink>
           ))}
         </nav>
+
+        <div className="mt-auto border-t border-trim-800 p-4">
+          <p className="mb-2 text-xs text-ink-faint">{t.style.section}</p>
+          <StyleToggle className="w-full [&>button]:flex-1" />
+        </div>
       </SheetContent>
     </Sheet>
   )

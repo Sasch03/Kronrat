@@ -18,7 +18,7 @@ export function ComingSoon({ tool }: { tool: Tool }) {
           <Icon aria-hidden="true" className="size-8" />
         </div>
 
-        <h1 className="font-serif text-4xl font-bold tracking-wide text-ink sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold text-ink sm:text-5xl">
           {text.title}
         </h1>
 
@@ -27,23 +27,23 @@ export function ComingSoon({ tool }: { tool: Tool }) {
           lineClassName="flex-1"
         />
 
-        <p className="mx-auto max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
+        <p className="mx-auto max-w-xl text-base leading-7 text-ink-muted sm:text-lg clean:mt-4">
           {text.description}
         </p>
 
-        <div className="relative mx-auto mt-12 max-w-md rounded-2xl border-2 border-trim-800 bg-panel-raised/70 px-6 py-8">
+        <div className="relative mx-auto mt-12 max-w-md rounded-2xl border-2 border-trim-800 bg-panel-raised/70 px-6 py-8 clean:rounded-xl clean:border">
           <CornerGems />
           <Hammer
             aria-hidden="true"
             className="mx-auto mb-3 size-6 text-trim-500"
           />
-          <p className="inline-block rounded-full border border-trim-800 bg-panel px-3 py-1 text-xs tracking-[0.18em] text-trim-500 uppercase">
+          <p className="inline-block rounded-full border border-trim-800 bg-panel px-3 py-1 text-xs tracking-[0.18em] text-trim-500 uppercase clean:bg-panel-raised clean:px-2.5 clean:py-0.5 clean:font-medium clean:tracking-normal clean:text-ink-soft clean:normal-case">
             {t.comingSoon.badge}
           </p>
           <p className="mt-2 text-sm text-ink-faint">{t.comingSoon.text}</p>
         </div>
 
-        <Link to="/" className="mt-10 button-royal">
+        <Link to="/" className="mt-10 button-action">
           <ArrowLeft aria-hidden="true" className="size-4" />
           {t.common.backHome}
         </Link>

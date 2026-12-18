@@ -17,7 +17,11 @@ export function Divider({
   return (
     <div
       aria-hidden="true"
-      className={cn("flex items-center justify-center gap-3", className)}
+      className={cn(
+        "flex items-center justify-center gap-3",
+        className,
+        "ornament"
+      )}
     >
       <span
         className={cn(
@@ -52,7 +56,7 @@ export function CornerGems({ className }: { className?: string }) {
           key={position}
           aria-hidden="true"
           className={cn(
-            "absolute size-1.5 rotate-45 bg-trim-700",
+            "absolute ornament size-1.5 rotate-45 bg-trim-700",
             position,
             className
           )}

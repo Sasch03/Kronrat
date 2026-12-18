@@ -12,7 +12,7 @@ export function Home() {
     <main className="relative flex-1 overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-royal/15 blur-[120px]"
+        className="pointer-events-none absolute top-0 left-1/2 ornament h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-royal/15 blur-[120px]"
       />
 
       <section className="relative mx-auto max-w-6xl px-6 py-16 lg:py-24">
@@ -27,11 +27,9 @@ export function Home() {
             <Castle aria-hidden="true" className="size-8" />
           </div>
 
-          <p className="mb-4 text-xs font-semibold tracking-[0.35em] text-trim-500 uppercase">
-            {t.home.eyebrow}
-          </p>
+          <p className="mb-4 eyebrow text-trim-500">{t.home.eyebrow}</p>
 
-          <h1 className="font-serif text-4xl font-bold tracking-wide text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-4xl font-bold text-ink sm:text-5xl lg:text-6xl">
             {t.home.title}
           </h1>
 
@@ -40,7 +38,7 @@ export function Home() {
             lineClassName="flex-1"
           />
 
-          <p className="mx-auto max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
+          <p className="mx-auto max-w-2xl text-base leading-7 text-ink-muted sm:text-lg clean:mt-4">
             {t.home.intro}
           </p>
         </div>

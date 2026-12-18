@@ -30,6 +30,14 @@ export const de = {
     de: "Deutsch",
     en: "Englisch",
   },
+  style: {
+    label: "Stil",
+    royal: "Royal",
+    clean: "Clean",
+    royalTitle: "Royal-Stil: Purpur und Gold",
+    cleanTitle: "Clean-Stil: schlicht und modern",
+    section: "Darstellung",
+  },
   home: {
     eyebrow: "Royal Revolt 2 Tools",
     title: "Willkommen, König",
