@@ -1,0 +1,43 @@
+@import "@workspace/ui/globals.css";
+
+/*
+ * RR2-Farbpalette: dunkles Holz, Bronze und Gold.
+ * Nutzung in Tailwind z. B. als bg-night, border-bronze-700, text-gold-400.
+ */
+@theme {
+  /* Hintergründe – von ganz dunkel bis Karten-Flächen */
+  --color-night: #0d0c0a;
+  --color-coal: #12110e;
+  --color-ash: #191713;
+  --color-umber: #211d15;
+  --color-bark: #292317;
+  --color-bark-hover: #332a1a;
+  --color-plate: #32291a;
+
+  /* Linien und Rahmen – Bronze, von dunkel nach hell */
+  --color-line: #433823;
+  --color-bronze-900: #5a4b2d;
+  --color-bronze-800: #6f5c32;
+  --color-bronze-700: #7f6a39;
+  --color-bronze-600: #967939;
+  --color-bronze-500: #a58745;
+
+  /* Gold – Akzente, Icons, Überschriften */
+  --color-gold-600: #c2a057;
+  --color-gold-500: #d4b05a;
+  --color-gold-400: #e1c16e;
+  --color-gold-300: #ffe6a3;
+
+  /* Text */
+  --color-parchment: #e8dfc7;
+  --color-vellum: #ddc78d;
+  --color-sand: #aaa087;
+  --color-sand-light: #bdb196;
+  --color-dust: #8a7d64;
+
+  /* Metall für den Menü-Knopf */
+  --color-steel-500: #5b5b54;
+  --color-steel-700: #30302d;
+  --color-steel-900: #171715;
+  --color-rivet: #b8a16b;
+}
