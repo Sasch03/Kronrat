@@ -1,6 +1,5 @@
-import { Castle, Shield } from "lucide-react"
+import { Castle } from "lucide-react"
 
-import { Divider } from "@/components/ornament"
 import { ToolCard } from "@/components/tool-card"
 import { useLanguage } from "@/i18n/language-provider"
 import { tools } from "@/tools"
@@ -10,18 +9,7 @@ export function Home() {
 
   return (
     <main className="relative flex-1 overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 ornament h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-royal/15 blur-[120px]"
-      />
-
       <section className="relative mx-auto max-w-6xl px-6 py-16 lg:py-24">
-        <Divider className="mb-12 gap-4 text-trim-800" lineClassName="w-20">
-          <span className="text-xs">◆</span>
-          <Shield className="size-5 text-trim-500" />
-          <span className="text-xs">◆</span>
-        </Divider>
-
         <div className="mx-auto max-w-3xl text-center">
           <div className="mx-auto mb-7 emblem size-16">
             <Castle aria-hidden="true" className="size-8" />
@@ -33,12 +21,7 @@ export function Home() {
             {t.home.title}
           </h1>
 
-          <Divider
-            className="mx-auto my-6 max-w-md text-trim-800"
-            lineClassName="flex-1"
-          />
-
-          <p className="mx-auto max-w-2xl text-base leading-7 text-ink-muted sm:text-lg clean:mt-4">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
             {t.home.intro}
           </p>
         </div>
@@ -48,12 +31,6 @@ export function Home() {
             <ToolCard key={tool.path} tool={tool} />
           ))}
         </div>
-
-        <Divider className="mt-20 text-trim-900">
-          <span className="text-[9px]">◆</span>
-          <span className="text-xs">◆</span>
-          <span className="text-[9px]">◆</span>
-        </Divider>
       </section>
     </main>
   )

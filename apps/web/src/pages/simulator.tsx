@@ -16,7 +16,6 @@ import { TerrainPalette } from "@/components/conquest/terrain-palette"
 import { terrainStyles } from "@/components/conquest/terrain-style"
 import { TileDetails } from "@/components/conquest/tile-details"
 import { useScenarioEditor } from "@/components/conquest/use-scenario-editor"
-import { CornerGems, Divider } from "@/components/ornament"
 import { Segmented } from "@/components/segmented"
 import { useLanguage } from "@/i18n/language-provider"
 import {
@@ -178,11 +177,7 @@ export function Simulator() {
           <h1 className="font-display text-4xl font-bold text-ink sm:text-5xl">
             {t.tools.simulator.title}
           </h1>
-          <Divider
-            className="mx-auto my-6 max-w-sm text-trim-800"
-            lineClassName="flex-1"
-          />
-          <p className="mx-auto max-w-2xl text-base leading-7 text-ink-muted sm:text-lg clean:mt-4">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
             {t.simulator.intro}
           </p>
         </header>
@@ -191,8 +186,6 @@ export function Simulator() {
           {/* Karte mit Werkzeugen */}
           {/* Bleibt beim Scrollen der Seitenleiste im Blick */}
           <section className="panel-card flex min-w-0 flex-col gap-4 p-4 sm:p-6 lg:sticky lg:top-20">
-            <CornerGems />
-
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <Segmented
                 label={t.simulator.tools.label}
@@ -226,7 +219,7 @@ export function Simulator() {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  className="knob size-10 disabled:pointer-events-none disabled:opacity-40"
+                  className="knob disabled:pointer-events-none disabled:opacity-40"
                   aria-label={t.simulator.undo}
                   title={t.simulator.undo}
                   disabled={!canUndo}
@@ -236,7 +229,7 @@ export function Simulator() {
                 </button>
                 <button
                   type="button"
-                  className="knob size-10 disabled:pointer-events-none disabled:opacity-40"
+                  className="knob disabled:pointer-events-none disabled:opacity-40"
                   aria-label={t.simulator.redo}
                   title={t.simulator.redo}
                   disabled={!canRedo}
@@ -292,7 +285,6 @@ export function Simulator() {
           {/* Seitenleiste */}
           <aside className="flex flex-col gap-6">
             <section className="panel-card flex flex-col gap-4 p-5">
-              <CornerGems />
               <Segmented
                 label={t.simulator.palette.label}
                 value={palette}
@@ -430,7 +422,7 @@ function TileSearch({
         />
         <button
           type="submit"
-          className="knob size-10"
+          className="knob"
           aria-label={t.simulator.search.submit}
           title={t.simulator.search.submit}
         >
@@ -477,7 +469,6 @@ function MapInfo({
 
   return (
     <section className="panel-card flex flex-col gap-3 p-5 text-sm">
-      <CornerGems />
       <h2 className="eyebrow text-trim-500">{t.simulator.info.title}</h2>
 
       <div>
@@ -493,7 +484,7 @@ function MapInfo({
           aria-valuemin={0}
           aria-valuemax={tileCount}
           aria-valuenow={filled}
-          className="mt-2 h-2 overflow-hidden rounded-full bg-royal/20 clean:bg-royal"
+          className="mt-2 h-2 overflow-hidden rounded-full bg-royal"
         >
           <div
             className="h-full rounded-full bg-gold-500 transition-[width]"
@@ -517,7 +508,7 @@ function MapInfo({
       </ul>
 
       {conflicts.length > 0 && (
-        <div className="flex flex-col gap-2 rounded-lg border border-red-500/50 bg-red-500/10 p-2.5 text-xs leading-5 text-ink clean:rounded-md">
+        <div className="flex flex-col gap-2 rounded-md border border-red-500/50 bg-red-500/10 p-2.5 text-xs leading-5 text-ink">
           <p className="flex gap-2">
             <AlertTriangle
               aria-hidden="true"
@@ -534,7 +525,7 @@ function MapInfo({
                 <button
                   type="button"
                   onClick={() => onSelect(hex)}
-                  className="cursor-pointer rounded-full border border-red-500/50 bg-panel px-2.5 py-0.5 font-medium text-ink-soft transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md"
+                  className="cursor-pointer rounded-md border border-red-500/50 bg-panel px-2.5 py-0.5 font-medium text-ink-soft transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none"
                 >
                   {formatHex(hex)}
                 </button>

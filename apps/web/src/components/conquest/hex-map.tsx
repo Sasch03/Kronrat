@@ -318,7 +318,7 @@ export function HexMap({
         }}
         data-zoom={zoom}
         className={
-          "h-[70vh] min-h-80 touch-none overflow-auto overscroll-contain rounded-xl border-2 border-trim-800 bg-ground select-none focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md clean:border " +
+          "h-[70vh] min-h-80 touch-none overflow-auto overscroll-contain rounded-md border border-trim-800 bg-ground select-none focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none" +
           (dragging
             ? "cursor-grabbing"
             : draw
@@ -392,7 +392,7 @@ export function HexMap({
       <div className="absolute top-3 right-3 flex flex-col items-center gap-2">
         <button
           type="button"
-          className="knob size-10 disabled:pointer-events-none disabled:opacity-40"
+          className="knob disabled:pointer-events-none disabled:opacity-40"
           aria-label={t.simulator.map.zoomIn}
           title={t.simulator.map.zoomIn}
           disabled={zoom >= MAX_ZOOM}
@@ -402,7 +402,7 @@ export function HexMap({
         </button>
         <button
           type="button"
-          className="knob size-10 disabled:pointer-events-none disabled:opacity-40"
+          className="knob disabled:pointer-events-none disabled:opacity-40"
           aria-label={t.simulator.map.zoomOut}
           title={t.simulator.map.zoomOut}
           disabled={zoom <= MIN_ZOOM}
@@ -412,7 +412,7 @@ export function HexMap({
         </button>
         <button
           type="button"
-          className="knob size-10 disabled:pointer-events-none disabled:opacity-40"
+          className="knob disabled:pointer-events-none disabled:opacity-40"
           aria-label={t.simulator.map.fit}
           title={t.simulator.map.fit}
           onClick={fitMap}
@@ -525,7 +525,7 @@ const HexCell = memo(function HexCell({
       ) : (
         <polygon
           points={corners}
-          className="fill-panel stroke-trim-800 [stroke-width:1.5] clean:fill-panel-raised clean:stroke-line"
+          className="fill-panel-raised stroke-line [stroke-width:1.5]"
         />
       )}
       {showLabel && (

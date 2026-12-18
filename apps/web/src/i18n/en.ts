@@ -29,14 +29,6 @@ export const en: Messages = {
     de: "German",
     en: "English",
   },
-  style: {
-    label: "Style",
-    royal: "Royal",
-    clean: "Clean",
-    royalTitle: "Royal style: purple and gold",
-    cleanTitle: "Clean style: simple and modern",
-    section: "Appearance",
-  },
   home: {
     eyebrow: "Royal Revolt 2 Tools",
     title: "Welcome, King",

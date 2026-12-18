@@ -1,7 +1,6 @@
 import { BookOpen, Database } from "lucide-react"
 import { Link } from "react-router"
 
-import { CornerGems, Divider } from "@/components/ornament"
 import { Segmented } from "@/components/segmented"
 import { SelectField } from "@/components/select-field"
 import {
@@ -42,11 +41,7 @@ export function Calculator() {
           <h1 className="font-display text-4xl font-bold text-ink sm:text-5xl">
             {t.tools.calculator.title}
           </h1>
-          <Divider
-            className="mx-auto my-6 max-w-sm text-trim-800"
-            lineClassName="flex-1"
-          />
-          <p className="mx-auto max-w-2xl text-base leading-7 text-ink-muted sm:text-lg clean:mt-4">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
             {t.upgrades.intro}
           </p>
         </header>
@@ -62,7 +57,6 @@ function EmptyState() {
 
   return (
     <div className="panel-card mx-auto mt-12 max-w-md px-6 py-8 text-center">
-      <CornerGems />
       <Database
         aria-hidden="true"
         className="mx-auto mb-3 size-6 text-trim-500"
@@ -95,8 +89,6 @@ function UpgradeCalculator() {
         className="panel-card flex flex-col gap-5 p-6"
         onSubmit={(event) => event.preventDefault()}
       >
-        <CornerGems />
-
         {availableCategories.length > 1 && (
           <Segmented
             label={t.upgrades.category}
@@ -145,7 +137,6 @@ function UpgradeCalculator() {
 
       {/* Ergebnis */}
       <section className="panel-card flex flex-col gap-6 p-6 sm:p-8">
-        <CornerGems />
         <UpgradeSummary item={item} range={range} title={itemName(item)} />
         <WikiSource
           name={item.name}

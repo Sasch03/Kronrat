@@ -1,53 +1,48 @@
 @import "@workspace/ui/globals.css";
 
 /*
- * Zwei Stile × zwei Modi:
- *   Royal (Standard): Purpur und Gold – :root (hell) und .dark (dunkel)
- *   Clean: schlicht im shadcn-Stil – [data-style="clean"] (hell/dunkel)
- * Komponenten nutzen nur die Namen unten (bg-ground, text-ink, border-trim-700,
- * bg-royal …) und passen sich so automatisch an Stil und Modus an.
- * Formunterschiede (Rahmenstärke, Rundung, Schrift) laufen über die
- * Variante clean:, z. B. "border-2 clean:border".
+ * Ein Stil in zwei Modi: schlicht schwarz-weiß im shadcn-Stil („Zinc“),
+ * :root = hell, .dark = dunkel. Komponenten nutzen nur die Namen unten
+ * (bg-ground, text-ink, border-trim-700 …) und passen sich so an den Modus an.
+ *
+ * Die Namen stammen noch aus dem früheren Purpur-Gold-Stil:
+ *   gold-*  = Akzent (Schwarz im hellen, Weiß im dunklen Modus)
+ *   royal   = gedämpfte Fläche, z. B. aktive Navigation
+ *   trim-*  = Rahmen und Linien
+ *   knob    = Icon-Knöpfe
  */
-@custom-variant clean (&:is([data-style="clean"] *));
 
 @theme inline {
   /* Flächen – vom Seitenhintergrund bis zu Karten */
   --color-ground: var(--rr-ground);
   --color-panel: var(--rr-panel);
-  --color-panel-mid: var(--rr-panel-mid);
   --color-panel-raised: var(--rr-panel-raised);
   --color-line: var(--rr-line);
 
-  /* Goldene Zierränder – von zurückhaltend (900) bis kräftig (500) */
+  /* Rahmen – von zurückhaltend (900) bis kräftig (500) */
   --color-trim-900: var(--rr-trim-900);
   --color-trim-800: var(--rr-trim-800);
   --color-trim-700: var(--rr-trim-700);
   --color-trim-600: var(--rr-trim-600);
   --color-trim-500: var(--rr-trim-500);
 
-  /* Gold als Schrift- und Akzentfarbe (300 = stärkste Hervorhebung) */
+  /* Akzent als Schrift- und Hervorhebungsfarbe */
   --color-gold-600: var(--rr-gold-600);
   --color-gold-500: var(--rr-gold-500);
   --color-gold-400: var(--rr-gold-400);
-  --color-gold-300: var(--rr-gold-300);
 
-  /* Königlicher Purpur – Wappenfelder, aktive Navigation */
+  /* Gedämpfte Fläche – aktive Navigation, Icon-Kästchen */
   --color-royal: var(--rr-royal);
   --color-royal-hover: var(--rr-royal-hover);
-  --color-royal-edge: var(--rr-royal-edge);
   --color-on-royal: var(--rr-on-royal);
 
-  /* Hauptaktion (z. B. „Zurück zur Startseite“) */
+  /* Hauptaktion (z. B. „Exportieren“) */
   --color-action: var(--rr-action);
   --color-action-hover: var(--rr-action-hover);
-  --color-action-edge: var(--rr-action-edge);
   --color-on-action: var(--rr-on-action);
 
-  /* Goldene Knöpfe */
-  --color-knob-hi: var(--rr-knob-hi);
-  --color-knob-mid: var(--rr-knob-mid);
-  --color-knob-lo: var(--rr-knob-lo);
+  /* Icon-Knöpfe */
+  --color-knob: var(--rr-knob);
   --color-knob-edge: var(--rr-knob-edge);
   --color-knob-ink: var(--rr-knob-ink);
 
@@ -61,130 +56,16 @@
   /* Schatten */
   --shadow-rr-card: var(--rr-shadow-card);
   --shadow-rr-card-hover: var(--rr-shadow-card-hover);
-  --shadow-rr-plate: var(--rr-shadow-plate);
-  --shadow-rr-header: var(--rr-shadow-header);
   --shadow-rr-button: var(--rr-shadow-button);
-  --shadow-rr-button-hover: var(--rr-shadow-button-hover);
   --shadow-rr-sheet: var(--rr-shadow-sheet);
 }
 
-/* Heller Modus: Lavendel, Pergament, Purpur und dunkles Gold */
+/* Hell: Weiß, feine Grautöne, Schwarz als Akzent */
 :root {
   color-scheme: light;
 
-  --rr-ground: #f4eefc;
-  --rr-panel: #fffaf2;
-  --rr-panel-mid: #fdf7f0;
-  --rr-panel-raised: #fffdf8;
-  --rr-line: #ece1c8;
-
-  --rr-trim-900: #e4d5a8;
-  --rr-trim-800: #d8c07c;
-  --rr-trim-700: #c9a13b;
-  --rr-trim-600: #b08a24;
-  --rr-trim-500: #85660f;
-
-  --rr-gold-600: #b08514;
-  --rr-gold-500: #9a7412;
-  --rr-gold-400: #7a5a0c;
-  --rr-gold-300: #5c4206;
-
-  --rr-royal: #5b2a86;
-  --rr-royal-hover: #6e3a9e;
-  --rr-royal-edge: #3a1658;
-  --rr-on-royal: #ffd75e;
-
-  --rr-action: #5b2a86;
-  --rr-action-hover: #6e3a9e;
-  --rr-action-edge: #3a1658;
-  --rr-on-action: #ffd75e;
-
-  --rr-knob-hi: #ffe794;
-  --rr-knob-mid: #f2c94c;
-  --rr-knob-lo: #d4a93a;
-  --rr-knob-edge: #8a6a14;
-  --rr-knob-ink: #3a1658;
-
-  --rr-ink: #2a1840;
-  --rr-ink-heading: #3a1658;
-  --rr-ink-soft: #4b3f60;
-  --rr-ink-muted: #544a63;
-  --rr-ink-faint: #6c6180;
-
-  --rr-shadow-card: 0 6px 18px rgba(58, 22, 88, 0.12);
-  --rr-shadow-card-hover:
-    0 10px 28px rgba(58, 22, 88, 0.2), 0 0 0 1px rgba(201, 161, 59, 0.35);
-  --rr-shadow-plate:
-    0 6px 16px rgba(58, 22, 88, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  --rr-shadow-header: 0 2px 12px rgba(58, 22, 88, 0.1);
-  --rr-shadow-button:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 5px rgba(58, 22, 88, 0.25);
-  --rr-shadow-button-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 0 12px rgba(201, 161, 59, 0.5);
-  --rr-shadow-sheet: 10px 0 30px rgba(58, 22, 88, 0.18);
-}
-
-/* Dunkler Modus: nächtliches Violett, Purpur und leuchtendes Gold */
-.dark {
-  color-scheme: dark;
-
-  --rr-ground: #1a0f2b;
-  --rr-panel: #22143a;
-  --rr-panel-mid: #26173f;
-  --rr-panel-raised: #2c1a48;
-  --rr-line: #3e2a5e;
-
-  --rr-trim-900: #5a4628;
-  --rr-trim-800: #7d6331;
-  --rr-trim-700: #a8873a;
-  --rr-trim-600: #c49d42;
-  --rr-trim-500: #d4ad4a;
-
-  --rr-gold-600: #e0b94e;
-  --rr-gold-500: #f0c95a;
-  --rr-gold-400: #ffd75e;
-  --rr-gold-300: #ffe9a6;
-
-  --rr-royal: #5b2a86;
-  --rr-royal-hover: #6e3a9e;
-  --rr-royal-edge: #d4ad4a;
-  --rr-on-royal: #ffd75e;
-
-  --rr-action: #5b2a86;
-  --rr-action-hover: #6e3a9e;
-  --rr-action-edge: #d4ad4a;
-  --rr-on-action: #ffd75e;
-
-  --rr-knob-hi: #ffe08a;
-  --rr-knob-mid: #e0b94e;
-  --rr-knob-lo: #b08a2c;
-  --rr-knob-edge: #6b4f10;
-  --rr-knob-ink: #2a1440;
-
-  --rr-ink: #eee6f7;
-  --rr-ink-heading: #ffe39a;
-  --rr-ink-soft: #d6cbe6;
-  --rr-ink-muted: #bfb2d4;
-  --rr-ink-faint: #9d8fb6;
-
-  --rr-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --rr-shadow-card-hover:
-    0 12px 40px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 173, 74, 0.18);
-  --rr-shadow-plate:
-    0 8px 25px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 230, 160, 0.18);
-  --rr-shadow-header: 0 4px 20px rgba(0, 0, 0, 0.5);
-  --rr-shadow-button:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 8px rgba(0, 0, 0, 0.5);
-  --rr-shadow-button-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 14px rgba(255, 215, 94, 0.4);
-  --rr-shadow-sheet: 10px 0 35px rgba(0, 0, 0, 0.6);
-}
-
-/* Clean, hell: shadcn „Zinc“ – Weiß, feine Grautöne, Schwarz als Primärfarbe */
-[data-style="clean"] {
   --rr-ground: #ffffff;
   --rr-panel: #ffffff;
-  --rr-panel-mid: #ffffff;
   --rr-panel-raised: #fafafa;
   --rr-line: #e4e4e7;
 
@@ -197,21 +78,16 @@
   --rr-gold-600: #a1a1aa;
   --rr-gold-500: #3f3f46;
   --rr-gold-400: #09090b;
-  --rr-gold-300: #09090b;
 
   --rr-royal: #f4f4f5;
   --rr-royal-hover: #f4f4f5;
-  --rr-royal-edge: #e4e4e7;
   --rr-on-royal: #18181b;
 
   --rr-action: #18181b;
   --rr-action-hover: #27272a;
-  --rr-action-edge: #18181b;
   --rr-on-action: #fafafa;
 
-  --rr-knob-hi: #ffffff;
-  --rr-knob-mid: #ffffff;
-  --rr-knob-lo: #ffffff;
+  --rr-knob: #ffffff;
   --rr-knob-edge: #e4e4e7;
   --rr-knob-ink: #18181b;
 
@@ -223,18 +99,16 @@
 
   --rr-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
   --rr-shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --rr-shadow-plate: none;
-  --rr-shadow-header: none;
   --rr-shadow-button: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --rr-shadow-button-hover: 0 1px 2px rgba(0, 0, 0, 0.05);
   --rr-shadow-sheet: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
-/* Clean, dunkel: fast Schwarz, dunkle Grautöne, Weiß als Primärfarbe */
-[data-style="clean"].dark {
+/* Dunkel: fast Schwarz, dunkle Grautöne, Weiß als Akzent */
+.dark {
+  color-scheme: dark;
+
   --rr-ground: #09090b;
   --rr-panel: #09090b;
-  --rr-panel-mid: #09090b;
   --rr-panel-raised: #18181b;
   --rr-line: #27272a;
 
@@ -247,21 +121,16 @@
   --rr-gold-600: #52525b;
   --rr-gold-500: #d4d4d8;
   --rr-gold-400: #fafafa;
-  --rr-gold-300: #fafafa;
 
   --rr-royal: #27272a;
   --rr-royal-hover: #27272a;
-  --rr-royal-edge: #27272a;
   --rr-on-royal: #fafafa;
 
   --rr-action: #fafafa;
   --rr-action-hover: #e4e4e7;
-  --rr-action-edge: #fafafa;
   --rr-on-action: #18181b;
 
-  --rr-knob-hi: #09090b;
-  --rr-knob-mid: #09090b;
-  --rr-knob-lo: #09090b;
+  --rr-knob: #09090b;
   --rr-knob-edge: #27272a;
   --rr-knob-ink: #fafafa;
 
@@ -273,51 +142,43 @@
 
   --rr-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
   --rr-shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --rr-shadow-plate: none;
-  --rr-shadow-header: none;
   --rr-shadow-button: none;
-  --rr-shadow-button-hover: none;
   --rr-shadow-sheet: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-/* Wiederkehrende Bausteine – Royal-Form, mit clean: die schlichte Form */
+/* Wiederkehrende Bausteine */
 
-/* Wappenfeld für Icons: Royal = Purpur mit Goldrand, Clean = graues Kästchen */
+/* Kästchen für Icons */
 @utility emblem {
-  @apply flex items-center justify-center rounded-xl border-2 border-royal-edge bg-gradient-to-b from-royal-hover to-royal text-on-royal shadow-rr-plate clean:rounded-lg clean:border;
+  @apply flex items-center justify-center rounded-lg border border-line bg-royal text-on-royal;
 }
 
-/* Icon-Knopf: Royal = goldener 3D-Knopf, Clean = flacher Rahmenknopf */
+/* Icon-Knopf mit Rahmen */
 @utility knob {
-  @apply relative flex cursor-pointer items-center justify-center rounded-xl border-2 border-b-4 border-knob-edge bg-gradient-to-b from-knob-hi via-knob-mid to-knob-lo text-knob-ink shadow-rr-button transition-all duration-150 hover:-translate-y-px hover:shadow-rr-button-hover focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none active:translate-y-0.5 active:border-b-2 clean:size-9 clean:rounded-md clean:border clean:hover:translate-y-0 clean:hover:from-royal clean:hover:via-royal clean:hover:to-royal clean:active:translate-y-0 clean:active:border;
+  @apply relative flex size-9 cursor-pointer items-center justify-center rounded-md border border-knob-edge bg-knob text-knob-ink shadow-rr-button transition-colors duration-150 hover:bg-royal focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none;
 }
 
-/* Hauptaktion: Royal = purpurner 3D-Knopf, Clean = schwarzer/weißer Knopf */
+/* Hauptaktion: schwarzer (hell) bzw. weißer (dunkel) Knopf */
 @utility button-action {
-  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-b-4 border-action-edge bg-action px-5 py-2 text-sm font-semibold text-on-action shadow-rr-button transition-all duration-150 hover:-translate-y-px hover:bg-action-hover hover:shadow-rr-button-hover focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none active:translate-y-0.5 active:border-b-2 clean:h-9 clean:rounded-md clean:border clean:px-4 clean:py-0 clean:font-medium clean:hover:translate-y-0 clean:active:translate-y-0 clean:active:border;
+  @apply inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md border border-action bg-action px-4 text-sm font-medium text-on-action shadow-rr-button transition-colors duration-150 hover:bg-action-hover focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none;
 }
 
-/* Überschriften: Royal = Serifenschrift, Clean = Geist Sans, eng gesetzt */
+/* Überschriften: eng gesetzt */
 @utility font-display {
-  @apply font-serif tracking-wide clean:font-sans clean:font-semibold clean:tracking-tight;
+  @apply font-sans font-semibold tracking-tight;
 }
 
-/* Kleine Überzeile: Royal = Versalien gesperrt, Clean = normale Schrift */
+/* Kleine Überschrift über Abschnitten */
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.2em] uppercase clean:text-sm clean:font-medium clean:tracking-normal clean:normal-case;
-}
-
-/* Schmuckelemente, die nur im Royal-Stil erscheinen */
-@utility ornament {
-  @apply clean:hidden;
+  @apply text-sm font-medium;
 }
 
 /* Fläche für Formulare und Ergebnisse */
 @utility panel-card {
-  @apply relative rounded-2xl border-2 border-trim-800 bg-panel-raised/70 shadow-rr-card clean:rounded-xl clean:border clean:bg-panel;
+  @apply relative rounded-xl border border-trim-800 bg-panel shadow-rr-card;
 }
 
 /* Eingabefeld, z. B. Auswahllisten */
 @utility field {
-  @apply h-11 w-full cursor-pointer appearance-none rounded-xl border-2 border-trim-800 bg-panel pr-10 pl-3 text-sm text-ink transition-colors outline-none hover:border-trim-700 focus-visible:border-gold-500 focus-visible:ring-2 focus-visible:ring-gold-400/40 disabled:cursor-not-allowed disabled:opacity-50 clean:h-9 clean:rounded-md clean:border clean:hover:border-trim-700;
+  @apply h-9 w-full cursor-pointer appearance-none rounded-md border border-trim-800 bg-panel pr-10 pl-3 text-sm text-ink transition-colors outline-none hover:border-trim-700 focus-visible:border-gold-500 focus-visible:ring-2 focus-visible:ring-gold-400/40 disabled:cursor-not-allowed disabled:opacity-50;
 }

@@ -16,7 +16,7 @@ type SegmentedProps<T extends string> = {
   className?: string
 }
 
-/** Umschaltgruppe wie DE | EN – Royal: golden hervorgehoben, Clean: grau hinterlegt */
+/** Umschaltgruppe wie DE | EN – die aktive Option ist grau hinterlegt */
 export function Segmented<T extends string>({
   label,
   value,
@@ -29,7 +29,7 @@ export function Segmented<T extends string>({
       role="group"
       aria-label={label}
       className={cn(
-        "flex h-11 items-center gap-1 rounded-xl border-2 border-trim-700 bg-panel-raised p-1 clean:h-9 clean:gap-0.5 clean:rounded-md clean:border clean:bg-panel clean:p-0.5",
+        "flex h-9 items-center gap-0.5 rounded-md border border-trim-700 bg-panel p-0.5",
         className
       )}
     >
@@ -45,10 +45,10 @@ export function Segmented<T extends string>({
             title={option.title}
             onClick={() => onChange(option.value)}
             className={cn(
-              "h-full min-w-10 rounded-lg px-2 text-xs font-bold tracking-wider transition-all duration-150 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-sm clean:font-medium clean:tracking-normal",
+              "h-full min-w-10 rounded-sm px-2 text-xs font-medium transition-all duration-150 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none",
               active
-                ? "border border-knob-edge bg-gradient-to-b from-knob-hi via-knob-mid to-knob-lo text-knob-ink shadow-rr-button clean:border-transparent clean:from-royal clean:via-royal clean:to-royal clean:shadow-none"
-                : "cursor-pointer text-ink-faint hover:bg-royal/10 hover:text-gold-400 clean:hover:bg-royal"
+                ? "border border-transparent bg-royal text-knob-ink"
+                : "cursor-pointer text-ink-faint hover:bg-royal hover:text-gold-400"
             )}
           >
             {option.label}

@@ -5,7 +5,6 @@
 
 import { AlertTriangle, MapPin } from "lucide-react"
 
-import { CornerGems } from "@/components/ornament"
 import { SelectField } from "@/components/select-field"
 import { useLanguage } from "@/i18n/language-provider"
 import { columnLabel, formatHex, type Hex } from "@/lib/conquest/hex"
@@ -54,7 +53,6 @@ export function TileDetails({
   if (!selected) {
     return (
       <section className="panel-card flex flex-col gap-3 p-5">
-        <CornerGems />
         <h2 className="eyebrow text-trim-500">{text.title}</h2>
         <p className="text-sm text-ink-muted">{text.none}</p>
       </section>
@@ -71,7 +69,6 @@ export function TileDetails({
 
   return (
     <section aria-live="polite" className="panel-card flex flex-col gap-4 p-5">
-      <CornerGems />
       <h2 className="eyebrow text-trim-500">{text.title}</h2>
 
       <div className="flex items-center gap-3">
@@ -88,7 +85,7 @@ export function TileDetails({
       <div className="flex items-end gap-2">
         <span
           aria-hidden="true"
-          className="mb-2.5 size-5 shrink-0 rounded-sm border border-black/25 clean:mb-2"
+          className="mb-2 size-5 shrink-0 rounded-sm border border-black/25"
           style={{
             background: terrain ? terrainStyles[terrain].fill : "transparent",
           }}
@@ -165,7 +162,7 @@ export function TileDetails({
         <div className="flex items-end gap-2">
           <span
             aria-hidden="true"
-            className="mb-2.5 size-5 shrink-0 rounded-full border-2 border-white/80 clean:mb-2"
+            className="mb-2 size-5 shrink-0 rounded-full border-2 border-white/80"
             style={{
               background: watchtower
                 ? allianceStyles[watchtower.alliance].fill
@@ -219,7 +216,7 @@ export function TileDetails({
         {conflict && (
           <p
             role="alert"
-            className="flex gap-2 rounded-lg border border-red-500/50 bg-red-500/10 p-2.5 text-xs leading-5 text-ink clean:rounded-md"
+            className="flex gap-2 rounded-md border border-red-500/50 bg-red-500/10 p-2.5 text-xs leading-5 text-ink"
           >
             <AlertTriangle
               aria-hidden="true"
@@ -259,7 +256,7 @@ export function TileDetails({
               <button
                 type="button"
                 onClick={() => onSelect(hex)}
-                className="cursor-pointer rounded-full border border-trim-800 bg-panel px-2.5 py-0.5 text-xs font-medium text-ink-soft transition-colors hover:border-trim-700 hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md"
+                className="cursor-pointer rounded-md border border-trim-800 bg-panel px-2.5 py-0.5 text-xs font-medium text-ink-soft transition-colors hover:border-trim-700 hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none"
               >
                 {formatHex(hex)}
               </button>

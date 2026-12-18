@@ -173,7 +173,7 @@ export function UpgradeSummary({
       {!isComplete(result) && (
         <div
           role="note"
-          className="flex gap-3 rounded-xl border border-gold-600/50 bg-gold-400/10 p-4 text-sm text-ink-soft clean:rounded-md clean:border-line clean:bg-royal"
+          className="flex gap-3 rounded-md border border-line bg-royal p-4 text-sm text-ink-soft"
         >
           <AlertTriangle
             aria-hidden="true"

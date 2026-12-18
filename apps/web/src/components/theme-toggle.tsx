@@ -20,7 +20,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={label}
       title={`${label} (${t.theme.shortcut})`}
-      className="knob size-11"
+      className="knob"
     >
       {isDark ? (
         <Sun aria-hidden="true" className="size-5 drop-shadow-md" />

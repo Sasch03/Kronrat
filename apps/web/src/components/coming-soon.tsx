@@ -1,7 +1,6 @@
 import { ArrowLeft, Hammer } from "lucide-react"
 import { Link } from "react-router"
 
-import { CornerGems, Divider } from "@/components/ornament"
 import { useLanguage } from "@/i18n/language-provider"
 import type { Tool } from "@/tools"
 
@@ -22,22 +21,16 @@ export function ComingSoon({ tool }: { tool: Tool }) {
           {text.title}
         </h1>
 
-        <Divider
-          className="mx-auto my-6 max-w-sm text-trim-800"
-          lineClassName="flex-1"
-        />
-
-        <p className="mx-auto max-w-xl text-base leading-7 text-ink-muted sm:text-lg clean:mt-4">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
           {text.description}
         </p>
 
-        <div className="relative mx-auto mt-12 max-w-md rounded-2xl border-2 border-trim-800 bg-panel-raised/70 px-6 py-8 clean:rounded-xl clean:border">
-          <CornerGems />
+        <div className="relative mx-auto mt-12 max-w-md rounded-xl border border-trim-800 bg-panel-raised/70 px-6 py-8">
           <Hammer
             aria-hidden="true"
             className="mx-auto mb-3 size-6 text-trim-500"
           />
-          <p className="inline-block rounded-full border border-trim-800 bg-panel px-3 py-1 text-xs tracking-[0.18em] text-trim-500 uppercase clean:bg-panel-raised clean:px-2.5 clean:py-0.5 clean:font-medium clean:tracking-normal clean:text-ink-soft clean:normal-case">
+          <p className="inline-block rounded-full border border-trim-800 bg-panel-raised px-2.5 py-0.5 text-xs font-medium text-ink-soft">
             {t.comingSoon.badge}
           </p>
           <p className="mt-2 text-sm text-ink-faint">{t.comingSoon.text}</p>

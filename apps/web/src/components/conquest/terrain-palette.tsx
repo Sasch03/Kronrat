@@ -106,10 +106,10 @@ export function PaletteButton({
       onClick={onClick}
       title={title}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-2.5 rounded-lg border px-2.5 py-1.5 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md",
+        "flex w-full cursor-pointer items-center gap-2.5 rounded-md border px-2.5 py-1.5 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none",
         active
-          ? "border-gold-500 bg-gold-400/15 font-medium text-ink clean:border-trim-600 clean:bg-royal"
-          : "border-transparent text-ink-soft hover:bg-royal/10 hover:text-ink clean:hover:bg-royal"
+          ? "border-trim-600 bg-royal font-medium text-ink"
+          : "border-transparent text-ink-soft hover:bg-royal hover:text-ink"
       )}
     >
       {swatch}

@@ -12,19 +12,10 @@ import {
 } from "@workspace/ui/components/sheet"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { Divider } from "@/components/ornament"
-import { StyleToggle } from "@/components/style-toggle"
 import { useLanguage } from "@/i18n/language-provider"
 import { tools } from "@/tools"
 
 type NavItem = { path: string; title: string; icon: LucideIcon }
-
-const rivets = [
-  "top-1 left-1",
-  "top-1 right-1",
-  "bottom-1 left-1",
-  "right-1 bottom-1",
-]
 
 export function NavigationMenu() {
   const { pathname } = useLocation()
@@ -47,28 +38,14 @@ export function NavigationMenu() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger
-        className="group knob size-11 clean:md:hidden"
-        aria-label={t.nav.open}
-      >
-        {rivets.map((position) => (
-          <span
-            key={position}
-            aria-hidden="true"
-            className={cn(
-              "absolute ornament size-1 rounded-full bg-knob-edge shadow-inner",
-              position
-            )}
-          />
-        ))}
-
-        <Menu className="size-6 drop-shadow-md" />
+      <SheetTrigger className="group knob md:hidden" aria-label={t.nav.open}>
+        <Menu className="size-5" />
       </SheetTrigger>
 
       <SheetContent
         side="left"
         closeLabel={t.nav.close}
-        className="w-80 border-r-2 border-trim-500 bg-panel text-ink shadow-rr-sheet clean:border-r"
+        className="w-80 border-r border-trim-500 bg-panel text-ink shadow-rr-sheet"
       >
         <SheetHeader className="border-b border-trim-800 pb-5">
           <div className="mb-2 flex items-center gap-3">
@@ -88,8 +65,6 @@ export function NavigationMenu() {
           </div>
         </SheetHeader>
 
-        <Divider className="px-4 text-trim-800" lineClassName="flex-1" />
-
         <nav className="flex flex-col gap-2 px-4">
           {navItems.map(({ path, title, icon: Icon }) => (
             <NavLink
@@ -99,9 +74,9 @@ export function NavigationMenu() {
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-sm transition-colors clean:rounded-md clean:border clean:px-3 clean:py-2",
+                  "flex items-center gap-3 rounded-md border px-3 py-2 text-sm transition-colors",
                   isActive
-                    ? "border-royal-edge bg-royal font-medium text-on-royal hover:bg-royal-hover clean:border-transparent"
+                    ? "border-transparent bg-royal font-medium text-on-royal hover:bg-royal-hover"
                     : "border-transparent text-ink-soft hover:border-trim-900 hover:bg-panel-raised hover:text-gold-400"
                 )
               }
@@ -111,11 +86,6 @@ export function NavigationMenu() {
             </NavLink>
           ))}
         </nav>
-
-        <div className="mt-auto border-t border-trim-800 p-4">
-          <p className="mb-2 text-xs text-ink-faint">{t.style.section}</p>
-          <StyleToggle className="w-full [&>button]:flex-1" />
-        </div>
       </SheetContent>
     </Sheet>
   )

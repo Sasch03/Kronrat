@@ -4,20 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#1a0f2b" />
+    <meta name="theme-color" content="#09090b" />
     <title>RR2 Tools – Royal Revolt 2 Rechner &amp; Simulator</title>
     <script>
-      // Farbmodus und Stil vor dem ersten Zeichnen setzen, damit die Seite
-      // nicht aufblitzt. Muss zu ThemeProvider und StyleProvider passen.
+      // Farbmodus vor dem ersten Zeichnen setzen, damit die Seite nicht
+      // aufblitzt. Muss zum ThemeProvider passen.
       ;(function () {
         var theme = "dark"
-        var style = "royal"
         try {
           theme = localStorage.getItem("theme") || "dark"
-          style = localStorage.getItem("style") || "royal"
         } catch (e) {}
-        document.documentElement.dataset.style =
-          style === "clean" ? "clean" : "royal"
         if (theme === "system") {
           theme = matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"

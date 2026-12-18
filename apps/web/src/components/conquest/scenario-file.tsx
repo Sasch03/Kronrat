@@ -8,7 +8,6 @@ import { useId, useRef, useState, type DragEvent } from "react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
-import { CornerGems } from "@/components/ornament"
 import { useLanguage } from "@/i18n/language-provider"
 import {
   exportFileName,
@@ -135,7 +134,6 @@ export function ScenarioFile({
         dropping && "ring-2 ring-gold-400/70"
       )}
     >
-      <CornerGems />
       <div>
         <h2 className="eyebrow text-trim-500">{text.title}</h2>
         <p className="mt-1 text-xs leading-5 text-ink-faint">{text.hint}</p>
@@ -163,7 +161,7 @@ export function ScenarioFile({
         </button>
         <button
           type="button"
-          className="knob h-10 gap-2 px-4 text-sm font-semibold clean:h-9 clean:w-auto clean:font-medium"
+          className="knob h-9 w-auto gap-2 px-4 text-sm font-medium"
           onClick={() => input.current?.click()}
         >
           <Upload aria-hidden="true" className="size-4" />
@@ -187,10 +185,10 @@ export function ScenarioFile({
         <div
           role={visible.kind === "error" ? "alert" : "status"}
           className={cn(
-            "flex gap-2.5 rounded-xl border p-3 text-xs leading-5 clean:rounded-md",
+            "flex gap-2.5 rounded-md border p-3 text-xs leading-5",
             visible.kind === "error"
               ? "border-red-500/50 bg-red-500/10 text-ink"
-              : "border-gold-600/50 bg-gold-400/10 text-ink-soft clean:border-line clean:bg-royal"
+              : "border-line bg-royal text-ink-soft"
           )}
         >
           {visible.kind === "success" ? (

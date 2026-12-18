@@ -9,7 +9,6 @@ import { Link, Navigate, NavLink, useNavigate, useParams } from "react-router"
 
 import { cn } from "@workspace/ui/lib/utils"
 
-import { CornerGems, Divider } from "@/components/ornament"
 import { Segmented } from "@/components/segmented"
 import {
   LevelRangeFields,
@@ -64,11 +63,7 @@ export function Wiki() {
           <h1 className="font-display text-4xl font-bold text-ink sm:text-5xl">
             {t.tools.wiki.title}
           </h1>
-          <Divider
-            className="mx-auto my-6 max-w-sm text-trim-800"
-            lineClassName="flex-1"
-          />
-          <p className="mx-auto max-w-2xl text-base leading-7 text-ink-muted sm:text-lg clean:mt-4">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
             {t.wiki.intro}
           </p>
         </header>
@@ -91,7 +86,6 @@ function EmptyState() {
 
   return (
     <div className="panel-card mx-auto mt-12 max-w-md px-6 py-8 text-center">
-      <CornerGems />
       <Database
         aria-hidden="true"
         className="mx-auto mb-3 size-6 text-trim-500"
@@ -202,9 +196,9 @@ function EntryPicker({ active }: { active: WikiEntry }) {
             to={`/wiki/${entry.id}`}
             aria-current={entry.id === active.id ? "page" : undefined}
             className={cn(
-              "rounded-full border-2 px-4 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none clean:rounded-md clean:border clean:px-3 clean:py-1",
+              "rounded-md border px-3 py-1 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none",
               entry.id === active.id
-                ? "border-royal-edge bg-royal font-medium text-on-royal clean:border-transparent"
+                ? "border-transparent bg-royal font-medium text-on-royal"
                 : "border-trim-800 bg-panel text-ink-soft hover:border-trim-700 hover:text-gold-400"
             )}
           >
@@ -268,7 +262,6 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
         <div className="flex flex-col gap-6">
           {/* Steckbrief */}
           <section className="panel-card p-6">
-            <CornerGems />
             <h2 className="font-display text-xl font-semibold text-ink-heading">
               {name(tower)}
             </h2>
@@ -294,7 +287,6 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
           {/* Resistenzen, Schwächen, Perks */}
           {hasTraits && (
             <section className="panel-card flex flex-col gap-5 p-6">
-              <CornerGems />
               <TypedList
                 title={t.wiki.resistances}
                 icon={ShieldCheck}
@@ -327,7 +319,6 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
       <div className="flex min-w-0 flex-col gap-6">
         {/* Stufentabelle */}
         <section className="panel-card flex min-w-0 flex-col gap-4 p-6">
-          <CornerGems />
           <div className="flex items-baseline justify-between gap-4">
             {hasProfile ? (
               <h2 className="font-display text-xl font-semibold text-ink-heading">
@@ -377,10 +368,10 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
                         selectable ? () => selectTarget(level) : undefined
                       }
                       className={cn(
-                        "border-b border-line/60 text-ink-soft hover:bg-royal/10 clean:hover:bg-royal",
+                        "border-b border-line/60 text-ink-soft hover:bg-royal",
                         selectable && "cursor-pointer",
-                        marked && "bg-gold-400/10 clean:bg-gold-400/5",
-                        target && "bg-gold-400/20 clean:bg-gold-400/10"
+                        marked && "bg-gold-400/5",
+                        target && "bg-gold-400/10"
                       )}
                     >
                       {row.map((text, index) =>
@@ -460,7 +451,6 @@ function CostCard({
 
   return (
     <section className="panel-card flex flex-col gap-6 p-6">
-      <CornerGems />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h2 className="font-display text-xl font-semibold text-ink-heading">
           {t.wiki.costs}
