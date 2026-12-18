@@ -1,6 +1,6 @@
-# RR2 Tools
+# Kronrat
 
-Rechner und Simulatoren für **Royal Revolt 2** – ein privates Hobby- und Testprojekt.
+Rechner, Wiki und Planer für **Royal Revolt 2** – ein privates Hobby- und Testprojekt.
 
 🌐 **Live:** [sasch03.github.io/rr2-tools](https://sasch03.github.io/rr2-tools/)
 

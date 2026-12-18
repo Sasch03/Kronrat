@@ -1,4 +1,4 @@
-name: Deploy RR2 Tools
+name: Deploy Kronrat
 
 on:
   push:

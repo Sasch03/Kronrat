@@ -4,11 +4,11 @@
  */
 export const de = {
   meta: {
-    title: "RR2 Tools – Royal Revolt 2 Rechner & Simulator",
+    title: "Kronrat – Rechner, Wiki und Planer für Royal Revolt 2",
   },
   header: {
-    brand: "Royal Revolt 2",
-    tagline: "Rechner & Simulator",
+    brand: "Kronrat",
+    tagline: "Rechner, Wiki und Planer für Royal Revolt 2",
   },
   nav: {
     open: "Navigation öffnen",
@@ -31,7 +31,7 @@ export const de = {
     en: "Englisch",
   },
   home: {
-    eyebrow: "Royal Revolt 2 Tools",
+    eyebrow: "Kronrat für Royal Revolt 2",
     title: "Willkommen, König",
     intro:
       "Rechner und Simulatoren für Royal Revolt 2. Wähle ein Werkzeug und plane deine nächsten Schritte.",

@@ -3,11 +3,11 @@ import type { Messages } from "./de"
 /** English texts – must contain exactly the same keys as de.ts */
 export const en: Messages = {
   meta: {
-    title: "RR2 Tools – Royal Revolt 2 Calculator & Simulator",
+    title: "Kronrat – Calculator, wiki and planner for Royal Revolt 2",
   },
   header: {
-    brand: "Royal Revolt 2",
-    tagline: "Calculator & Simulator",
+    brand: "Kronrat",
+    tagline: "Calculator, wiki and planner for Royal Revolt 2",
   },
   nav: {
     open: "Open navigation",
@@ -30,7 +30,7 @@ export const en: Messages = {
     en: "English",
   },
   home: {
-    eyebrow: "Royal Revolt 2 Tools",
+    eyebrow: "Kronrat for Royal Revolt 2",
     title: "Welcome, King",
     intro:
       "Calculators and simulators for Royal Revolt 2. Pick a tool and plan your next moves.",
