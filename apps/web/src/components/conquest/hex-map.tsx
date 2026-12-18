@@ -329,8 +329,9 @@ export function HexMap({
           if (event.button === 1) event.preventDefault()
         }}
         data-zoom={zoom}
+        // So hoch, dass Karte, Werkzeugleiste und Suche zusammen ins Fenster passen
         className={
-          "h-[70vh] min-h-80 touch-none overflow-auto overscroll-contain rounded-md border border-trim-800 bg-ground select-none focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none " +
+          "h-[calc(100dvh-16rem)] min-h-80 touch-none overflow-auto overscroll-contain rounded-md border border-trim-800 bg-ground select-none focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none " +
           (dragging
             ? "cursor-grabbing"
             : draw

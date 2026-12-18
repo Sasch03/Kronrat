@@ -177,7 +177,8 @@ export function Simulator() {
 
   return (
     <main className="relative flex-1">
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      {/* Breiter als die übrigen Seiten: Auf großen Bildschirmen zeigt die Karte mehr */}
+      <section className="mx-auto max-w-[150rem] px-4 py-14 sm:px-6 lg:py-20">
         <header className="text-center">
           <div className="mx-auto mb-7 emblem size-16">
             <Icon aria-hidden="true" className="size-8" />
