@@ -37,7 +37,7 @@ export const tools: Tool[] = [
     id: "simulator",
     path: "/simulator",
     icon: Swords,
-    status: "planned",
+    status: "available",
   },
 ]
 

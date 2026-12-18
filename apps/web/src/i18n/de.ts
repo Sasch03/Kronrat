@@ -58,7 +58,7 @@ export const de = {
     simulator: {
       title: "Simulator",
       description:
-        "Simuliere Spielsituationen und vergleiche verschiedene Konfigurationen.",
+        "Plane Wege und Wachtürme auf der Karte des Eroberungsevents.",
     },
   },
   status: {
@@ -121,6 +121,48 @@ export const de = {
     empty: {
       title: "Noch keine Spieldaten",
       text: "Die Upgrade-Daten kommen aus dem Royal Revolt 2 Wiki und wurden noch nicht importiert.",
+    },
+  },
+  simulator: {
+    intro:
+      "Die Karte des Eroberungsevents mit allen Feldern und Koordinaten. Gelände, Gebäude, Wegberechnung und Turmplanung kommen Schritt für Schritt dazu.",
+    map: {
+      label: "Eroberungskarte",
+      description: (count: string) => `Sechseck-Karte mit ${count} Feldern`,
+      zoomIn: "Vergrößern",
+      zoomOut: "Verkleinern",
+      fit: "Ganze Karte zeigen",
+      hint: "Ziehen verschiebt die Karte, Strg + Mausrad zoomt, ein Klick wählt ein Feld.",
+    },
+    coordinates: "Koordinaten",
+    on: "An",
+    off: "Aus",
+    showCoordinates: "Koordinaten anzeigen",
+    hideCoordinates: "Koordinaten ausblenden",
+    search: {
+      label: "Feld suchen",
+      placeholder: "z. B. AB12",
+      submit: "Anzeigen",
+      invalid: (first: string, last: string) =>
+        `Dieses Feld gibt es auf der Karte nicht. Die Felder reichen von ${first} bis ${last}.`,
+    },
+    tile: {
+      title: "Feld",
+      none: "Klicke ein Feld an oder suche es über seine Koordinate.",
+      column: "Spalte",
+      row: "Zeile",
+      neighbors: "Nachbarfelder",
+      setupSoon:
+        "Gelände, Gebäude und Wachtürme legst du hier in einem der nächsten Schritte fest.",
+    },
+    info: {
+      title: "Karte",
+      columns: (first: string, last: string, count: number) =>
+        `${count} Spalten (${first} bis ${last})`,
+      rows: (count: number) => `${count} Zeilen`,
+      tiles: (count: string) => `${count} Felder`,
+      layout:
+        "Jede zweite Spalte (A, C, E …) liegt ein halbes Feld tiefer und hat eine Zeile weniger.",
     },
   },
   wiki: {

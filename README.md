@@ -10,7 +10,7 @@ Rechner und Simulatoren für **Royal Revolt 2** – ein privates Hobby- und Test
 | --------------- | ------------------------------------------------------------ | ------------------------------------------ |
 | Upgrade-Rechner | Gold und Bauzeit für Upgrades von Türmen und Gebäuden        | verfügbar (Daten müssen importiert werden) |
 | Wiki            | Steckbrief und alle Stufenwerte jedes Turms zum Nachschlagen | verfügbar                                  |
-| Simulator       | Spielsituationen simulieren und Konfigurationen vergleichen  | geplant                                    |
+| Simulator       | Wege und Wachtürme auf der Karte des Eroberungsevents planen | in Arbeit: Karte mit Koordinaten steht     |
 
 ## Technik
 

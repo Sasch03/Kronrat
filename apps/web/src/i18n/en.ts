@@ -56,7 +56,7 @@ export const en: Messages = {
     },
     simulator: {
       title: "Simulator",
-      description: "Simulate game situations and compare different setups.",
+      description: "Plan routes and watchtowers on the Conquest Event map.",
     },
   },
   status: {
@@ -114,6 +114,47 @@ export const en: Messages = {
     empty: {
       title: "No game data yet",
       text: "The upgrade data comes from the Royal Revolt 2 Wiki and hasn't been imported yet.",
+    },
+  },
+  simulator: {
+    intro:
+      "The Conquest Event map with every tile and its coordinates. Terrain, buildings, route planning and tower planning will follow step by step.",
+    map: {
+      label: "Conquest map",
+      description: (count) => `Hex map with ${count} tiles`,
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      fit: "Show the whole map",
+      hint: "Drag to move the map, Ctrl + mouse wheel to zoom, click to select a tile.",
+    },
+    coordinates: "Coordinates",
+    on: "On",
+    off: "Off",
+    showCoordinates: "Show coordinates",
+    hideCoordinates: "Hide coordinates",
+    search: {
+      label: "Find tile",
+      placeholder: "e.g. AB12",
+      submit: "Show",
+      invalid: (first, last) =>
+        `This tile isn't on the map. Tiles range from ${first} to ${last}.`,
+    },
+    tile: {
+      title: "Tile",
+      none: "Click a tile or find it by its coordinate.",
+      column: "Column",
+      row: "Row",
+      neighbors: "Neighbouring tiles",
+      setupSoon:
+        "You'll set terrain, buildings and watchtowers here in one of the next steps.",
+    },
+    info: {
+      title: "Map",
+      columns: (first, last, count) => `${count} columns (${first} to ${last})`,
+      rows: (count) => `${count} rows`,
+      tiles: (count) => `${count} tiles`,
+      layout:
+        "Every other column (A, C, E …) sits half a tile lower and has one row fewer.",
     },
   },
   wiki: {
