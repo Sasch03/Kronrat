@@ -12,7 +12,13 @@ export const de = {
   },
   nav: {
     open: "Navigation öffnen",
+    close: "Navigation schließen",
     home: "Startseite",
+  },
+  footer: {
+    fanProject: "Inoffizielles Fan-Projekt",
+    disclaimer:
+      "Nicht mit flaregames verbunden oder von flaregames unterstützt. Royal Revolt 2 und alle zugehörigen Namen gehören ihren jeweiligen Rechteinhabern.",
   },
   theme: {
     toLight: "Hellen Modus aktivieren",

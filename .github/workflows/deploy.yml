@@ -33,6 +33,12 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
 
+      - name: Code prüfen (Lint)
+        run: npm run lint
+
+      - name: Typen prüfen (TypeScript)
+        run: npm run typecheck
+
       - name: Webseite bauen
         run: npm run build --workspace=apps/web
 

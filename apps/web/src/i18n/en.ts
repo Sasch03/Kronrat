@@ -11,7 +11,13 @@ export const en: Messages = {
   },
   nav: {
     open: "Open navigation",
+    close: "Close navigation",
     home: "Home",
+  },
+  footer: {
+    fanProject: "Unofficial fan project",
+    disclaimer:
+      "Not affiliated with or endorsed by flaregames. Royal Revolt 2 and all related names belong to their respective owners.",
   },
   theme: {
     toLight: "Switch to light mode",

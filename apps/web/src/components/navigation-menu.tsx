@@ -63,6 +63,7 @@ export function NavigationMenu() {
 
       <SheetContent
         side="left"
+        closeLabel={t.nav.close}
         className="w-80 border-r-2 border-trim-500 bg-panel text-ink shadow-rr-sheet"
       >
         <SheetHeader className="border-b border-trim-800 pb-5">
