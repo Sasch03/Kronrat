@@ -1,6 +1,6 @@
 /**
- * Datenmodell des Nachschlagewerks („Wiki“-Reiter) für Türme und Gebäude
- * und Hilfen zur Anzeige.
+ * Datenmodell des Nachschlagewerks („Wiki“-Reiter) für Türme, Gebäude,
+ * Truppen, Zauber und Schriftrollen und Hilfen zur Anzeige.
  */
 
 import {
@@ -15,6 +15,14 @@ export type TowerStat = { key: string; value: string }
 
 /** Wert mit Art, z. B. Resistenz { type: "poison", value: "90%" } */
 export type TypedValue = { type: string; value: string }
+
+/** Eine von mehreren Stufentabellen, z. B. Angriff oder Verteidigung */
+export type LevelVariant = {
+  /** Name des Reiters im Wiki, z. B. "Defensive Knight" */
+  label: string
+  columns: string[]
+  rows: string[][]
+}
 
 export type WikiEntry = {
   id: string
@@ -31,6 +39,11 @@ export type WikiEntry = {
   columns: string[]
   /** Eine Zeile je Stufe, Werte als Text wie im Wiki */
   rows: string[][]
+  /**
+   * Mehrere Stufentabellen in Reitern, z. B. bei Truppen für Angriff und
+   * Verteidigung. columns/rows enthalten dann die erste davon.
+   */
+  variants?: LevelVariant[]
 }
 
 export type WikiData = {
@@ -55,7 +68,9 @@ export function localizeValue(
   duration: { units: DurationUnits; separator: string }
 ): string {
   const key = columnKey(column)
-  const text = value.trim()
+  // Ein Stern am Ende verweist im Wiki auf eine Fußnote, z. B. "16h*";
+  // die Fußnote selbst übernimmt der Import nicht
+  const text = value.trim().replace(/\*+$/, "").trim()
   if (!text) return "–"
 
   // Beträge mit Kürzel ("2.5K", "18M") und alle Upgrade-Kosten

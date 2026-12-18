@@ -1,4 +1,5 @@
 import { Calculator, Database } from "lucide-react"
+import { useState } from "react"
 import { Link, Navigate, NavLink, useNavigate, useParams } from "react-router"
 
 import { cn } from "@workspace/ui/lib/utils"
@@ -33,7 +34,13 @@ import { getTool } from "@/tools"
 const data = rawData as WikiData
 const upgrades = rawUpgrades as UpgradeData
 
-const categories: UpgradeCategory[] = ["tower", "building"]
+const categories: UpgradeCategory[] = [
+  "tower",
+  "building",
+  "troop",
+  "spell",
+  "scroll",
+]
 const currencyTokens = new Set(["gems", "pearls"])
 
 export function Wiki() {
@@ -66,7 +73,8 @@ export function Wiki() {
         {entry ? (
           <>
             <EntryPicker active={entry} />
-            <EntryDetails entry={entry} />
+            {/* key: Reiterwahl beim Wechsel des Eintrags zurücksetzen */}
+            <EntryDetails key={entry.id} entry={entry} />
           </>
         ) : (
           <EmptyState />
@@ -103,9 +111,23 @@ function useTowerText() {
   const name = (entry: WikiEntry) => t.upgradeItems[entry.id] ?? entry.name
 
   /** Wert aus dem Wiki in der gewählten Sprache */
-  const value = (text: string, column = "") => {
+  const value = (text: string, column = ""): string => {
+    // "Varies ▲": Pfeil zeigt, dass der Wert mit der Stufe steigt
+    const arrow = text.match(/^(.*?)\s*([▲▼])$/)
+    if (arrow) return `${value(arrow[1], column)} ${arrow[2]}`
+
     const word = t.wiki.values[text.toLowerCase()]
     if (word) return word
+
+    // Namen von Truppen, Zaubern und Bauwerken, z. B. "Knight" beim Allianzturm
+    const item =
+      t.upgradeItems[
+        text
+          .toLowerCase()
+          .replace(/'/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+      ]
+    if (item) return item
 
     const level = text.match(/^Level (\d+)$/i)
     if (level) return t.upgrades.level(Number(level[1]))
@@ -128,7 +150,11 @@ function useTowerText() {
       .map((part) => {
         const tokens = [...part.matchAll(/\{([a-z-]+)\}/g)].map((m) => m[1])
         const shown = value(part.replace(/\{[a-z-]+\}\s*/g, "").trim(), column)
-        const currency = tokens.filter((token) => currencyTokens.has(token))
+        // In „Gem Cost“ steht die Währung schon in der Spalte: "1", nicht "1 Edelsteine"
+        const currency =
+          columnKey(column) === "gemcost"
+            ? []
+            : tokens.filter((token) => currencyTokens.has(token))
         const labels = tokens
           .filter((token) => !currencyTokens.has(token))
           .map((token) => t.upgradeItems[token] ?? token)
@@ -166,7 +192,7 @@ function EntryPicker({ active }: { active: WikiEntry }) {
         <Segmented
           label={t.upgrades.category}
           value={active.category}
-          className="w-full max-w-xs [&>button]:flex-1"
+          className="max-w-full overflow-x-auto sm:w-full sm:max-w-2xl sm:[&>button]:flex-1"
           options={available.map((c) => ({
             value: c,
             label: t.upgrades.categories[c],
@@ -228,13 +254,40 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
   const inRange = (level: number) =>
     range !== null && level > range.from && level <= range.to
 
+  // Truppen: Angriff und Verteidigung in eigenen Reitern
+  const [variantIndex, setVariantIndex] = useState(0)
+  const variants = tower.variants ?? []
+  const table = variants[variantIndex] ?? tower
+  // "Offensive Knight" → "Angriff", beim Nekromanten "Defensive Skeleton"
+  // → "Skelett (Verteidigung)"
+  const variantLabel = (label: string) => {
+    const match = label.match(/^(offensive|defensive)\s+(.+)$/i)
+    if (!match) return label
+    const role = /^off/i.test(match[1])
+      ? t.wiki.variants.offense
+      : t.wiki.variants.defense
+    const unit = match[2]
+    if (unit.toLowerCase() === tower.name.toLowerCase()) return role
+    const id = unit.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+    return `${t.upgradeItems[id] ?? unit} (${role})`
+  }
+  // Nur Tabellen mit Upgrade-Kosten übernehmen per Klick das Ziel
+  const costTable = table.columns.some(
+    (column) => columnKey(column) === "upgradecost"
+  )
+
   const statValue = (key: string, text: string) => {
-    if (key === "requirement") {
-      const level = text.match(/^Level (\d+)$/i)
-      if (level) return t.wiki.requirement(Number(level[1]))
-    }
-    if (key === "damage" || key === "type") {
-      return t.wiki.types[text.toLowerCase()] ?? text
+    // "{troop-academy} Level 1" → "Truppenakademie Stufe 1"
+    if (key === "requirement") return cell(text, key)
+    if (
+      key === "damage" ||
+      key === "type" ||
+      key === "specialdamage" ||
+      // Bei Kugelblitz ist die Fähigkeit eine Schadensart
+      (key === "ability" && t.wiki.types[text.toLowerCase()])
+    ) {
+      // Sonst z. B. "Varies" beim zweiten Schaden des Wikingers
+      return t.wiki.types[text.toLowerCase()] ?? value(text)
     }
     // "Arrow Tower: Bullseye" → "Bullseye"
     if (key === "uniquerune") return value(text.replace(/^[^:]+:\s*/, ""))
@@ -332,17 +385,32 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
               </div>
             )}
             <p className="text-sm text-ink-muted">
-              {t.wiki.levelCount(tower.rows.length)}
+              {t.wiki.levelCount(table.rows.length)}
             </p>
           </div>
+
+          {variants.length > 1 && (
+            <Segmented
+              label={t.wiki.variants.label}
+              value={String(variantIndex)}
+              className="self-start"
+              options={variants.map((variant, index) => ({
+                value: String(index),
+                label: variantLabel(variant.label),
+                title: variantLabel(variant.label),
+              }))}
+              onChange={(value) => setVariantIndex(Number(value))}
+            />
+          )}
 
           <div className="-mx-6 overflow-x-auto px-6">
             <table className="w-full text-sm whitespace-nowrap tabular-nums">
               <thead>
                 <tr className="border-b border-line text-ink-muted">
-                  {tower.columns.map((column, index) => (
+                  {table.columns.map((column, index) => (
                     <th
-                      key={column}
+                      // Spaltennamen können doppelt vorkommen (Wikinger: 2× Damage)
+                      key={index}
                       scope="col"
                       className={cn(
                         "py-2 font-medium",
@@ -361,9 +429,10 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
                 </tr>
               </thead>
               <tbody>
-                {tower.rows.map((row) => {
+                {table.rows.map((row) => {
                   const level = Number(row[0])
-                  const selectable = item !== undefined && level > 0
+                  const selectable =
+                    item !== undefined && costTable && level > 0
                   const marked = selectable && inRange(level)
                   const target = marked && level === range?.to
                   return (
@@ -405,7 +474,7 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
                           </th>
                         ) : (
                           <td key={index} className="px-3 py-2 text-right">
-                            {cell(text, tower.columns[index])}
+                            {cell(text, table.columns[index])}
                           </td>
                         )
                       )}
@@ -422,7 +491,7 @@ function EntryDetails({ entry: tower }: { entry: WikiEntry }) {
             lastEdited={tower.lastEdited}
             importedAt={data.importedAt}
           >
-            <p>{t.wiki.tableHint}</p>
+            {costTable && <p>{t.wiki.tableHint}</p>}
           </WikiSource>
         </section>
 

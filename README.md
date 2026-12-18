@@ -11,11 +11,11 @@ _English: Kronrat is an unofficial fan site with an upgrade calculator, a quick-
 
 ## Funktionen
 
-| Werkzeug        | Was es kann                                                                                                                  | Stand     |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Upgrade-Rechner | Gold und Bauzeit für die Upgrades von Türmen und Gebäuden zwischen zwei Stufen                                               | verfügbar |
-| Wiki            | Steckbrief und alle Stufenwerte jedes Turms und Gebäudes zum schnellen Nachschlagen, mit Baukostenrechner                    | verfügbar |
-| Simulator       | Karte des Eroberungsevents: Gelände abmalen, Wachtürme und Sonderfelder eintragen, Gebiete berechnen, Karte als Datei teilen | in Arbeit |
+| Werkzeug        | Was es kann                                                                                                                               | Stand     |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Upgrade-Rechner | Gold und Bauzeit für die Upgrades von Türmen, Gebäuden, Truppen und Zaubern zwischen zwei Stufen                                          | verfügbar |
+| Wiki            | Steckbrief und alle Stufenwerte von Türmen, Gebäuden, Truppen, Zaubern und Schriftrollen zum schnellen Nachschlagen, mit Baukostenrechner | verfügbar |
+| Simulator       | Karte des Eroberungsevents: Gelände abmalen, Wachtürme und Sonderfelder eintragen, Gebiete berechnen, Karte als Datei teilen              | in Arbeit |
 
 ### Simulator – Stand und Plan
 

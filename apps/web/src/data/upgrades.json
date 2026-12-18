@@ -5,7 +5,7 @@
     "license": "CC BY-SA",
     "licenseUrl": "https://www.fandom.com/licensing"
   },
-  "importedAt": "2026-12-18T20:07:51.721Z",
+  "importedAt": "2026-12-18T23:41:14.624Z",
   "items": [
     {
       "id": "arrow-tower",
@@ -2843,6 +2843,2376 @@
         {
           "level": 15,
           "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "knight",
+      "name": "Knight",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Knight",
+      "lastEdited": "2023-05-12T13:54:10Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 600
+        },
+        {
+          "level": 3,
+          "cost": 5000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 5,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 6,
+          "cost": 350000,
+          "currency": "gold",
+          "seconds": 28800
+        },
+        {
+          "level": 7,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 57600
+        },
+        {
+          "level": 8,
+          "cost": 1250000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 9,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 10,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 11,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 12,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 13,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 14,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 15,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 16,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 17,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "archer",
+      "name": "Archer",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Archer",
+      "lastEdited": "2025-11-08T18:03:44Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 2000,
+          "currency": "gold",
+          "seconds": 1050
+        },
+        {
+          "level": 3,
+          "cost": 12500,
+          "currency": "gold",
+          "seconds": 3150
+        },
+        {
+          "level": 4,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 12600
+        },
+        {
+          "level": 5,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 25200
+        },
+        {
+          "level": 6,
+          "cost": 350000,
+          "currency": "gold",
+          "seconds": 50400
+        },
+        {
+          "level": 7,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 100800
+        },
+        {
+          "level": 8,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 151200
+        },
+        {
+          "level": 9,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 10,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 378000
+        },
+        {
+          "level": 11,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 12,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 14,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 15,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Paladin",
+      "lastEdited": "2023-05-12T14:03:13Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 20000,
+          "currency": "gold",
+          "seconds": 1500
+        },
+        {
+          "level": 3,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 4500
+        },
+        {
+          "level": 4,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 18000
+        },
+        {
+          "level": 5,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 36000
+        },
+        {
+          "level": 6,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 72000
+        },
+        {
+          "level": 7,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 144000
+        },
+        {
+          "level": 8,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 9,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 324000
+        },
+        {
+          "level": 10,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": null
+        },
+        {
+          "level": 11,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 12,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 14,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "froster",
+      "name": "Froster",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Froster",
+      "lastEdited": "2024-01-27T11:04:49Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 13080
+        },
+        {
+          "level": 3,
+          "cost": 150000,
+          "currency": "gold",
+          "seconds": 32400
+        },
+        {
+          "level": 4,
+          "cost": 450000,
+          "currency": "gold",
+          "seconds": 52320
+        },
+        {
+          "level": 5,
+          "cost": 1250000,
+          "currency": "gold",
+          "seconds": 104400
+        },
+        {
+          "level": 6,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 234000
+        },
+        {
+          "level": 7,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 313200
+        },
+        {
+          "level": 8,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 392400
+        },
+        {
+          "level": 9,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 10,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 11,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 12,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 14,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "cannon",
+      "name": "Cannon",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Cannon",
+      "lastEdited": "2026-09-20T07:23:06Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 27720
+        },
+        {
+          "level": 3,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 55440
+        },
+        {
+          "level": 4,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 108000
+        },
+        {
+          "level": 5,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 6,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 7,
+          "cost": 8500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 8,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 9,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 10,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 11,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 12,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 13,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "pyromancer",
+      "name": "Pyromancer",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Pyromancer",
+      "lastEdited": "2021-05-09T09:35:50Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 23760
+        },
+        {
+          "level": 3,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 47520
+        },
+        {
+          "level": 4,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 93600
+        },
+        {
+          "level": 5,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 187200
+        },
+        {
+          "level": 6,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 252000
+        },
+        {
+          "level": 7,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 8,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 9,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 10,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 11,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 12,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 13,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "arblaster",
+      "name": "Arblaster",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Arblaster",
+      "lastEdited": "2021-05-09T09:37:28Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 72000
+        },
+        {
+          "level": 3,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 144000
+        },
+        {
+          "level": 4,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 5,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 324000
+        },
+        {
+          "level": 6,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": null
+        },
+        {
+          "level": 7,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 8,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 9,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 10,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 11,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "mortar",
+      "name": "Mortar",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Mortar",
+      "lastEdited": "2026-01-20T15:29:04Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 1750000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 3,
+          "cost": 3750000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 4,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 5,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 6,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 7,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 8,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 9,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 10,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 11,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 12,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 13,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "monk",
+      "name": "Monk",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Monk",
+      "lastEdited": "2022-08-01T08:38:05Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 3,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 4,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 5,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 6,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 7,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 8,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 9,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "necromancer",
+      "name": "Necromancer",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Necromancer",
+      "lastEdited": "2023-05-12T14:06:33Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 3,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 4,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 5,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 6,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "viking",
+      "name": "Viking",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Viking",
+      "lastEdited": "2026-01-14T18:02:25Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 3,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 4,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 5,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 6,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 7,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 8,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 9,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "cultist",
+      "name": "Cultist",
+      "category": "troop",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Cultist",
+      "lastEdited": "2021-09-27T06:21:58Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 3,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 4,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 5,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 6,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 7,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "ball-lightning",
+      "name": "Ball Lightning",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Ball_Lightning",
+      "lastEdited": "2026-05-26T19:04:36Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 3,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 4,
+          "cost": 16000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 5,
+          "cost": 17000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 6,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 7,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "black-magic",
+      "name": "Black Magic",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Black_Magic",
+      "lastEdited": "2021-04-20T12:24:30Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 3,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 4,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 5,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 6,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 7,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 8,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "bladestorm",
+      "name": "Bladestorm",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Bladestorm",
+      "lastEdited": "2022-09-24T07:49:58Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 30240
+        },
+        {
+          "level": 3,
+          "cost": 1250000,
+          "currency": "gold",
+          "seconds": 60480
+        },
+        {
+          "level": 4,
+          "cost": 2250000,
+          "currency": "gold",
+          "seconds": 120960
+        },
+        {
+          "level": 5,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 181440
+        },
+        {
+          "level": 6,
+          "cost": 3750000,
+          "currency": "gold",
+          "seconds": 272160
+        },
+        {
+          "level": 7,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 362880
+        },
+        {
+          "level": 8,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 9,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 10,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 11,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 12,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 13,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "blizzard",
+      "name": "Blizzard",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Blizzard",
+      "lastEdited": "2022-09-24T07:37:26Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 22320
+        },
+        {
+          "level": 3,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 44640
+        },
+        {
+          "level": 4,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 89280
+        },
+        {
+          "level": 5,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 133920
+        },
+        {
+          "level": 6,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 200880
+        },
+        {
+          "level": 7,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 267840
+        },
+        {
+          "level": 8,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 334800
+        },
+        {
+          "level": 9,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 401760
+        },
+        {
+          "level": 10,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 468720
+        },
+        {
+          "level": 11,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 12,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 14,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 15,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 16,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 18,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "earthquake",
+      "name": "Earthquake",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Earthquake",
+      "lastEdited": "2026-09-18T14:39:20Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 3,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 4,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 5,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 6,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 7,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 8,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "firestorm",
+      "name": "Firestorm",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Firestorm",
+      "lastEdited": "2022-09-24T07:20:47Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 5040
+        },
+        {
+          "level": 3,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 10080
+        },
+        {
+          "level": 4,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 20160
+        },
+        {
+          "level": 5,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 40320
+        },
+        {
+          "level": 6,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 80640
+        },
+        {
+          "level": 7,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 120960
+        },
+        {
+          "level": 8,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 181440
+        },
+        {
+          "level": 9,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 241920
+        },
+        {
+          "level": 10,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 11,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 362880
+        },
+        {
+          "level": 12,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 423360
+        },
+        {
+          "level": 13,
+          "cost": 7500000,
+          "currency": "gold",
+          "seconds": 483840
+        },
+        {
+          "level": 14,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 15,
+          "cost": 8500000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 16,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 17,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 18,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 19,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "hammerstrike",
+      "name": "Hammerstrike",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Hammerstrike",
+      "lastEdited": "2022-09-24T07:06:00Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 600
+        },
+        {
+          "level": 3,
+          "cost": 5000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 10000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 5,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 6,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 7,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 28800
+        },
+        {
+          "level": 8,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 57600
+        },
+        {
+          "level": 9,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 10,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 11,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 12,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 13,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 14,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 15,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 16,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 17,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 18,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 19,
+          "cost": 9500000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 20,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 21,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "heal",
+      "name": "Heal",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Heal",
+      "lastEdited": "2022-09-24T07:30:17Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 5400
+        },
+        {
+          "level": 3,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 10800
+        },
+        {
+          "level": 4,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 5,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 6,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 7,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 8,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 194400
+        },
+        {
+          "level": 9,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 10,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 324000
+        },
+        {
+          "level": 11,
+          "cost": 6500000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 12,
+          "cost": 7500000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 13,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 14,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 15,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 16,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 18,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "pal-flute",
+      "name": "Pal Flute",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Pal_Flute",
+      "lastEdited": "2022-09-24T08:03:42Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 3,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 4,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 5,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 6,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Shield",
+      "lastEdited": "2022-09-24T07:46:37Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 25200
+        },
+        {
+          "level": 3,
+          "cost": 1250000,
+          "currency": "gold",
+          "seconds": 50400
+        },
+        {
+          "level": 4,
+          "cost": 2250000,
+          "currency": "gold",
+          "seconds": 100800
+        },
+        {
+          "level": 5,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 151200
+        },
+        {
+          "level": 6,
+          "cost": 3750000,
+          "currency": "gold",
+          "seconds": 226800
+        },
+        {
+          "level": 7,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 8,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 378000
+        },
+        {
+          "level": 9,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 10,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 529200
+        },
+        {
+          "level": 11,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 12,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 13,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 14,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "sonic-blast",
+      "name": "Sonic Blast",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Sonic_Blast",
+      "lastEdited": "2025-12-07T23:04:34Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 126720
+        },
+        {
+          "level": 3,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 190080
+        },
+        {
+          "level": 4,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 285120
+        },
+        {
+          "level": 5,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 380160
+        },
+        {
+          "level": 6,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 7,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 8,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 9,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 10,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 11,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 12,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 13,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "stun",
+      "name": "Stun",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Stun",
+      "lastEdited": "2022-09-24T07:16:56Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 5000,
+          "currency": "gold",
+          "seconds": 900
+        },
+        {
+          "level": 3,
+          "cost": 20000,
+          "currency": "gold",
+          "seconds": 2700
+        },
+        {
+          "level": 4,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 5400
+        },
+        {
+          "level": 5,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 10800
+        },
+        {
+          "level": 6,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 7,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 8,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 9,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 10,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 194400
+        },
+        {
+          "level": 11,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 12,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 324000
+        },
+        {
+          "level": 13,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 14,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 15,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 16,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 18,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "swordrain",
+      "name": "Swordrain",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Swordrain",
+      "lastEdited": "2026-09-18T14:25:48Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 5400
+        },
+        {
+          "level": 3,
+          "cost": 150000,
+          "currency": "gold",
+          "seconds": 10800
+        },
+        {
+          "level": 4,
+          "cost": 400000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 5,
+          "cost": 800000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 6,
+          "cost": 1250000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 7,
+          "cost": 2250000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 8,
+          "cost": 3250000,
+          "currency": "gold",
+          "seconds": 194400
+        },
+        {
+          "level": 9,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 10,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 324000
+        },
+        {
+          "level": 11,
+          "cost": 6500000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 12,
+          "cost": 7500000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 13,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 14,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 15,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "toxic-cloud",
+      "name": "Toxic Cloud",
+      "category": "spell",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Toxic_Cloud",
+      "lastEdited": "2022-09-24T07:10:27Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 2000,
+          "currency": "gold",
+          "seconds": 750
+        },
+        {
+          "level": 3,
+          "cost": 10000,
+          "currency": "gold",
+          "seconds": 2250
+        },
+        {
+          "level": 4,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 4500
+        },
+        {
+          "level": 5,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 9000
+        },
+        {
+          "level": 6,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 18000
+        },
+        {
+          "level": 7,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 36000
+        },
+        {
+          "level": 8,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 72000
+        },
+        {
+          "level": 9,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 108000
+        },
+        {
+          "level": 10,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 162000
+        },
+        {
+          "level": 11,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 12,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 270000
+        },
+        {
+          "level": 13,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 324000
+        },
+        {
+          "level": 14,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 378000
+        },
+        {
+          "level": 15,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 16,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 486000
+        },
+        {
+          "level": 17,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 18,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 19,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 20000000,
           "currency": "gold",
           "seconds": 604800
         }

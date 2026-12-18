@@ -62,7 +62,13 @@ export function LevelRangeFields({
     Array.from({ length: end - start + 1 }, (_, i) => start + i).map(
       (level) => ({
         value: level,
-        label: level === 0 ? t.upgrades.notBuilt : t.upgrades.level(level),
+        label:
+          level > 0
+            ? t.upgrades.level(level)
+            : // Truppen und Zauber werden freigeschaltet, nicht gebaut
+              item.category === "troop" || item.category === "spell"
+              ? t.upgrades.locked
+              : t.upgrades.notBuilt,
       })
     )
 

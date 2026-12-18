@@ -20,7 +20,8 @@ import { getTool } from "@/tools"
 
 const data = rawData as UpgradeData
 
-const categories: UpgradeCategory[] = ["tower", "building"]
+// Schriftrollen haben keine Upgrade-Kosten und fehlen hier deshalb
+const categories: UpgradeCategory[] = ["tower", "building", "troop", "spell"]
 
 /* ------------------------------------------------------------------ */
 /* Seite                                                              */

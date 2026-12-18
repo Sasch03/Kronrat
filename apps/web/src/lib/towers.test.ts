@@ -72,7 +72,7 @@ describe("parseInfobox", () => {
 
   it("liest die einfachen Werte ohne Name und Bild", () => {
     expect(box?.stats).toEqual([
-      { key: "requirement", value: "Level 3" },
+      { key: "requirement", value: "{inventors-workshop} Level 3" },
       { key: "damage", value: "Blunt" },
       { key: "range", value: "6.75" },
       { key: "attackrate", value: "Varies" },
@@ -163,6 +163,11 @@ describe("localizeValue", () => {
     expect(show("90%")).toBe("90 %")
     expect(show("2d 6h")).toBe("2 T 6 Std")
     expect(show("1.2s")).toBe("1,2 Sek")
+  })
+
+  it("lässt Fußnoten-Sterne weg", () => {
+    expect(show("16h*", "Upgrade Time")).toBe("16 Std")
+    expect(show("*")).toBe("–")
   })
 
   it("kürzt große Kosten ab", () => {

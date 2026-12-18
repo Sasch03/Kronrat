@@ -5,7 +5,8 @@
 
 export type Currency = "gold" | "pearls" | "gems" | "unknown"
 
-export type UpgradeCategory = "tower" | "building"
+export type UpgradeCategory =
+  "tower" | "building" | "troop" | "spell" | "scroll"
 
 export type UpgradeLevel = {
   level: number
