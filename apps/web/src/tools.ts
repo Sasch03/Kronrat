@@ -1,4 +1,4 @@
-import { Calculator, Swords, type LucideIcon } from "lucide-react"
+import { BookOpen, Calculator, Swords, type LucideIcon } from "lucide-react"
 
 import type { Messages } from "@/i18n/de"
 
@@ -25,7 +25,13 @@ export const tools: Tool[] = [
     id: "calculator",
     path: "/calculator",
     icon: Calculator,
-    status: "planned",
+    status: "available",
+  },
+  {
+    id: "wiki",
+    path: "/wiki",
+    icon: BookOpen,
+    status: "available",
   },
   {
     id: "simulator",

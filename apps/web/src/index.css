@@ -311,3 +311,13 @@
 @utility ornament {
   @apply clean:hidden;
 }
+
+/* Fläche für Formulare und Ergebnisse */
+@utility panel-card {
+  @apply relative rounded-2xl border-2 border-trim-800 bg-panel-raised/70 shadow-rr-card clean:rounded-xl clean:border clean:bg-panel;
+}
+
+/* Eingabefeld, z. B. Auswahllisten */
+@utility field {
+  @apply h-11 w-full cursor-pointer appearance-none rounded-xl border-2 border-trim-800 bg-panel pr-10 pl-3 text-sm text-ink transition-colors outline-none hover:border-trim-700 focus-visible:border-gold-500 focus-visible:ring-2 focus-visible:ring-gold-400/40 disabled:cursor-not-allowed disabled:opacity-50 clean:h-9 clean:rounded-md clean:border clean:hover:border-trim-700;
+}

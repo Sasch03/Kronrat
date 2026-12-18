@@ -6,10 +6,11 @@ Rechner und Simulatoren für **Royal Revolt 2** – ein privates Hobby- und Test
 
 ## Status
 
-| Werkzeug  | Beschreibung                                                | Stand   |
-| --------- | ----------------------------------------------------------- | ------- |
-| Rechner   | Ressourcen, Kosten und weitere Werte berechnen              | geplant |
-| Simulator | Spielsituationen simulieren und Konfigurationen vergleichen | geplant |
+| Werkzeug        | Beschreibung                                                 | Stand                                      |
+| --------------- | ------------------------------------------------------------ | ------------------------------------------ |
+| Upgrade-Rechner | Gold und Bauzeit für Upgrades von Türmen und Gebäuden        | verfügbar (Daten müssen importiert werden) |
+| Wiki            | Steckbrief und alle Stufenwerte jedes Turms zum Nachschlagen | verfügbar                                  |
+| Simulator       | Spielsituationen simulieren und Konfigurationen vergleichen  | geplant                                    |
 
 ## Technik
 
@@ -46,7 +47,31 @@ Die Seite läuft dann unter http://localhost:5173/rr2-tools/.
 | `npm run build`     | Produktions-Build nach `apps/web/dist` |
 | `npm run lint`      | ESLint ausführen                       |
 | `npm run typecheck` | TypeScript-Prüfung                     |
+| `npm test`          | Tests ausführen (Vitest)               |
 | `npm run format`    | Code mit Prettier formatieren          |
+
+## Spieldaten aktualisieren
+
+Die Upgrade-Daten stammen aus dem [Royal Revolt 2 Wiki](https://royal-revolt-2.fandom.com/wiki/Royal_Revolt_2_Wiki)
+(Lizenz [CC BY-SA](https://www.fandom.com/licensing)). Fandom blockiert automatische Abrufe, deshalb
+läuft der Import über eine Export-Datei, die du im Browser herunterlädst:
+
+1. Seitenliste anzeigen:
+   ```bash
+   npm run wiki:pages --workspace=apps/web
+   ```
+2. [Special:Export](https://royal-revolt-2.fandom.com/wiki/Special:Export) im Wiki öffnen und die Liste
+   in das Feld „Add pages manually“ einfügen.
+3. „Include only the current revision“ angehakt lassen, „Include templates“ abwählen, exportieren.
+4. Die heruntergeladene XML-Datei als `apps/web/data/wiki-export.xml` speichern.
+5. Importieren:
+   ```bash
+   npm run wiki:import --workspace=apps/web
+   ```
+   Das Skript zeigt pro Seite, wie viele Stufen es gefunden hat und welche Werte fehlen,
+   und schreibt `apps/web/src/data/upgrades.json` (Rechner) und `apps/web/src/data/wiki.json` (Wiki).
+
+Der Import braucht Node.js ≥ 22.18, weil er TypeScript direkt ausführt.
 
 ## Deployment
 

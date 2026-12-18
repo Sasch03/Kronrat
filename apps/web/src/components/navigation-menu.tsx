@@ -95,7 +95,7 @@ export function NavigationMenu() {
             <NavLink
               key={path}
               to={path}
-              end
+              end={path === "/"}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 cn(

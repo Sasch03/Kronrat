@@ -9,7 +9,10 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "wiki:pages": "node scripts/import-wiki.ts --pages",
+    "wiki:import": "node scripts/import-wiki.ts"
   },
   "dependencies": {
     "@workspace/ui": "*",
@@ -31,6 +34,7 @@
     "globals": "^17",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8",
-    "vite": "^8"
+    "vite": "^8",
+    "vitest": "^5.1.2"
   }
 }

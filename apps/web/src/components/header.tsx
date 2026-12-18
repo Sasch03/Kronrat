@@ -56,7 +56,7 @@ export function Header() {
           <NavLink
             key={path}
             to={path}
-            end
+            end={path === "/"}
             className={({ isActive }) =>
               cn(
                 "rounded-md px-3 py-1.5 text-sm transition-colors",

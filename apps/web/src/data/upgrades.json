@@ -1,0 +1,2852 @@
+{
+  "source": {
+    "name": "Royal Revolt 2 Wiki (Fandom)",
+    "url": "https://royal-revolt-2.fandom.com/wiki/Royal_Revolt_2_Wiki",
+    "license": "CC BY-SA",
+    "licenseUrl": "https://www.fandom.com/licensing"
+  },
+  "importedAt": "2026-12-18T20:07:51.721Z",
+  "items": [
+    {
+      "id": "arrow-tower",
+      "name": "Arrow Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Arrow_Tower",
+      "lastEdited": "2026-01-15T12:34:55Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 2500,
+          "currency": "gold",
+          "seconds": 30
+        },
+        {
+          "level": 2,
+          "cost": 7500,
+          "currency": "gold",
+          "seconds": 450
+        },
+        {
+          "level": 3,
+          "cost": 10000,
+          "currency": "gold",
+          "seconds": 2700
+        },
+        {
+          "level": 4,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 5400
+        },
+        {
+          "level": 5,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 16200
+        },
+        {
+          "level": 6,
+          "cost": 150000,
+          "currency": "gold",
+          "seconds": 32400
+        },
+        {
+          "level": 7,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 64800
+        },
+        {
+          "level": 8,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 9,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 10,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 11,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 12,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 13,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 14,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 15,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 16,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 17,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 18,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 19,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 24,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 25,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 26,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "basilisk-tower",
+      "name": "Basilisk Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Basilisk_Tower",
+      "lastEdited": "2026-10-04T12:10:32Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 2,
+          "cost": 13500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 3,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 4,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 5,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 6,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 7,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 8,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 9,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 10,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 11,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 12,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "bomb-tower",
+      "name": "Bomb Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Bomb_Tower",
+      "lastEdited": "2026-01-15T14:58:09Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 15000,
+          "currency": "gold",
+          "seconds": 180
+        },
+        {
+          "level": 2,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 1200
+        },
+        {
+          "level": 3,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 4,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 28800
+        },
+        {
+          "level": 5,
+          "cost": 150000,
+          "currency": "gold",
+          "seconds": 64800
+        },
+        {
+          "level": 6,
+          "cost": 300000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 7,
+          "cost": 600000,
+          "currency": "gold",
+          "seconds": 108000
+        },
+        {
+          "level": 8,
+          "cost": 1200000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 9,
+          "cost": 2400000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 10,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 11,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 12,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 13,
+          "cost": 6500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 14,
+          "cost": 7500000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 15,
+          "cost": 8500000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 16,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 17,
+          "cost": 9500000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 18,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 19,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 24,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 25,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 26,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "corrosion-tower",
+      "name": "Corrosion Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Corrosion_Tower",
+      "lastEdited": "2026-10-20T22:50:25Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 2,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 194400
+        },
+        {
+          "level": 3,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 4,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 5,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 280800
+        },
+        {
+          "level": 6,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": null
+        },
+        {
+          "level": 7,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": null
+        }
+      ]
+    },
+    {
+      "id": "firebolt-tower",
+      "name": "Firebolt Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Firebolt_Tower",
+      "lastEdited": "2026-10-04T12:32:37Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 2,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 108000
+        },
+        {
+          "level": 3,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 4,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 5,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 6,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 7,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 8,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 9,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 367200
+        },
+        {
+          "level": 10,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 410400
+        },
+        {
+          "level": 11,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 12,
+          "cost": 8500000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 13,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 496800
+        },
+        {
+          "level": 14,
+          "cost": 9500000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 15,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 16,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 17,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 18,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 19,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 24,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 25,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 26,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "frost-tower",
+      "name": "Frost Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Frost_Tower",
+      "lastEdited": "2026-01-29T19:13:41Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 300
+        },
+        {
+          "level": 2,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 675
+        },
+        {
+          "level": 3,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 4050
+        },
+        {
+          "level": 4,
+          "cost": 150000,
+          "currency": "gold",
+          "seconds": 8100
+        },
+        {
+          "level": 5,
+          "cost": 300000,
+          "currency": "gold",
+          "seconds": 24300
+        },
+        {
+          "level": 6,
+          "cost": 600000,
+          "currency": "gold",
+          "seconds": 48600
+        },
+        {
+          "level": 7,
+          "cost": 1200000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 8,
+          "cost": 1750000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 9,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 10,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 11,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 12,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 13,
+          "cost": 6500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 14,
+          "cost": 7500000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 15,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 16,
+          "cost": 8500000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 17,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 18,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 19,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 24,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 25,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 26,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "gargoyle-tower",
+      "name": "Gargoyle Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Gargoyle_Tower",
+      "lastEdited": "2026-01-30T21:42:36Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 2,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 3,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 4,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 5,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 118800
+        },
+        {
+          "level": 6,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 151200
+        },
+        {
+          "level": 7,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 8,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 9,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 10,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 11,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 12,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 13,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 14,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 15,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 16,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 17,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 18,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 19,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 24,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "heal-tower",
+      "name": "Heal Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Heal_Tower",
+      "lastEdited": "2026-01-30T17:01:01Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 2,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 3,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 4,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 5,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 6,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 7,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 8,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 9,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 10,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 11,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 12,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 13,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "lightning-tower",
+      "name": "Lightning Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Lightning_Tower",
+      "lastEdited": "2026-01-15T12:33:09Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 2,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 3,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 4,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 5,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 6,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 7,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 8,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 9,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 10,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 11,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 12,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 13,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "skull-tower",
+      "name": "Skull Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Skull_Tower",
+      "lastEdited": "2026-01-15T22:41:51Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1750000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 2,
+          "cost": 2250000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 3,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 4,
+          "cost": 3750000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 5,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 367200
+        },
+        {
+          "level": 6,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 7,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 410400
+        },
+        {
+          "level": 8,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 9,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 10,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 11,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 496800
+        },
+        {
+          "level": 12,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 540000
+        },
+        {
+          "level": 14,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 15,
+          "cost": 13500000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 16,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 18,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 19,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "snake-tower",
+      "name": "Snake Tower",
+      "category": "tower",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Snake_Tower",
+      "lastEdited": "2026-01-10T17:09:51Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 2,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 3,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 4,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 5,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 6,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 7,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 8,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 367200
+        },
+        {
+          "level": 9,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 10,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 410400
+        },
+        {
+          "level": 11,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 12,
+          "cost": 8500000,
+          "currency": "gold",
+          "seconds": 453600
+        },
+        {
+          "level": 13,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 496800
+        },
+        {
+          "level": 14,
+          "cost": 9500000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 15,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 583200
+        },
+        {
+          "level": 16,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 18,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 19,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 22000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 22,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 23,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 24,
+          "cost": 24000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "throne-room",
+      "name": "Throne Room",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Throne_Room",
+      "lastEdited": "2026-04-24T14:47:25Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 3,
+          "cost": 150000,
+          "currency": "gold",
+          "seconds": 32400
+        },
+        {
+          "level": 4,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 54000
+        },
+        {
+          "level": 5,
+          "cost": 450000,
+          "currency": "gold",
+          "seconds": 64800
+        },
+        {
+          "level": 6,
+          "cost": 800000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 7,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 8,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 9,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 10,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 11,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 12,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 13,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "treasure-chamber",
+      "name": "Treasure Chamber",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Treasure_Chamber",
+      "lastEdited": "2023-05-12T11:46:09Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 3,
+          "cost": 2500,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 5000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 5,
+          "cost": 10000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 6,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 7,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 28800
+        },
+        {
+          "level": 8,
+          "cost": 150000,
+          "currency": "gold",
+          "seconds": 57600
+        },
+        {
+          "level": 9,
+          "cost": 350000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 10,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 11,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 12,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 13,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 14,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 15,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 17,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "farms",
+      "name": "Farms",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Farms",
+      "lastEdited": "2021-04-20T12:07:10Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 2500,
+          "currency": "gold",
+          "seconds": 600
+        },
+        {
+          "level": 3,
+          "cost": 7500,
+          "currency": "gold",
+          "seconds": 1200
+        },
+        {
+          "level": 4,
+          "cost": 15000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 5,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 6,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 7,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 8,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 28800
+        },
+        {
+          "level": 9,
+          "cost": 300000,
+          "currency": "gold",
+          "seconds": 57600
+        },
+        {
+          "level": 10,
+          "cost": 400000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 11,
+          "cost": 800000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 12,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 13,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 14,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 15,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 16,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 17,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 18,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 19,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 20,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "taverns",
+      "name": "Taverns",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Taverns",
+      "lastEdited": "2021-05-19T13:38:11Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 250,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 750,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 3,
+          "cost": 2500,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 7500,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 5,
+          "cost": 15000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 6,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 7,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 28800
+        },
+        {
+          "level": 8,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 9,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 10,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 11,
+          "cost": 400000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 12,
+          "cost": 800000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 13,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 14,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 15,
+          "cost": 3500000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 16,
+          "cost": 4500000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 17,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 18,
+          "cost": 5500000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 19,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 20,
+          "cost": 6500000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "silo",
+      "name": "Silo",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Silo",
+      "lastEdited": "2022-11-02T05:31:10Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 0,
+          "currency": null,
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 500,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 3,
+          "cost": 1500,
+          "currency": "gold",
+          "seconds": 1200
+        },
+        {
+          "level": 4,
+          "cost": 5000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 5,
+          "cost": 15000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 6,
+          "cost": 35000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 7,
+          "cost": 75000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 8,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 28800
+        },
+        {
+          "level": 9,
+          "cost": 400000,
+          "currency": "gold",
+          "seconds": 57600
+        },
+        {
+          "level": 10,
+          "cost": 600000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 11,
+          "cost": 800000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 12,
+          "cost": 1250000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 13,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 14,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 15,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 16,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 17,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 18,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 19,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 20,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 21,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "troop-academy",
+      "name": "Troop Academy",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Troop_Academy",
+      "lastEdited": "2022-10-01T15:22:50Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 3000,
+          "currency": "gold",
+          "seconds": 600
+        },
+        {
+          "level": 3,
+          "cost": 20000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 7200
+        },
+        {
+          "level": 5,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 6,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 7,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 8,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 9,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 10,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 11,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 12,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "wizards-tower",
+      "name": "Wizard's Tower",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Wizard's_Tower",
+      "lastEdited": "2022-11-02T05:55:13Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 500,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 2000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 3,
+          "cost": 15000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 35000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 5,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 10800
+        },
+        {
+          "level": 6,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 7,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 8,
+          "cost": 750000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 9,
+          "cost": 1250000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 10,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 11,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 12,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "inventors-workshop",
+      "name": "Inventor's Workshop",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Inventor's_Workshop",
+      "lastEdited": "2021-05-19T13:30:39Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 0
+        },
+        {
+          "level": 2,
+          "cost": 3000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 3,
+          "cost": 10000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 5,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 14400
+        },
+        {
+          "level": 6,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 7,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 8,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 9,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 10,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 11,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 12,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Blacksmith",
+      "lastEdited": "2023-11-30T12:26:48Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 5000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 25000,
+          "currency": "gold",
+          "seconds": 600
+        },
+        {
+          "level": 3,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 4,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 10800
+        },
+        {
+          "level": 5,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 6,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 7,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 64800
+        },
+        {
+          "level": 8,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 9,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 10,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 11,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 12,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 13,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 14,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 15,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "castle-gate",
+      "name": "Castle Gate",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Castle_Gate",
+      "lastEdited": "2026-07-18T23:34:40Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 2500,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 3,
+          "cost": 5000,
+          "currency": "gold",
+          "seconds": 1800
+        },
+        {
+          "level": 4,
+          "cost": 15000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 5,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 10800
+        },
+        {
+          "level": 6,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 7,
+          "cost": 250000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 8,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 64800
+        },
+        {
+          "level": 9,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 10,
+          "cost": 2000000,
+          "currency": "gold",
+          "seconds": 129600
+        },
+        {
+          "level": 11,
+          "cost": 3000000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 12,
+          "cost": 4000000,
+          "currency": "gold",
+          "seconds": 216000
+        },
+        {
+          "level": 13,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 14,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 15,
+          "cost": 6000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 16,
+          "cost": 7000000,
+          "currency": "gold",
+          "seconds": 302400
+        },
+        {
+          "level": 17,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 18,
+          "cost": 9000000,
+          "currency": "gold",
+          "seconds": 388800
+        },
+        {
+          "level": 19,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 20,
+          "cost": 11000000,
+          "currency": "gold",
+          "seconds": 475200
+        },
+        {
+          "level": 21,
+          "cost": 12000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 22,
+          "cost": 13000000,
+          "currency": "gold",
+          "seconds": 561600
+        },
+        {
+          "level": 23,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 24,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 25,
+          "cost": 15000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 26,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 27,
+          "cost": 20000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "alliance-tower",
+      "name": "Alliance Tower",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Alliance_Tower",
+      "lastEdited": "2024-04-11T04:22:04Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1,
+          "currency": "gems",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 2,
+          "currency": "gems",
+          "seconds": 600
+        },
+        {
+          "level": 3,
+          "cost": 5,
+          "currency": "gems",
+          "seconds": 3600
+        },
+        {
+          "level": 4,
+          "cost": 15,
+          "currency": "gems",
+          "seconds": 10800
+        },
+        {
+          "level": 5,
+          "cost": 50,
+          "currency": "gems",
+          "seconds": 21600
+        },
+        {
+          "level": 6,
+          "cost": 100,
+          "currency": "gems",
+          "seconds": 43200
+        },
+        {
+          "level": 7,
+          "cost": 250,
+          "currency": "gems",
+          "seconds": 86400
+        },
+        {
+          "level": 8,
+          "cost": 500,
+          "currency": "gems",
+          "seconds": 129600
+        },
+        {
+          "level": 9,
+          "cost": 1000,
+          "currency": "gems",
+          "seconds": 172800
+        },
+        {
+          "level": 10,
+          "cost": 2000,
+          "currency": "gems",
+          "seconds": 216000
+        },
+        {
+          "level": 11,
+          "cost": 4000,
+          "currency": "gems",
+          "seconds": 259200
+        },
+        {
+          "level": 12,
+          "cost": 6000,
+          "currency": "gems",
+          "seconds": 388800
+        },
+        {
+          "level": 13,
+          "cost": 8000,
+          "currency": "gems",
+          "seconds": 432000
+        },
+        {
+          "level": 14,
+          "cost": 8000,
+          "currency": "gems",
+          "seconds": 518400
+        },
+        {
+          "level": 15,
+          "cost": 8000,
+          "currency": "gems",
+          "seconds": 604800
+        },
+        {
+          "level": 16,
+          "cost": 10000,
+          "currency": "gems",
+          "seconds": 604800
+        }
+      ]
+    },
+    {
+      "id": "castle-guard",
+      "name": "Castle Guard",
+      "category": "building",
+      "url": "https://royal-revolt-2.fandom.com/wiki/Castle_Guard",
+      "lastEdited": "2022-11-02T05:25:12Z",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 2,
+          "cost": 3000,
+          "currency": "gold",
+          "seconds": 120
+        },
+        {
+          "level": 3,
+          "cost": 15000,
+          "currency": "gold",
+          "seconds": 3600
+        },
+        {
+          "level": 4,
+          "cost": 50000,
+          "currency": "gold",
+          "seconds": 21600
+        },
+        {
+          "level": 5,
+          "cost": 100000,
+          "currency": "gold",
+          "seconds": 43200
+        },
+        {
+          "level": 6,
+          "cost": 200000,
+          "currency": "gold",
+          "seconds": 86400
+        },
+        {
+          "level": 7,
+          "cost": 500000,
+          "currency": "gold",
+          "seconds": 172800
+        },
+        {
+          "level": 8,
+          "cost": 1000000,
+          "currency": "gold",
+          "seconds": 259200
+        },
+        {
+          "level": 9,
+          "cost": 1500000,
+          "currency": "gold",
+          "seconds": 345600
+        },
+        {
+          "level": 10,
+          "cost": 2500000,
+          "currency": "gold",
+          "seconds": 432000
+        },
+        {
+          "level": 11,
+          "cost": 5000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 12,
+          "cost": 8000000,
+          "currency": "gold",
+          "seconds": 518400
+        },
+        {
+          "level": 13,
+          "cost": 10000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 14,
+          "cost": 14000000,
+          "currency": "gold",
+          "seconds": 604800
+        },
+        {
+          "level": 15,
+          "cost": 18000000,
+          "currency": "gold",
+          "seconds": 604800
+        }
+      ]
+    }
+  ]
+}

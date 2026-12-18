@@ -39,6 +39,9 @@ jobs:
       - name: Typen prüfen (TypeScript)
         run: npm run typecheck
 
+      - name: Tests ausführen
+        run: npm test
+
       - name: Webseite bauen
         run: npm run build --workspace=apps/web
 
