@@ -11,7 +11,7 @@ export function ComingSoon({ tool }: { tool: Tool }) {
   return (
     <main className="relative flex-1">
       <section className="mx-auto max-w-3xl px-6 py-16 text-center lg:py-24">
-        <div className="mx-auto mb-7 flex size-16 items-center justify-center rounded-lg border border-bronze-600 bg-gradient-to-br from-plate to-panel text-gold-500 shadow-rr-plate">
+        <div className="mx-auto mb-7 emblem size-16">
           <Icon aria-hidden="true" className="size-8" />
         </div>
 
@@ -20,7 +20,7 @@ export function ComingSoon({ tool }: { tool: Tool }) {
         </h1>
 
         <Divider
-          className="mx-auto my-6 max-w-sm text-bronze-800"
+          className="mx-auto my-6 max-w-sm text-trim-800"
           lineClassName="flex-1"
         />
 
@@ -28,13 +28,13 @@ export function ComingSoon({ tool }: { tool: Tool }) {
           {tool.description}
         </p>
 
-        <div className="relative mx-auto mt-12 max-w-md rounded-lg border border-line bg-panel-raised/60 px-6 py-8">
+        <div className="relative mx-auto mt-12 max-w-md rounded-2xl border-2 border-trim-800 bg-panel-raised/70 px-6 py-8">
           <CornerGems />
           <Hammer
             aria-hidden="true"
-            className="mx-auto mb-3 size-6 text-bronze-500"
+            className="mx-auto mb-3 size-6 text-trim-500"
           />
-          <p className="text-xs tracking-[0.18em] text-bronze-500 uppercase">
+          <p className="inline-block rounded-full border border-trim-800 bg-panel px-3 py-1 text-xs tracking-[0.18em] text-trim-500 uppercase">
             In Arbeit
           </p>
           <p className="mt-2 text-sm text-ink-faint">
@@ -42,10 +42,7 @@ export function ComingSoon({ tool }: { tool: Tool }) {
           </p>
         </div>
 
-        <Link
-          to="/"
-          className="mt-10 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-gold-400"
-        >
+        <Link to="/" className="mt-10 button-royal">
           <ArrowLeft aria-hidden="true" className="size-4" />
           Zurück zur Startseite
         </Link>

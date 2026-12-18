@@ -9,22 +9,22 @@ export function Home() {
     <main className="relative flex-1 overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-gold-600/5 blur-[120px]"
+        className="pointer-events-none absolute top-0 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-royal/15 blur-[120px]"
       />
 
       <section className="relative mx-auto max-w-6xl px-6 py-16 lg:py-24">
-        <Divider className="mb-12 gap-4 text-bronze-800" lineClassName="w-20">
+        <Divider className="mb-12 gap-4 text-trim-800" lineClassName="w-20">
           <span className="text-xs">◆</span>
-          <Shield className="size-5 text-bronze-500" />
+          <Shield className="size-5 text-trim-500" />
           <span className="text-xs">◆</span>
         </Divider>
 
         <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-7 flex size-16 items-center justify-center rounded-lg border border-bronze-600 bg-gradient-to-br from-plate to-panel text-gold-500 shadow-rr-plate">
+          <div className="mx-auto mb-7 emblem size-16">
             <Castle aria-hidden="true" className="size-8" />
           </div>
 
-          <p className="mb-4 text-xs font-semibold tracking-[0.35em] text-bronze-500 uppercase">
+          <p className="mb-4 text-xs font-semibold tracking-[0.35em] text-trim-500 uppercase">
             Royal Revolt 2 Tools
           </p>
 
@@ -33,7 +33,7 @@ export function Home() {
           </h1>
 
           <Divider
-            className="mx-auto my-6 max-w-md text-bronze-800"
+            className="mx-auto my-6 max-w-md text-trim-800"
             lineClassName="flex-1"
           />
 
@@ -49,7 +49,7 @@ export function Home() {
           ))}
         </div>
 
-        <Divider className="mt-20 text-bronze-900">
+        <Divider className="mt-20 text-trim-900">
           <span className="text-[9px]">◆</span>
           <span className="text-xs">◆</span>
           <span className="text-[9px]">◆</span>

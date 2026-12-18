@@ -35,7 +35,7 @@ export function NavigationMenu() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="group relative flex size-11 cursor-pointer items-center justify-center rounded-md border border-bronze-600 bg-gradient-to-br from-steel-500 via-steel-700 to-steel-900 text-gold-400 shadow-rr-button transition-all duration-200 hover:border-gold-600 hover:text-gold-300 hover:shadow-rr-button-hover"
+        className="group knob size-11"
         aria-label="Navigation öffnen"
       >
         {rivets.map((position) => (
@@ -43,7 +43,7 @@ export function NavigationMenu() {
             key={position}
             aria-hidden="true"
             className={cn(
-              "absolute size-1 rounded-full bg-rivet shadow-inner",
+              "absolute size-1 rounded-full bg-knob-edge shadow-inner",
               position
             )}
           />
@@ -54,11 +54,11 @@ export function NavigationMenu() {
 
       <SheetContent
         side="left"
-        className="w-80 border-r border-bronze-500 bg-panel text-ink shadow-rr-sheet"
+        className="w-80 border-r-2 border-trim-500 bg-panel text-ink shadow-rr-sheet"
       >
-        <SheetHeader className="border-b border-bronze-800 pb-5">
+        <SheetHeader className="border-b border-trim-800 pb-5">
           <div className="mb-2 flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-md border border-bronze-600 bg-panel-raised text-gold-500">
+            <div className="emblem size-10 rounded-lg">
               <Castle className="size-5" />
             </div>
 
@@ -74,7 +74,7 @@ export function NavigationMenu() {
           </div>
         </SheetHeader>
 
-        <Divider className="px-4 text-bronze-800" lineClassName="flex-1" />
+        <Divider className="px-4 text-trim-800" lineClassName="flex-1" />
 
         <nav className="flex flex-col gap-2 px-4">
           {navItems.map(({ path, title, icon: Icon }) => (
@@ -85,10 +85,10 @@ export function NavigationMenu() {
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-md border px-4 py-3 text-sm transition-colors",
+                  "flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-sm transition-colors",
                   isActive
-                    ? "border-bronze-800 bg-well font-medium text-gold-400 hover:bg-well-hover"
-                    : "border-transparent text-ink-soft hover:border-bronze-900 hover:bg-panel-raised hover:text-gold-400"
+                    ? "border-royal-edge bg-royal font-medium text-on-royal hover:bg-royal-hover"
+                    : "border-transparent text-ink-soft hover:border-trim-900 hover:bg-panel-raised hover:text-gold-400"
                 )
               }
             >

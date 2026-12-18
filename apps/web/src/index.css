@@ -1,33 +1,44 @@
 @import "@workspace/ui/globals.css";
 
 /*
- * RR2-Farbpalette mit hellem (Pergament) und dunklem (Holz & Gold) Modus.
+ * Stil „Königlicher Purpur“: Purpur und Gold, im hellen Modus auf Pergament,
+ * im dunklen Modus auf nächtlichem Violett.
  * Die Werte stehen unten in :root (hell) und .dark (dunkel); Tailwind-Klassen
- * wie bg-ground, text-ink oder border-bronze-700 passen sich automatisch an.
+ * wie bg-ground, text-ink, border-trim-700 oder bg-royal passen sich an.
  */
 @theme inline {
-  /* Flächen – vom Seitenhintergrund bis zu eingelassenen Feldern */
+  /* Flächen – vom Seitenhintergrund bis zu Karten */
   --color-ground: var(--rr-ground);
   --color-panel: var(--rr-panel);
   --color-panel-mid: var(--rr-panel-mid);
   --color-panel-raised: var(--rr-panel-raised);
-  --color-well: var(--rr-well);
-  --color-well-hover: var(--rr-well-hover);
-  --color-plate: var(--rr-plate);
-
-  /* Linien und Rahmen – Bronze, von zurückhaltend bis kräftig */
   --color-line: var(--rr-line);
-  --color-bronze-900: var(--rr-bronze-900);
-  --color-bronze-800: var(--rr-bronze-800);
-  --color-bronze-700: var(--rr-bronze-700);
-  --color-bronze-600: var(--rr-bronze-600);
-  --color-bronze-500: var(--rr-bronze-500);
 
-  /* Gold – Akzente, Icons, Überschriften (300 = stärkste Hervorhebung) */
+  /* Goldene Zierränder – von zurückhaltend (900) bis kräftig (500) */
+  --color-trim-900: var(--rr-trim-900);
+  --color-trim-800: var(--rr-trim-800);
+  --color-trim-700: var(--rr-trim-700);
+  --color-trim-600: var(--rr-trim-600);
+  --color-trim-500: var(--rr-trim-500);
+
+  /* Gold als Schrift- und Akzentfarbe (300 = stärkste Hervorhebung) */
   --color-gold-600: var(--rr-gold-600);
   --color-gold-500: var(--rr-gold-500);
   --color-gold-400: var(--rr-gold-400);
   --color-gold-300: var(--rr-gold-300);
+
+  /* Königlicher Purpur – Wappenfelder, aktive Navigation */
+  --color-royal: var(--rr-royal);
+  --color-royal-hover: var(--rr-royal-hover);
+  --color-royal-edge: var(--rr-royal-edge);
+  --color-on-royal: var(--rr-on-royal);
+
+  /* Goldene Knöpfe */
+  --color-knob-hi: var(--rr-knob-hi);
+  --color-knob-mid: var(--rr-knob-mid);
+  --color-knob-lo: var(--rr-knob-lo);
+  --color-knob-edge: var(--rr-knob-edge);
+  --color-knob-ink: var(--rr-knob-ink);
 
   /* Schrift – von Haupttext bis Nebeninfo */
   --color-ink: var(--rr-ink);
@@ -35,12 +46,6 @@
   --color-ink-soft: var(--rr-ink-soft);
   --color-ink-muted: var(--rr-ink-muted);
   --color-ink-faint: var(--rr-ink-faint);
-
-  /* Metall für die Knöpfe in der Kopfzeile */
-  --color-steel-500: var(--rr-steel-500);
-  --color-steel-700: var(--rr-steel-700);
-  --color-steel-900: var(--rr-steel-900);
-  --color-rivet: var(--rr-rivet);
 
   /* Schatten */
   --shadow-rr-card: var(--rr-shadow-card);
@@ -52,96 +57,121 @@
   --shadow-rr-sheet: var(--rr-shadow-sheet);
 }
 
-/* Heller Modus: Pergament, Tinte und dunkles Gold */
+/* Heller Modus: Lavendel, Pergament, Purpur und dunkles Gold */
 :root {
   color-scheme: light;
 
-  --rr-ground: #f3ead6;
-  --rr-panel: #fbf6ea;
-  --rr-panel-mid: #f8f1e2;
-  --rr-panel-raised: #fffbf2;
-  --rr-well: #f0e4c9;
-  --rr-well-hover: #e9dbbb;
-  --rr-plate: #f7ecd3;
+  --rr-ground: #f4eefc;
+  --rr-panel: #fffaf2;
+  --rr-panel-mid: #fdf7f0;
+  --rr-panel-raised: #fffdf8;
+  --rr-line: #ece1c8;
 
-  --rr-line: #e3d4b2;
-  --rr-bronze-900: #d3bf93;
-  --rr-bronze-800: #c4aa76;
-  --rr-bronze-700: #b4975d;
-  --rr-bronze-600: #a08043;
-  --rr-bronze-500: #876829;
+  --rr-trim-900: #e4d5a8;
+  --rr-trim-800: #d8c07c;
+  --rr-trim-700: #c9a13b;
+  --rr-trim-600: #b08a24;
+  --rr-trim-500: #85660f;
 
-  --rr-gold-600: #9c7628;
-  --rr-gold-500: #9a7322;
-  --rr-gold-400: #82601a;
-  --rr-gold-300: #634610;
+  --rr-gold-600: #b08514;
+  --rr-gold-500: #9a7412;
+  --rr-gold-400: #7a5a0c;
+  --rr-gold-300: #5c4206;
 
-  --rr-ink: #2b2418;
-  --rr-ink-heading: #4a3a1e;
-  --rr-ink-soft: #4e4532;
-  --rr-ink-muted: #5e5340;
-  --rr-ink-faint: #76694f;
+  --rr-royal: #5b2a86;
+  --rr-royal-hover: #6e3a9e;
+  --rr-royal-edge: #3a1658;
+  --rr-on-royal: #ffd75e;
 
-  --rr-steel-500: #fbf8f1;
-  --rr-steel-700: #e6dfd0;
-  --rr-steel-900: #cdc3ad;
-  --rr-rivet: #9c8450;
+  --rr-knob-hi: #ffe794;
+  --rr-knob-mid: #f2c94c;
+  --rr-knob-lo: #d4a93a;
+  --rr-knob-edge: #8a6a14;
+  --rr-knob-ink: #3a1658;
 
-  --rr-shadow-card: 0 6px 18px rgba(90, 65, 20, 0.12);
-  --rr-shadow-card-hover: 0 10px 28px rgba(90, 65, 20, 0.2);
+  --rr-ink: #2a1840;
+  --rr-ink-heading: #3a1658;
+  --rr-ink-soft: #4b3f60;
+  --rr-ink-muted: #544a63;
+  --rr-ink-faint: #6c6180;
+
+  --rr-shadow-card: 0 6px 18px rgba(58, 22, 88, 0.12);
+  --rr-shadow-card-hover:
+    0 10px 28px rgba(58, 22, 88, 0.2), 0 0 0 1px rgba(201, 161, 59, 0.35);
   --rr-shadow-plate:
-    0 6px 16px rgba(90, 65, 20, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  --rr-shadow-header: 0 2px 12px rgba(90, 65, 20, 0.12);
+    0 6px 16px rgba(58, 22, 88, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --rr-shadow-header: 0 2px 12px rgba(58, 22, 88, 0.1);
   --rr-shadow-button:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 5px rgba(90, 65, 20, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 5px rgba(58, 22, 88, 0.25);
   --rr-shadow-button-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 10px rgba(156, 124, 62, 0.3);
-  --rr-shadow-sheet: 10px 0 30px rgba(90, 65, 20, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 0 12px rgba(201, 161, 59, 0.5);
+  --rr-shadow-sheet: 10px 0 30px rgba(58, 22, 88, 0.18);
 }
 
-/* Dunkler Modus: dunkles Holz, Bronze und Gold */
+/* Dunkler Modus: nächtliches Violett, Purpur und leuchtendes Gold */
 .dark {
   color-scheme: dark;
 
-  --rr-ground: #0d0c0a;
-  --rr-panel: #12110e;
-  --rr-panel-mid: #191713;
-  --rr-panel-raised: #211d15;
-  --rr-well: #292317;
-  --rr-well-hover: #332a1a;
-  --rr-plate: #32291a;
+  --rr-ground: #1a0f2b;
+  --rr-panel: #22143a;
+  --rr-panel-mid: #26173f;
+  --rr-panel-raised: #2c1a48;
+  --rr-line: #3e2a5e;
 
-  --rr-line: #433823;
-  --rr-bronze-900: #5a4b2d;
-  --rr-bronze-800: #6f5c32;
-  --rr-bronze-700: #7f6a39;
-  --rr-bronze-600: #967939;
-  --rr-bronze-500: #a58745;
+  --rr-trim-900: #5a4628;
+  --rr-trim-800: #7d6331;
+  --rr-trim-700: #a8873a;
+  --rr-trim-600: #c49d42;
+  --rr-trim-500: #d4ad4a;
 
-  --rr-gold-600: #c2a057;
-  --rr-gold-500: #d4b05a;
-  --rr-gold-400: #e1c16e;
-  --rr-gold-300: #ffe6a3;
+  --rr-gold-600: #e0b94e;
+  --rr-gold-500: #f0c95a;
+  --rr-gold-400: #ffd75e;
+  --rr-gold-300: #ffe9a6;
 
-  --rr-ink: #e8dfc7;
-  --rr-ink-heading: #ddc78d;
-  --rr-ink-soft: #bdb196;
-  --rr-ink-muted: #aaa087;
-  --rr-ink-faint: #8a7d64;
+  --rr-royal: #5b2a86;
+  --rr-royal-hover: #6e3a9e;
+  --rr-royal-edge: #d4ad4a;
+  --rr-on-royal: #ffd75e;
 
-  --rr-steel-500: #5b5b54;
-  --rr-steel-700: #30302d;
-  --rr-steel-900: #171715;
-  --rr-rivet: #b8a16b;
+  --rr-knob-hi: #ffe08a;
+  --rr-knob-mid: #e0b94e;
+  --rr-knob-lo: #b08a2c;
+  --rr-knob-edge: #6b4f10;
+  --rr-knob-ink: #2a1440;
 
-  --rr-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
-  --rr-shadow-card-hover: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --rr-ink: #eee6f7;
+  --rr-ink-heading: #ffe39a;
+  --rr-ink-soft: #d6cbe6;
+  --rr-ink-muted: #bfb2d4;
+  --rr-ink-faint: #9d8fb6;
+
+  --rr-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --rr-shadow-card-hover:
+    0 12px 40px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 173, 74, 0.18);
   --rr-shadow-plate:
-    0 8px 25px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 230, 160, 0.12);
-  --rr-shadow-header: 0 4px 20px rgba(0, 0, 0, 0.55);
+    0 8px 25px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 230, 160, 0.18);
+  --rr-shadow-header: 0 4px 20px rgba(0, 0, 0, 0.5);
   --rr-shadow-button:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 8px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 8px rgba(0, 0, 0, 0.5);
   --rr-shadow-button-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 12px rgba(196, 164, 94, 0.25);
-  --rr-shadow-sheet: 10px 0 35px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 14px rgba(255, 215, 94, 0.4);
+  --rr-shadow-sheet: 10px 0 35px rgba(0, 0, 0, 0.6);
+}
+
+/* Wiederkehrende Bausteine des Stils */
+
+/* Purpur-Wappenfeld mit goldenem Rand und goldenem Icon */
+@utility emblem {
+  @apply flex items-center justify-center rounded-xl border-2 border-royal-edge bg-gradient-to-b from-royal-hover to-royal text-on-royal shadow-rr-plate;
+}
+
+/* Goldener 3D-Knopf, der beim Klicken einsinkt */
+@utility knob {
+  @apply relative flex cursor-pointer items-center justify-center rounded-xl border-2 border-b-4 border-knob-edge bg-gradient-to-b from-knob-hi via-knob-mid to-knob-lo text-knob-ink shadow-rr-button transition-all duration-150 hover:-translate-y-px hover:shadow-rr-button-hover focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none active:translate-y-0.5 active:border-b-2;
+}
+
+/* Purpurner 3D-Knopf für Nebenaktionen */
+@utility button-royal {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-b-4 border-royal-edge bg-royal px-5 py-2 text-sm font-semibold text-on-royal shadow-rr-button transition-all duration-150 hover:-translate-y-px hover:bg-royal-hover hover:shadow-rr-button-hover focus-visible:ring-2 focus-visible:ring-gold-400/50 focus-visible:outline-none active:translate-y-0.5 active:border-b-2;
 }
