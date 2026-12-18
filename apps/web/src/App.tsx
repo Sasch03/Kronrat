@@ -13,7 +13,7 @@ export function App() {
   }, [pathname])
 
   return (
-    <div className="bg-night text-parchment flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-ground text-ink">
       <Header />
       <Outlet />
     </div>

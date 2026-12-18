@@ -11,40 +11,40 @@ export function ComingSoon({ tool }: { tool: Tool }) {
   return (
     <main className="relative flex-1">
       <section className="mx-auto max-w-3xl px-6 py-16 text-center lg:py-24">
-        <div className="border-bronze-600 from-plate to-coal text-gold-500 mx-auto mb-7 flex size-16 items-center justify-center rounded-lg border bg-gradient-to-br shadow-[0_8px_25px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,230,160,0.12)]">
+        <div className="mx-auto mb-7 flex size-16 items-center justify-center rounded-lg border border-bronze-600 bg-gradient-to-br from-plate to-panel text-gold-500 shadow-rr-plate">
           <Icon aria-hidden="true" className="size-8" />
         </div>
 
-        <h1 className="text-parchment font-serif text-4xl font-bold tracking-wide sm:text-5xl">
+        <h1 className="font-serif text-4xl font-bold tracking-wide text-ink sm:text-5xl">
           {tool.title}
         </h1>
 
         <Divider
-          className="text-bronze-800 mx-auto my-6 max-w-sm"
+          className="mx-auto my-6 max-w-sm text-bronze-800"
           lineClassName="flex-1"
         />
 
-        <p className="text-sand mx-auto max-w-xl text-base leading-7 sm:text-lg">
+        <p className="mx-auto max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
           {tool.description}
         </p>
 
-        <div className="border-line bg-umber/60 relative mx-auto mt-12 max-w-md rounded-lg border px-6 py-8">
+        <div className="relative mx-auto mt-12 max-w-md rounded-lg border border-line bg-panel-raised/60 px-6 py-8">
           <CornerGems />
           <Hammer
             aria-hidden="true"
-            className="text-bronze-500 mx-auto mb-3 size-6"
+            className="mx-auto mb-3 size-6 text-bronze-500"
           />
-          <p className="text-bronze-500 text-xs tracking-[0.18em] uppercase">
+          <p className="text-xs tracking-[0.18em] text-bronze-500 uppercase">
             In Arbeit
           </p>
-          <p className="text-dust mt-2 text-sm">
+          <p className="mt-2 text-sm text-ink-faint">
             Dieses Werkzeug wird gerade geschmiedet.
           </p>
         </div>
 
         <Link
           to="/"
-          className="text-sand-light hover:text-gold-400 mt-10 inline-flex items-center gap-2 text-sm transition-colors"
+          className="mt-10 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-gold-400"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
           Zurück zur Startseite

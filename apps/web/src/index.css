@@ -1,43 +1,147 @@
 @import "@workspace/ui/globals.css";
 
 /*
- * RR2-Farbpalette: dunkles Holz, Bronze und Gold.
- * Nutzung in Tailwind z. B. als bg-night, border-bronze-700, text-gold-400.
+ * RR2-Farbpalette mit hellem (Pergament) und dunklem (Holz & Gold) Modus.
+ * Die Werte stehen unten in :root (hell) und .dark (dunkel); Tailwind-Klassen
+ * wie bg-ground, text-ink oder border-bronze-700 passen sich automatisch an.
  */
-@theme {
-  /* Hintergründe – von ganz dunkel bis Karten-Flächen */
-  --color-night: #0d0c0a;
-  --color-coal: #12110e;
-  --color-ash: #191713;
-  --color-umber: #211d15;
-  --color-bark: #292317;
-  --color-bark-hover: #332a1a;
-  --color-plate: #32291a;
+@theme inline {
+  /* Flächen – vom Seitenhintergrund bis zu eingelassenen Feldern */
+  --color-ground: var(--rr-ground);
+  --color-panel: var(--rr-panel);
+  --color-panel-mid: var(--rr-panel-mid);
+  --color-panel-raised: var(--rr-panel-raised);
+  --color-well: var(--rr-well);
+  --color-well-hover: var(--rr-well-hover);
+  --color-plate: var(--rr-plate);
 
-  /* Linien und Rahmen – Bronze, von dunkel nach hell */
-  --color-line: #433823;
-  --color-bronze-900: #5a4b2d;
-  --color-bronze-800: #6f5c32;
-  --color-bronze-700: #7f6a39;
-  --color-bronze-600: #967939;
-  --color-bronze-500: #a58745;
+  /* Linien und Rahmen – Bronze, von zurückhaltend bis kräftig */
+  --color-line: var(--rr-line);
+  --color-bronze-900: var(--rr-bronze-900);
+  --color-bronze-800: var(--rr-bronze-800);
+  --color-bronze-700: var(--rr-bronze-700);
+  --color-bronze-600: var(--rr-bronze-600);
+  --color-bronze-500: var(--rr-bronze-500);
 
-  /* Gold – Akzente, Icons, Überschriften */
-  --color-gold-600: #c2a057;
-  --color-gold-500: #d4b05a;
-  --color-gold-400: #e1c16e;
-  --color-gold-300: #ffe6a3;
+  /* Gold – Akzente, Icons, Überschriften (300 = stärkste Hervorhebung) */
+  --color-gold-600: var(--rr-gold-600);
+  --color-gold-500: var(--rr-gold-500);
+  --color-gold-400: var(--rr-gold-400);
+  --color-gold-300: var(--rr-gold-300);
 
-  /* Text */
-  --color-parchment: #e8dfc7;
-  --color-vellum: #ddc78d;
-  --color-sand: #aaa087;
-  --color-sand-light: #bdb196;
-  --color-dust: #8a7d64;
+  /* Schrift – von Haupttext bis Nebeninfo */
+  --color-ink: var(--rr-ink);
+  --color-ink-heading: var(--rr-ink-heading);
+  --color-ink-soft: var(--rr-ink-soft);
+  --color-ink-muted: var(--rr-ink-muted);
+  --color-ink-faint: var(--rr-ink-faint);
 
-  /* Metall für den Menü-Knopf */
-  --color-steel-500: #5b5b54;
-  --color-steel-700: #30302d;
-  --color-steel-900: #171715;
-  --color-rivet: #b8a16b;
+  /* Metall für die Knöpfe in der Kopfzeile */
+  --color-steel-500: var(--rr-steel-500);
+  --color-steel-700: var(--rr-steel-700);
+  --color-steel-900: var(--rr-steel-900);
+  --color-rivet: var(--rr-rivet);
+
+  /* Schatten */
+  --shadow-rr-card: var(--rr-shadow-card);
+  --shadow-rr-card-hover: var(--rr-shadow-card-hover);
+  --shadow-rr-plate: var(--rr-shadow-plate);
+  --shadow-rr-header: var(--rr-shadow-header);
+  --shadow-rr-button: var(--rr-shadow-button);
+  --shadow-rr-button-hover: var(--rr-shadow-button-hover);
+  --shadow-rr-sheet: var(--rr-shadow-sheet);
+}
+
+/* Heller Modus: Pergament, Tinte und dunkles Gold */
+:root {
+  color-scheme: light;
+
+  --rr-ground: #f3ead6;
+  --rr-panel: #fbf6ea;
+  --rr-panel-mid: #f8f1e2;
+  --rr-panel-raised: #fffbf2;
+  --rr-well: #f0e4c9;
+  --rr-well-hover: #e9dbbb;
+  --rr-plate: #f7ecd3;
+
+  --rr-line: #e3d4b2;
+  --rr-bronze-900: #d3bf93;
+  --rr-bronze-800: #c4aa76;
+  --rr-bronze-700: #b4975d;
+  --rr-bronze-600: #a08043;
+  --rr-bronze-500: #876829;
+
+  --rr-gold-600: #9c7628;
+  --rr-gold-500: #9a7322;
+  --rr-gold-400: #82601a;
+  --rr-gold-300: #634610;
+
+  --rr-ink: #2b2418;
+  --rr-ink-heading: #4a3a1e;
+  --rr-ink-soft: #4e4532;
+  --rr-ink-muted: #5e5340;
+  --rr-ink-faint: #76694f;
+
+  --rr-steel-500: #fbf8f1;
+  --rr-steel-700: #e6dfd0;
+  --rr-steel-900: #cdc3ad;
+  --rr-rivet: #9c8450;
+
+  --rr-shadow-card: 0 6px 18px rgba(90, 65, 20, 0.12);
+  --rr-shadow-card-hover: 0 10px 28px rgba(90, 65, 20, 0.2);
+  --rr-shadow-plate:
+    0 6px 16px rgba(90, 65, 20, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --rr-shadow-header: 0 2px 12px rgba(90, 65, 20, 0.12);
+  --rr-shadow-button:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 5px rgba(90, 65, 20, 0.2);
+  --rr-shadow-button-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 10px rgba(156, 124, 62, 0.3);
+  --rr-shadow-sheet: 10px 0 30px rgba(90, 65, 20, 0.18);
+}
+
+/* Dunkler Modus: dunkles Holz, Bronze und Gold */
+.dark {
+  color-scheme: dark;
+
+  --rr-ground: #0d0c0a;
+  --rr-panel: #12110e;
+  --rr-panel-mid: #191713;
+  --rr-panel-raised: #211d15;
+  --rr-well: #292317;
+  --rr-well-hover: #332a1a;
+  --rr-plate: #32291a;
+
+  --rr-line: #433823;
+  --rr-bronze-900: #5a4b2d;
+  --rr-bronze-800: #6f5c32;
+  --rr-bronze-700: #7f6a39;
+  --rr-bronze-600: #967939;
+  --rr-bronze-500: #a58745;
+
+  --rr-gold-600: #c2a057;
+  --rr-gold-500: #d4b05a;
+  --rr-gold-400: #e1c16e;
+  --rr-gold-300: #ffe6a3;
+
+  --rr-ink: #e8dfc7;
+  --rr-ink-heading: #ddc78d;
+  --rr-ink-soft: #bdb196;
+  --rr-ink-muted: #aaa087;
+  --rr-ink-faint: #8a7d64;
+
+  --rr-steel-500: #5b5b54;
+  --rr-steel-700: #30302d;
+  --rr-steel-900: #171715;
+  --rr-rivet: #b8a16b;
+
+  --rr-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --rr-shadow-card-hover: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --rr-shadow-plate:
+    0 8px 25px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 230, 160, 0.12);
+  --rr-shadow-header: 0 4px 20px rgba(0, 0, 0, 0.55);
+  --rr-shadow-button:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 8px rgba(0, 0, 0, 0.6);
+  --rr-shadow-button-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 12px rgba(196, 164, 94, 0.25);
+  --rr-shadow-sheet: 10px 0 35px rgba(0, 0, 0, 0.65);
 }

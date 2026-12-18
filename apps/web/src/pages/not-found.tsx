@@ -9,16 +9,16 @@ export function NotFound() {
       <div>
         <MapPinOff
           aria-hidden="true"
-          className="text-bronze-500 mx-auto mb-6 size-10"
+          className="mx-auto mb-6 size-10 text-bronze-500"
         />
-        <h1 className="text-parchment font-serif text-3xl font-bold">
+        <h1 className="font-serif text-3xl font-bold text-ink">
           Hier ist kein Königreich
         </h1>
-        <Divider className="text-bronze-800 my-5" />
-        <p className="text-sand">Diese Seite gibt es nicht.</p>
+        <Divider className="my-5 text-bronze-800" />
+        <p className="text-ink-muted">Diese Seite gibt es nicht.</p>
         <Link
           to="/"
-          className="text-sand-light hover:text-gold-400 mt-8 inline-flex items-center gap-2 text-sm transition-colors"
+          className="mt-8 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-gold-400"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
           Zurück zur Startseite

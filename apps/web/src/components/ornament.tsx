@@ -52,7 +52,7 @@ export function CornerGems({ className }: { className?: string }) {
           key={position}
           aria-hidden="true"
           className={cn(
-            "bg-bronze-700 absolute size-1.5 rotate-45",
+            "absolute size-1.5 rotate-45 bg-bronze-700",
             position,
             className
           )}

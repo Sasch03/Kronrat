@@ -35,7 +35,7 @@ export function NavigationMenu() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="group border-bronze-600 from-steel-500 via-steel-700 to-steel-900 text-gold-400 hover:border-gold-600 hover:text-gold-300 relative flex size-11 cursor-pointer items-center justify-center rounded-md border bg-gradient-to-br shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_3px_8px_rgba(0,0,0,0.6)] transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_0_12px_rgba(196,164,94,0.25)]"
+        className="group relative flex size-11 cursor-pointer items-center justify-center rounded-md border border-bronze-600 bg-gradient-to-br from-steel-500 via-steel-700 to-steel-900 text-gold-400 shadow-rr-button transition-all duration-200 hover:border-gold-600 hover:text-gold-300 hover:shadow-rr-button-hover"
         aria-label="Navigation öffnen"
       >
         {rivets.map((position) => (
@@ -43,7 +43,7 @@ export function NavigationMenu() {
             key={position}
             aria-hidden="true"
             className={cn(
-              "bg-rivet absolute size-1 rounded-full shadow-inner",
+              "absolute size-1 rounded-full bg-rivet shadow-inner",
               position
             )}
           />
@@ -54,27 +54,27 @@ export function NavigationMenu() {
 
       <SheetContent
         side="left"
-        className="border-bronze-500 bg-coal text-parchment w-80 border-r shadow-[10px_0_35px_rgba(0,0,0,0.65)]"
+        className="w-80 border-r border-bronze-500 bg-panel text-ink shadow-rr-sheet"
       >
-        <SheetHeader className="border-bronze-800 border-b pb-5">
+        <SheetHeader className="border-b border-bronze-800 pb-5">
           <div className="mb-2 flex items-center gap-3">
-            <div className="border-bronze-600 bg-umber text-gold-500 flex size-10 items-center justify-center rounded-md border">
+            <div className="flex size-10 items-center justify-center rounded-md border border-bronze-600 bg-panel-raised text-gold-500">
               <Castle className="size-5" />
             </div>
 
             <div>
-              <SheetTitle className="text-gold-400 font-serif text-xl tracking-wide">
+              <SheetTitle className="font-serif text-xl tracking-wide text-gold-400">
                 Royal Revolt 2
               </SheetTitle>
 
-              <SheetDescription className="text-dust">
+              <SheetDescription className="text-ink-faint">
                 Rechner & Simulator
               </SheetDescription>
             </div>
           </div>
         </SheetHeader>
 
-        <Divider className="text-bronze-800 px-4" lineClassName="flex-1" />
+        <Divider className="px-4 text-bronze-800" lineClassName="flex-1" />
 
         <nav className="flex flex-col gap-2 px-4">
           {navItems.map(({ path, title, icon: Icon }) => (
@@ -87,8 +87,8 @@ export function NavigationMenu() {
                 cn(
                   "flex items-center gap-3 rounded-md border px-4 py-3 text-sm transition-colors",
                   isActive
-                    ? "border-bronze-800 bg-bark text-gold-400 hover:bg-bark-hover font-medium"
-                    : "text-sand-light hover:border-bronze-900 hover:bg-umber hover:text-gold-400 border-transparent"
+                    ? "border-bronze-800 bg-well font-medium text-gold-400 hover:bg-well-hover"
+                    : "border-transparent text-ink-soft hover:border-bronze-900 hover:bg-panel-raised hover:text-gold-400"
                 )
               }
             >

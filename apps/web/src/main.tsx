@@ -8,7 +8,7 @@ import { router } from "@/router"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider>
+    <ThemeProvider defaultTheme="dark">
       <RouterProvider router={router} />
     </ThemeProvider>
   </StrictMode>

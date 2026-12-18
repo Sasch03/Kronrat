@@ -4,6 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RR2 Tools – Royal Revolt 2 Rechner &amp; Simulator</title>
+    <script>
+      // Farbmodus vor dem ersten Zeichnen setzen, damit die Seite nicht aufblitzt.
+      // Muss zu storageKey/defaultTheme des ThemeProviders passen.
+      ;(function () {
+        var theme = "dark"
+        try {
+          theme = localStorage.getItem("theme") || "dark"
+        } catch (e) {}
+        if (theme === "system") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+        }
+        document.documentElement.classList.add(
+          theme === "light" ? "light" : "dark"
+        )
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
