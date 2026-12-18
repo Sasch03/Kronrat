@@ -1,48 +1,44 @@
 import { Calculator, Swords, type LucideIcon } from "lucide-react"
 
+import type { Messages } from "@/i18n/de"
+
 export type ToolStatus = "planned" | "available"
 
+/** Schlüssel des Werkzeugs – verweist auf die Texte unter t.tools.<id> */
+export type ToolId = keyof Messages["tools"]
+
 export type Tool = {
-  /** Pfad der Seite, z. B. "/rechner" */
+  id: ToolId
+  /** Pfad der Seite, z. B. "/calculator" */
   path: string
-  title: string
-  description: string
   icon: LucideIcon
   status: ToolStatus
 }
 
 /**
- * Alle Werkzeuge der Seite. Startseite und Navigation werden daraus erzeugt –
- * ein neues Werkzeug braucht hier nur einen Eintrag (plus Route in router.tsx).
+ * Alle Werkzeuge der Seite. Startseite und Navigation werden daraus erzeugt.
+ * Ein neues Werkzeug braucht hier einen Eintrag, Texte in i18n/de.ts und
+ * i18n/en.ts sowie eine Route in router.tsx.
  */
 export const tools: Tool[] = [
   {
-    path: "/rechner",
-    title: "Rechner",
-    description:
-      "Berechne Ressourcen, Kosten und weitere Werte für deine Planung.",
+    id: "calculator",
+    path: "/calculator",
     icon: Calculator,
     status: "planned",
   },
   {
+    id: "simulator",
     path: "/simulator",
-    title: "Simulator",
-    description:
-      "Simuliere Spielsituationen und vergleiche verschiedene Konfigurationen.",
     icon: Swords,
     status: "planned",
   },
 ]
 
-export const statusLabel: Record<ToolStatus, string> = {
-  planned: "Demnächst verfügbar",
-  available: "Öffnen",
-}
-
-export function getTool(path: string): Tool {
-  const tool = tools.find((t) => t.path === path)
+export function getTool(id: ToolId): Tool {
+  const tool = tools.find((t) => t.id === id)
   if (!tool) {
-    throw new Error(`Unbekanntes Werkzeug: ${path}`)
+    throw new Error(`Unbekanntes Werkzeug: ${id}`)
   }
   return tool
 }

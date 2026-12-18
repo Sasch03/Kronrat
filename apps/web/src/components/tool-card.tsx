@@ -2,10 +2,13 @@ import { ChevronRight } from "lucide-react"
 import { Link } from "react-router"
 
 import { CornerGems } from "@/components/ornament"
-import { statusLabel, type Tool } from "@/tools"
+import { useLanguage } from "@/i18n/language-provider"
+import type { Tool } from "@/tools"
 
 export function ToolCard({ tool }: { tool: Tool }) {
+  const { t } = useLanguage()
   const Icon = tool.icon
+  const text = t.tools[tool.id]
 
   return (
     <Link
@@ -27,14 +30,14 @@ export function ToolCard({ tool }: { tool: Tool }) {
         </div>
 
         <h2 className="font-serif text-2xl font-semibold text-ink-heading">
-          {tool.title}
+          {text.title}
         </h2>
 
-        <p className="mt-3 leading-6 text-ink-muted">{tool.description}</p>
+        <p className="mt-3 leading-6 text-ink-muted">{text.description}</p>
 
         <div className="mt-7 border-t border-line pt-4">
           <span className="inline-block rounded-full border border-trim-800 bg-panel px-3 py-1 text-xs tracking-[0.18em] text-trim-500 uppercase">
-            {statusLabel[tool.status]}
+            {t.status[tool.status]}
           </span>
         </div>
       </article>

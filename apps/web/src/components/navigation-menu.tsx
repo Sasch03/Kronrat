@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Castle, Menu, type LucideIcon } from "lucide-react"
-import { NavLink } from "react-router"
+import { NavLink, useLocation } from "react-router"
 
 import {
   Sheet,
@@ -13,14 +13,10 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 
 import { Divider } from "@/components/ornament"
+import { useLanguage } from "@/i18n/language-provider"
 import { tools } from "@/tools"
 
 type NavItem = { path: string; title: string; icon: LucideIcon }
-
-const navItems: NavItem[] = [
-  { path: "/", title: "Startseite", icon: Castle },
-  ...tools,
-]
 
 const rivets = [
   "top-1 left-1",
@@ -30,14 +26,27 @@ const rivets = [
 ]
 
 export function NavigationMenu() {
-  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  const { t } = useLanguage()
+
+  // Das Menü gilt nur für die Seite, auf der es geöffnet wurde: Bei jedem
+  // Seitenwechsel (Klick, Zurück-Taste, Link) ist es automatisch wieder zu.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null)
+
+  const navItems: NavItem[] = [
+    { path: "/", title: t.nav.home, icon: Castle },
+    ...tools.map((tool) => ({
+      path: tool.path,
+      title: t.tools[tool.id].title,
+      icon: tool.icon,
+    })),
+  ]
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger
-        className="group knob size-11"
-        aria-label="Navigation öffnen"
-      >
+      <SheetTrigger className="group knob size-11" aria-label={t.nav.open}>
         {rivets.map((position) => (
           <span
             key={position}
@@ -64,11 +73,11 @@ export function NavigationMenu() {
 
             <div>
               <SheetTitle className="font-serif text-xl tracking-wide text-gold-400">
-                Royal Revolt 2
+                {t.header.brand}
               </SheetTitle>
 
               <SheetDescription className="text-ink-faint">
-                Rechner & Simulator
+                {t.header.tagline}
               </SheetDescription>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { createHashRouter } from "react-router"
+import { createHashRouter, Navigate } from "react-router"
 
 import App from "@/App"
 import { Calculator } from "@/pages/calculator"
@@ -7,7 +7,7 @@ import { NotFound } from "@/pages/not-found"
 import { Simulator } from "@/pages/simulator"
 
 /**
- * Hash-Routing (#/rechner), weil GitHub Pages nur statische Dateien ausliefert:
+ * Hash-Routing (#/calculator), weil GitHub Pages nur statische Dateien ausliefert:
  * So funktionieren auch Neuladen und direkte Links auf Unterseiten.
  */
 export const router = createHashRouter([
@@ -16,7 +16,9 @@ export const router = createHashRouter([
     element: <App />,
     children: [
       { index: true, element: <Home /> },
-      { path: "rechner", element: <Calculator /> },
+      { path: "calculator", element: <Calculator /> },
+      // Alte deutsche Adresse leitet auf die neue weiter
+      { path: "rechner", element: <Navigate to="/calculator" replace /> },
       { path: "simulator", element: <Simulator /> },
       { path: "*", element: <NotFound /> },
     ],

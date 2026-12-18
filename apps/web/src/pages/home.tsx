@@ -2,9 +2,12 @@ import { Castle, Shield } from "lucide-react"
 
 import { Divider } from "@/components/ornament"
 import { ToolCard } from "@/components/tool-card"
+import { useLanguage } from "@/i18n/language-provider"
 import { tools } from "@/tools"
 
 export function Home() {
+  const { t } = useLanguage()
+
   return (
     <main className="relative flex-1 overflow-hidden">
       <div
@@ -25,11 +28,11 @@ export function Home() {
           </div>
 
           <p className="mb-4 text-xs font-semibold tracking-[0.35em] text-trim-500 uppercase">
-            Royal Revolt 2 Tools
+            {t.home.eyebrow}
           </p>
 
           <h1 className="font-serif text-4xl font-bold tracking-wide text-ink sm:text-5xl lg:text-6xl">
-            Willkommen, König
+            {t.home.title}
           </h1>
 
           <Divider
@@ -38,8 +41,7 @@ export function Home() {
           />
 
           <p className="mx-auto max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
-            Rechner und Simulatoren für Royal Revolt 2. Wähle ein Werkzeug und
-            plane deine nächsten Schritte.
+            {t.home.intro}
           </p>
         </div>
 
