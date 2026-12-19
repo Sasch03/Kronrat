@@ -274,6 +274,7 @@ export function Simulator() {
               onSelect={setSelected}
               draw={draw}
               ownAlliance={scenario.ownAlliance}
+              allianceNames={scenario.allianceNames}
               area={towerArea}
               territory={showTerritory ? territory : undefined}
             />

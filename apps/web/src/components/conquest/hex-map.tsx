@@ -7,7 +7,7 @@
  * Zoom immer über die Knöpfe oder Strg + Mausrad.
  */
 
-import { Maximize, Minus, Plus } from "lucide-react"
+import { Castle, Maximize, Minus, Plus } from "lucide-react"
 import {
   memo,
   useEffect,
@@ -37,7 +37,12 @@ import {
   mapTiles,
   type MapLayout,
 } from "@/lib/conquest/map"
-import type { AllianceSlot, FeatureId, Scenario } from "@/lib/conquest/scenario"
+import {
+  allianceSlots,
+  type AllianceSlot,
+  type FeatureId,
+  type Scenario,
+} from "@/lib/conquest/scenario"
 import type { TerrainId } from "@/lib/conquest/terrain"
 import { claimOwner, type Territory } from "@/lib/conquest/territory"
 import { buildConflict } from "@/lib/conquest/watchtower"
@@ -52,6 +57,8 @@ import { TERRAIN_STROKE, terrainStyles } from "./terrain-style"
 
 /** Kantenlänge eines Felds in Kartenpunkten; der Zoom skaliert sie */
 const SIZE = 30
+/** Rand um das Raster; in seinen Ecken stehen die Festungen der Allianzen */
+const FRAME = 56
 const MIN_ZOOM = 0.25
 const MAX_ZOOM = 2
 const ZOOM_STEP = 1.25
@@ -86,6 +93,8 @@ type HexMapProps = {
   draw?: DrawHandlers
   /** Eigene Allianz: ihre Türme bekommen einen zusätzlichen Ring */
   ownAlliance: AllianceSlot | null
+  /** Namen der Allianzen: Festungen mit Namen erscheinen in Allianzfarbe */
+  allianceNames: Scenario["allianceNames"]
   /** Hervorgehobene Fläche, z. B. das Gebiet des gewählten Turms */
   area?: { hexes: Hex[]; color: string }
   /** Gesetzt = Allianzgebiete einfärben und umranden */
@@ -100,6 +109,7 @@ export function HexMap({
   onSelect,
   draw,
   ownAlliance,
+  allianceNames,
   area,
   territory,
 }: HexMapProps) {
@@ -107,7 +117,11 @@ export function HexMap({
   const viewport = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
   const [zoom, setZoom] = useState(1)
-  const { width, height } = mapSize(layout, SIZE)
+  const grid = mapSize(layout, SIZE)
+  // Ganze Zeichenfläche: Raster und Rand. Koordinaten bleiben wie im Raster,
+  // der Rand liegt bei negativen Werten bzw. jenseits der Rasterbreite
+  const width = grid.width + 2 * FRAME
+  const height = grid.height + 2 * FRAME
 
   /* -------------------------------------------------------------- */
   /* Zoom: der Punkt unter der Bildmitte (oder dem Mauszeiger) bleibt */
@@ -183,8 +197,8 @@ export function HexMap({
     const scale = zoomFactor(element)
     const { x, y } = hexCenter(selected, SIZE)
     const margin = SIZE * 2 * scale
-    const left = x * scale
-    const top = y * scale
+    const left = (x + FRAME) * scale
+    const top = (y + FRAME) * scale
     const visible =
       left > element.scrollLeft + margin &&
       left < element.scrollLeft + element.clientWidth - margin &&
@@ -209,8 +223,8 @@ export function HexMap({
     if (!box) return null
     const scale = box.width / width
     const hex = hexAtPoint(
-      (event.clientX - box.left) / scale,
-      (event.clientY - box.top) / scale,
+      (event.clientX - box.left) / scale - FRAME,
+      (event.clientY - box.top) / scale - FRAME,
       SIZE
     )
     return isOnMap(layout, hex) ? hex : null
@@ -345,7 +359,7 @@ export function HexMap({
           aria-label={t.simulator.map.description(
             new Intl.NumberFormat(locale).format(mapTiles(layout).length)
           )}
-          viewBox={`0 0 ${width} ${height}`}
+          viewBox={`${-FRAME} ${-FRAME} ${width} ${height}`}
           width={width * zoom}
           height={height * zoom}
           className="mx-auto block"
@@ -386,6 +400,13 @@ export function HexMap({
           {territory && (
             <TerritoryBorders layout={layout} claims={territory.claims} />
           )}
+
+          <Fortresses
+            width={grid.width}
+            height={grid.height}
+            names={allianceNames}
+            ownAlliance={ownAlliance}
+          />
 
           {/* Auswahl, Nachbarn und Pinselvorschau über dem Raster */}
           <g className="pointer-events-none">
@@ -431,7 +452,8 @@ export function HexMap({
       </div>
 
       {/* Zoom-Knöpfe schweben über der Karte */}
-      <div className="absolute top-3 right-3 flex flex-col items-center gap-2">
+      {/* Rechts mittig: In den Ecken stehen die Festungen */}
+      <div className="absolute top-1/2 right-3 flex -translate-y-1/2 flex-col items-center gap-2">
         <button
           type="button"
           className="knob disabled:pointer-events-none disabled:opacity-40"
@@ -682,6 +704,103 @@ const TerritoryBorders = memo(function TerritoryBorders({
     </g>
   )
 })
+
+/**
+ * Die Festungen der vier Allianzen, außerhalb des Rasters in den Ecken des
+ * Rands: 1 oben links, 2 oben rechts, 3 unten links, 4 unten rechts
+ */
+const Fortresses = memo(function Fortresses({
+  width,
+  height,
+  names,
+  ownAlliance,
+}: {
+  /** Größe des Rasters ohne Rand */
+  width: number
+  height: number
+  names: Scenario["allianceNames"]
+  ownAlliance: AllianceSlot | null
+}) {
+  const offset = FRAME / 2
+  const positions: Record<AllianceSlot, { x: number; y: number }> = {
+    1: { x: -offset, y: -offset },
+    2: { x: width + offset, y: -offset },
+    3: { x: -offset, y: height + offset },
+    4: { x: width + offset, y: height + offset },
+  }
+  return (
+    <g className="pointer-events-none">
+      {allianceSlots.map((slot) => {
+        const { x, y } = positions[slot]
+        return (
+          <FortressBadge
+            key={slot}
+            alliance={slot}
+            named={names[slot - 1].trim() !== ""}
+            own={ownAlliance === slot}
+            x={round(x)}
+            y={round(y)}
+          />
+        )
+      })}
+    </g>
+  )
+})
+
+/**
+ * Burg-Symbol: in Allianzfarbe, sobald die Allianz einen Namen hat;
+ * vorher dunkel mit gestricheltem Rand in ihrer Farbe
+ */
+function FortressBadge({
+  alliance,
+  named,
+  own,
+  x,
+  y,
+}: {
+  alliance: AllianceSlot
+  named: boolean
+  own: boolean
+  x: number
+  y: number
+}) {
+  const style = allianceStyles[alliance]
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {own && (
+        <rect
+          x={-23}
+          y={-23}
+          width={46}
+          height={46}
+          rx={12}
+          fill="none"
+          stroke={style.fill}
+          strokeWidth={2.5}
+        />
+      )}
+      <rect
+        x={-18}
+        y={-18}
+        width={36}
+        height={36}
+        rx={9}
+        fill={named ? style.fill : FEATURE_BADGE}
+        fillOpacity={named ? 1 : 0.85}
+        stroke={named ? "#ffffff" : style.fill}
+        strokeWidth={2}
+        strokeDasharray={named ? undefined : "5 3"}
+      />
+      <Castle
+        x={-11}
+        y={-11}
+        size={22}
+        color={named ? style.text : style.fill}
+        strokeWidth={2}
+      />
+    </g>
+  )
+}
 
 function FeatureBadge({
   feature,

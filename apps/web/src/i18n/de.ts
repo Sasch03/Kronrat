@@ -215,7 +215,7 @@ export const de = {
     },
     alliances: {
       title: "Allianzen",
-      hint: "Jede Allianz startet mit ihrer Festung in einer Ecke der Karte. Gib ihnen Namen und markiere deine eigene – ihre Türme bekommen einen Ring.",
+      hint: "Jede Allianz startet mit ihrer Festung in einer Ecke der Karte. Gib ihnen Namen – dann erscheint ihre Burg in ihrer Farbe – und markiere deine eigene: ihre Burg und Türme bekommen einen Ring.",
       corners: {
         1: "Oben links",
         2: "Oben rechts",

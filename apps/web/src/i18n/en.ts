@@ -207,7 +207,7 @@ export const en: Messages = {
     },
     alliances: {
       title: "Alliances",
-      hint: "Each alliance starts with its stronghold in one corner of the map. Name them and mark your own – its towers get a ring.",
+      hint: "Each alliance starts with its stronghold in one corner of the map. Name them – their castle then shows in their colour – and mark your own: its castle and towers get a ring.",
       corners: {
         1: "Top left",
         2: "Top right",
