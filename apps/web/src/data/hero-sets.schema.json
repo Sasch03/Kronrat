@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Heldensets für das Kronrat-Wiki",
+  "description": "Eigene Zusammenstellungen der Ausrüstung. npm test prüft, ob alle Gegenstände existieren.",
+  "type": "object",
+  "required": [
+    "sets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "purposes",
+          "items"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name des Heldensets, z. B. \"XP-Farm Midgame\""
+          },
+          "purposes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Wofür das Set gedacht ist: xp = XP, gold = Gold, pearls = Perlen, skulls = Schädel, medals = Medaillen, treasure = Schätze",
+            "items": {
+              "enum": [
+                "xp",
+                "gold",
+                "pearls",
+                "skulls",
+                "medals",
+                "treasure"
+              ]
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "Kurze Beschreibung: wann und wie man das Set einsetzt"
+          },
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Ein Gegenstand je Platz; Plätze ohne Angabe bleiben leer",
+            "properties": {
+              "helmet": {
+                "type": "string",
+                "description": "Helm: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "cape": {
+                "type": "string",
+                "description": "Umhang: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "armor": {
+                "type": "string",
+                "description": "Rüstung: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "pauldrons": {
+                "type": "string",
+                "description": "Schulterschutz: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "weapon": {
+                "type": "string",
+                "description": "Waffe: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "gauntlets": {
+                "type": "string",
+                "description": "Handschuhe: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "ring": {
+                "type": "string",
+                "description": "Ring: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "belt": {
+                "type": "string",
+                "description": "Gürtel: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              },
+              "boots": {
+                "type": "string",
+                "description": "Stiefel: Name des Gegenstands wie unter Wiki › Ausrüstung, z. B. \"Tourney Headgear\". Gibt es den Namen mehrfach, die id angeben."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

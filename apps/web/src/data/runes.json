@@ -1,0 +1,1078 @@
+{
+  "importedAt": "2026-12-19T00:39:58.379Z",
+  "url": "https://royal-revolt-2.fandom.com/wiki/Runes",
+  "lastEdited": "2023-05-12T13:51:14Z",
+  "runes": [
+    {
+      "id": "unit-damage",
+      "type": "units",
+      "name": "Increased Damage",
+      "description": "Percental increase of attack damage for a unit.",
+      "label": "Damage Bonus",
+      "icon": "damage",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+5%",
+        "+7%",
+        "+10%"
+      ]
+    },
+    {
+      "id": "unit-speed",
+      "type": "units",
+      "name": "Increased Speed",
+      "description": "Percental increase of movement speed for a unit.",
+      "label": "Speed Bonus",
+      "icon": "speed",
+      "values": [
+        "+1%",
+        "+3%",
+        "+5%",
+        "+7%",
+        "+9%",
+        "+12%",
+        "+15%"
+      ]
+    },
+    {
+      "id": "unit-attack-rate",
+      "type": "units",
+      "name": "Increased Attack Rate",
+      "description": "Percental increase of attack rate for a unit.",
+      "label": "Attack Rate Bonus",
+      "icon": "attackRate",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+5%",
+        "+7%",
+        "+10%"
+      ]
+    },
+    {
+      "id": "unit-range",
+      "type": "units",
+      "name": "Increased Range",
+      "description": "Percental increase of range for a unit.",
+      "label": "Range Bonus",
+      "icon": "range",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+5%",
+        "+7%",
+        "+10%"
+      ]
+    },
+    {
+      "id": "unit-health",
+      "type": "units",
+      "name": "Increased Health",
+      "description": "Percental increase of health for a unit.",
+      "label": "Health Bonus",
+      "icon": "health",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+5%",
+        "+7%",
+        "+10%"
+      ]
+    },
+    {
+      "id": "unit-knight",
+      "type": "units",
+      "name": "Knight: Fearless",
+      "description": "Knights have increased fire resistance.",
+      "label": "Resistance",
+      "icon": "fire",
+      "values": [
+        "+5%",
+        "+10%",
+        "+15%",
+        "+20%",
+        "+25%",
+        "+32%",
+        "+40%"
+      ],
+      "unique": {
+        "description": "Knights have a chance to cause fear on hit.",
+        "icon": "fear",
+        "from": "15%",
+        "to": "35%"
+      }
+    },
+    {
+      "id": "unit-werewolf",
+      "type": "units",
+      "name": "Werewolf: Leader of the Pack",
+      "description": "Werewolf causes bleed damage over time.",
+      "label": "Bleed",
+      "icon": "bleed",
+      "values": [
+        "+5%",
+        "+8%",
+        "+11%",
+        "+14%",
+        "+17%",
+        "+20%",
+        "+25%"
+      ],
+      "unique": {
+        "description": "Werewolf howls summon a pack of wolf cubs.",
+        "icon": null,
+        "from": "8s",
+        "to": "20s"
+      }
+    },
+    {
+      "id": "unit-mortar",
+      "type": "units",
+      "name": "Mortar: Toxicity",
+      "description": "Increases the movement speed of the Mortar. Mortars also attack Obstacles.",
+      "label": "Speed",
+      "icon": "speed",
+      "values": [
+        "+2%",
+        "+4%",
+        "+8%",
+        "+12%",
+        "+16%",
+        "+20%",
+        "+25%"
+      ],
+      "unique": {
+        "description": "Toxic puddles linger on the battlefield.",
+        "icon": "poison",
+        "from": "2s",
+        "to": "5s"
+      }
+    },
+    {
+      "id": "unit-pyromancer",
+      "type": "units",
+      "name": "Pyromancer: Inferno",
+      "description": "The Pyromancer's fireball now bounces n times. Each additional bounce deals -x% -x% reduced damage.",
+      "label": "Reduced damage per bounce",
+      "icon": "fire",
+      "values": [
+        "-80%",
+        "-50%",
+        "-33%",
+        "-25%",
+        "-20%",
+        "-16%",
+        "-14%"
+      ],
+      "extras": [
+        "1 Bounce",
+        "2 Bounces",
+        "3 Bounces",
+        "4 Bounces",
+        "5 Bounces",
+        "6 Bounces"
+      ],
+      "unique": {
+        "description": "The Pyromancer's initial fireball has a +15,00% to +30,00% chance to create a lava coil on impact.",
+        "icon": "fire",
+        "from": "15%",
+        "to": "30%"
+      }
+    },
+    {
+      "id": "unit-ogre",
+      "type": "units",
+      "name": "Ogre: Vacuum",
+      "description": "Ogres have increased Slow Resistance.",
+      "label": "Resistance",
+      "icon": "slowdown",
+      "values": [
+        "+5%",
+        "+20%",
+        "+35%",
+        "+50%",
+        "+65%",
+        "+80%",
+        "+100%"
+      ],
+      "unique": {
+        "description": "Ogres have a chance to pulls in units on hit.",
+        "icon": null,
+        "from": "15%",
+        "to": "40%"
+      }
+    },
+    {
+      "id": "unit-archer",
+      "type": "units",
+      "name": "Archer: Huntsman",
+      "description": "The Archer heals himself each time he hits the enemy.",
+      "label": "Life on Hit",
+      "icon": "healing",
+      "values": [
+        "+10",
+        "+20",
+        "+40",
+        "+60",
+        "+80",
+        "+100",
+        "+140"
+      ],
+      "unique": {
+        "description": "Archers fire an additional, weaker arrow.",
+        "icon": "piercing",
+        "from": "20%",
+        "to": "50%"
+      }
+    },
+    {
+      "id": "unit-cultist",
+      "type": "units",
+      "name": "Cultist: Dragon Queen",
+      "description": "The Cultist's attacks haven increased area of effect.",
+      "label": "Area of Effect",
+      "icon": "evilEye",
+      "values": [
+        "+5%",
+        "+15%",
+        "+25%",
+        "+35%",
+        "+45%",
+        "+60%",
+        "+80%"
+      ],
+      "unique": {
+        "description": "A Dragon is summoned, whenever a target marked with Evil Eyes dies.",
+        "icon": "summon",
+        "from": "1",
+        "to": "2",
+        "note": {
+          "label": "Dragon Dash",
+          "value": "1,100"
+        }
+      }
+    },
+    {
+      "id": "unit-viking",
+      "type": "units",
+      "name": "Viking: Warlord",
+      "description": "The Viking's Shield attacks have a chance to translocate targets.",
+      "label": "Translocation Chance",
+      "icon": "translocation",
+      "values": [
+        "+7%",
+        "+10%",
+        "+13%",
+        "+16%",
+        "+20%",
+        "+25%",
+        "+30%"
+      ],
+      "unique": {
+        "description": "Each Viking brings their own small army of Knights into battle.",
+        "icon": "summon",
+        "from": "2",
+        "to": "4"
+      }
+    },
+    {
+      "id": "unit-mummy",
+      "type": "units",
+      "name": "Mummy: Nephren-Ka",
+      "description": "Mummies attack Obstacles now and deal additional instant Ice Damage based on their Attack Damage.",
+      "label": "Damage Bonus",
+      "icon": "ice",
+      "values": [
+        "+5%",
+        "+9%",
+        "+13%",
+        "+17%",
+        "+21%",
+        "+25%",
+        "+30%"
+      ],
+      "unique": {
+        "description": "Mummies transform into a sarcophaghus that explodes for 10-20% Ice Damage of the Mummy's max HP after 6 seconds.",
+        "icon": "ice",
+        "from": "10%",
+        "to": "20%",
+        "note": {
+          "label": "Sarcophagus Duration",
+          "value": "6s"
+        }
+      }
+    },
+    {
+      "id": "spell-cooldown",
+      "type": "spells",
+      "name": "Reduced Cooldown",
+      "description": "Percental decrease of cooldown for a spell.",
+      "label": "Cooldown",
+      "icon": "cooldown",
+      "values": [
+        "-1%",
+        "-2%",
+        "-3%",
+        "-4%",
+        "-5%",
+        "-6%",
+        "-7%"
+      ]
+    },
+    {
+      "id": "spell-power",
+      "type": "spells",
+      "name": "Increased Power",
+      "description": "Percental increase of power for a spell.",
+      "label": "Damage Bonus",
+      "icon": "damage",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+5%",
+        "+6%",
+        "+7%"
+      ]
+    },
+    {
+      "id": "spell-hammerstrike",
+      "type": "spells",
+      "name": "Hammerstrike: Aftershock",
+      "description": "Hammerstrike has a chance to cause stun on hit.",
+      "label": "Stun Chance",
+      "icon": "stun",
+      "values": [
+        "+10%",
+        "+15%",
+        "+20%",
+        "+25%",
+        "+32%",
+        "+40%",
+        "+50%"
+      ],
+      "unique": {
+        "description": "Each Hammerstrike is followed by a second one.",
+        "icon": "ability",
+        "from": "40%",
+        "to": "75%"
+      }
+    },
+    {
+      "id": "spell-black-magic",
+      "type": "spells",
+      "name": "Black Magic: Dark Lich",
+      "description": "Ghosts units are being summoned with an additional HP Bonus.",
+      "label": "Ghost HP Bonus",
+      "icon": "health",
+      "values": [
+        "+10%",
+        "+20%",
+        "+30%",
+        "+40%",
+        "+50%",
+        "+60%",
+        "+75%"
+      ],
+      "unique": {
+        "description": "Drains enemies of their health to heal Hero and units with it.",
+        "icon": "healing",
+        "from": "3s",
+        "to": "6s"
+      }
+    },
+    {
+      "id": "spell-sonic-blast",
+      "type": "spells",
+      "name": "Sonic Blast: Vortex",
+      "description": "Increases the duration of Sonic Blast.",
+      "label": "Spell Duration",
+      "icon": "cooldown",
+      "values": [
+        "+10%",
+        "+15%",
+        "+20%",
+        "+25%",
+        "+30%",
+        "+40%",
+        "+50%"
+      ],
+      "unique": {
+        "description": "Each Hammerstrike is followed by a second one.",
+        "icon": "range",
+        "from": "2",
+        "to": "5"
+      }
+    },
+    {
+      "id": "spell-earthquake",
+      "type": "spells",
+      "name": "Earthquake: Epicenter",
+      "description": "Increases the power of the Knockback.",
+      "label": "Knockback Bonus",
+      "icon": "knockback",
+      "values": [
+        "+30%",
+        "+40%",
+        "+50%",
+        "+60%",
+        "+70%",
+        "+80%",
+        "+100%"
+      ],
+      "unique": {
+        "description": "A second tremor is simultaneously sent in the opposite direction.",
+        "icon": null,
+        "from": "30%",
+        "to": "80%"
+      }
+    },
+    {
+      "id": "obstacle-power",
+      "type": "obstacles",
+      "name": "Increased Power",
+      "description": "Percental increase of power for an obstacle.",
+      "label": "Damage Bonus",
+      "icon": "damage",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+7%",
+        "+11%",
+        "+17%"
+      ]
+    },
+    {
+      "id": "obstacle-health",
+      "type": "obstacles",
+      "name": "Increased Health",
+      "description": "Percental increase of health for an obstacle.",
+      "label": "Health Bonus",
+      "icon": "health",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+7%",
+        "+11%",
+        "+17%"
+      ]
+    },
+    {
+      "id": "obstacle-arrow-tower",
+      "type": "obstacles",
+      "name": "Arrow Tower: Bullseye",
+      "description": "Increases the Arrow Tower's Attack Rate.",
+      "label": "Attack Rate Bonus",
+      "icon": "attackRate",
+      "values": [
+        "+10%",
+        "+20%",
+        "+30%",
+        "+40%",
+        "+50%",
+        "+65%",
+        "+70%"
+      ],
+      "unique": {
+        "description": "Every 8 to 4 arrow will kill a unit instantly.",
+        "icon": null,
+        "from": "8",
+        "to": "4"
+      }
+    },
+    {
+      "id": "obstacle-bomb-tower",
+      "type": "obstacles",
+      "name": "Bomb Tower: Payload",
+      "description": "Bombs have an increased explosion radius.",
+      "label": "Damage Range",
+      "icon": "range",
+      "values": [
+        "+20%",
+        "+30%",
+        "+40%",
+        "+50%",
+        "+60%",
+        "+80%",
+        "+100%"
+      ],
+      "unique": {
+        "description": "Bomb Towers periodically fire Intimidate-Bombs that detonate instantly.",
+        "icon": "blunt",
+        "from": "8s",
+        "to": "3s"
+      }
+    },
+    {
+      "id": "obstacle-firebolt-tower",
+      "type": "obstacles",
+      "name": "Firebolt Tower: Supression",
+      "description": "Firebolt Towers periodically launch exploding missiles.",
+      "label": "Missile Interval",
+      "icon": "missile",
+      "values": [
+        "8s",
+        "7s",
+        "6s",
+        "5s",
+        "4s",
+        "3s",
+        "2s"
+      ],
+      "unique": {
+        "description": "Firebolt Towers slow their targets.",
+        "icon": "slowdown",
+        "from": "20%",
+        "to": "40%"
+      }
+    },
+    {
+      "id": "obstacle-skull-tower",
+      "type": "obstacles",
+      "name": "Skull Tower: Megabomb",
+      "description": "Skull Tower additionally fire a Megabomb.",
+      "label": "Megabomb Cooldown",
+      "icon": "bomb",
+      "values": [
+        "10s",
+        "9s",
+        "8s",
+        "7s",
+        "6s",
+        "3s",
+        "2s"
+      ],
+      "unique": {
+        "description": "Megabombs explode into Cluster Bombs.",
+        "icon": "bomb",
+        "from": "5",
+        "to": "20"
+      }
+    },
+    {
+      "id": "obstacle-barricade",
+      "type": "obstacles",
+      "name": "Barricade: Volatility",
+      "description": "Barricades explode when destroyed, dealing damage based on their maximum health.",
+      "label": "Explosion Damage",
+      "icon": "blunt",
+      "values": [
+        "+8%",
+        "+12%",
+        "+14%",
+        "+16%",
+        "+18%",
+        "+20%",
+        "+25%"
+      ],
+      "unique": {
+        "description": "Percental increase of health for a Barricade.",
+        "icon": "health",
+        "from": "11%",
+        "to": "17%"
+      }
+    },
+    {
+      "id": "obstacle-blockade",
+      "type": "obstacles",
+      "name": "Blockade: Protection",
+      "description": "Percental increase of health for a Blockade.",
+      "label": "Health Bonus",
+      "icon": "health",
+      "values": [
+        "+2%",
+        "+4%",
+        "+7%",
+        "+10%",
+        "+13%",
+        "+16%",
+        "+19%"
+      ],
+      "unique": {
+        "description": "Units jumping over the Blockade gain a shield.",
+        "icon": "shieldhealth",
+        "from": "8%",
+        "to": "20%"
+      }
+    },
+    {
+      "id": "obstacle-frost-tower",
+      "type": "obstacles",
+      "name": "Frost Tower: Yeti Den",
+      "description": "A Yeti is spawned every x amount of seconds.",
+      "label": "Yeti Interval",
+      "icon": "summon",
+      "values": [
+        "+26s",
+        "+24s",
+        "+22s",
+        "+20s",
+        "+18s",
+        "+16s",
+        "+14s"
+      ],
+      "unique": {
+        "description": "The Frost Tower launches a Snowball every 5s-2s seconds.",
+        "icon": "ice",
+        "from": "5s",
+        "to": "2s"
+      }
+    },
+    {
+      "id": "item-health",
+      "type": "items",
+      "name": "Hero Health",
+      "description": "Increases the Hero's health.",
+      "label": "Hero Health",
+      "icon": "health",
+      "values": [
+        "+200",
+        "+300",
+        "+400",
+        "+500",
+        "+600",
+        "+700",
+        "+1000"
+      ]
+    },
+    {
+      "id": "item-increased-health",
+      "type": "items",
+      "name": "Increased Hero Health",
+      "description": "Percental increase of Hero Health for an item.",
+      "label": "Health Increase",
+      "icon": "health",
+      "values": [
+        "+1%",
+        "+2%",
+        "+3%",
+        "+4%",
+        "+5%",
+        "+6%",
+        "+8%"
+      ]
+    },
+    {
+      "id": "item-leadership",
+      "type": "items",
+      "name": "Leadership Boost",
+      "description": "Adds Leadership.",
+      "label": "Leadership Boost",
+      "icon": "leadership",
+      "values": [
+        "+100",
+        "+200",
+        "+300",
+        "+400",
+        "+500",
+        "+600",
+        "+800"
+      ]
+    },
+    {
+      "id": "item-increased-leadership",
+      "type": "items",
+      "name": "Increased Leadership",
+      "description": "Percental increase of Leadership for an item.",
+      "label": "Leadership Increase",
+      "icon": "leadership",
+      "values": [
+        "+3%",
+        "+4%",
+        "+5%",
+        "+6%",
+        "+7%",
+        "+8%",
+        "+10%"
+      ]
+    },
+    {
+      "id": "item-normal-damage",
+      "type": "items",
+      "name": "Normal Damage",
+      "description": "Adds normal damage to your weapon strikes.",
+      "label": "Normal Damage",
+      "icon": "normal",
+      "values": [
+        "+50",
+        "+100",
+        "+200",
+        "+300",
+        "+400",
+        "+500",
+        "+650"
+      ]
+    },
+    {
+      "id": "item-increased-normal-damage",
+      "type": "items",
+      "name": "Increased Normal Damage",
+      "description": "Percental increase of normal damage for an item.",
+      "label": "Increased Normal Damage",
+      "icon": "normal",
+      "values": [
+        "+4%",
+        "+7%",
+        "+10%",
+        "+13%",
+        "+16%",
+        "+22%",
+        "+33%"
+      ]
+    },
+    {
+      "id": "item-fire-resistance",
+      "type": "items",
+      "name": "Fire Resistance",
+      "description": "Fire Resistance reduces the amount of fire damage you receive.",
+      "label": "Fire Resistance",
+      "icon": "fireResistance",
+      "values": [
+        "+500",
+        "+1,000",
+        "+2,000",
+        "+3,000",
+        "+4,000",
+        "+5,000",
+        "+6,500"
+      ]
+    },
+    {
+      "id": "item-poison-resistance",
+      "type": "items",
+      "name": "Poison Resistance",
+      "description": "Poison Resistance reduces the amount of poison damage you receive.",
+      "label": "Poison Resistance",
+      "icon": "poisonResistance",
+      "values": [
+        "+500",
+        "+1,000",
+        "+2,000",
+        "+3,000",
+        "+4,000",
+        "+5,000",
+        "+6,500"
+      ]
+    },
+    {
+      "id": "item-ice-resistance",
+      "type": "items",
+      "name": "Ice Resistance",
+      "description": "Ice Resistance reduces the amount of ice damage you receive.",
+      "label": "Ice Resistance",
+      "icon": "iceResistance",
+      "values": [
+        "+500",
+        "+1,000",
+        "+2,000",
+        "+3,000",
+        "+4,000",
+        "+5,000",
+        "+6,500"
+      ]
+    },
+    {
+      "id": "item-blunt-resistance",
+      "type": "items",
+      "name": "Blunt Resistance",
+      "description": "Blunt Resistance reduces the amount of blunt damage you receive.",
+      "label": "Blunt Resistance",
+      "icon": "bluntResistance",
+      "values": [
+        "+500",
+        "+1,000",
+        "+2,000",
+        "+3,000",
+        "+4,000",
+        "+5,000",
+        "+6,500"
+      ]
+    },
+    {
+      "id": "item-helmet",
+      "type": "items",
+      "name": "Helmet: Farmer",
+      "description": "Farmer decreases the Food cost of battles.",
+      "label": "Farmer",
+      "icon": "farmer",
+      "values": [
+        "+7%",
+        "+9%",
+        "+11%",
+        "+13%",
+        "+15%",
+        "+17%",
+        "+20%"
+      ],
+      "unique": {
+        "description": "Reduces the cooldown of Hero Scream.",
+        "icon": "battlecry",
+        "from": "30%",
+        "to": "35%"
+      }
+    },
+    {
+      "id": "item-armor",
+      "type": "items",
+      "name": "Amor: Gold Boost",
+      "description": "Gold Boost increases the amount of Gold you can win in battle.",
+      "label": "Gold Boost",
+      "icon": "gold",
+      "values": [
+        "+7%",
+        "+9%",
+        "+11%",
+        "+13%",
+        "+15%",
+        "+17%",
+        "+20%"
+      ],
+      "unique": {
+        "description": "Increases the Hero's movement speed.",
+        "icon": "speed",
+        "from": "30%",
+        "to": "35%"
+      }
+    },
+    {
+      "id": "item-gloves",
+      "type": "items",
+      "name": "Gloves: Treasure Hunter",
+      "description": "Treasure Hunter increases the chance to find Hidden Treasures.",
+      "label": "Treasure Hunter",
+      "icon": "treasure",
+      "values": [
+        "+5%",
+        "+9%",
+        "+11%",
+        "+13%",
+        "+15%",
+        "+17%",
+        "+20%"
+      ],
+      "unique": {
+        "description": "Increases the Hero's attack rate while affected by the Hero Scream.",
+        "icon": "attackRate",
+        "from": "30%",
+        "to": "70%"
+      }
+    }
+  ],
+  "costs": {
+    "required": [
+      {
+        "label": null,
+        "columns": [
+          "Rune Level",
+          "Runes Level 1 Required"
+        ],
+        "rows": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "25"
+          ],
+          [
+            "4",
+            "125"
+          ],
+          [
+            "5",
+            "625"
+          ],
+          [
+            "6",
+            "3,125"
+          ]
+        ]
+      }
+    ],
+    "upgrade": [
+      {
+        "label": "Item / Obstacle",
+        "columns": [
+          "Level",
+          "Runes Required",
+          "Pearls Required for 1 Rune",
+          "For 5 Runes"
+        ],
+        "rows": [
+          [
+            "2",
+            "5",
+            "{pearls} 75",
+            "{pearls} 375"
+          ],
+          [
+            "3",
+            "5",
+            "{pearls} 300",
+            "{pearls} 1,500"
+          ],
+          [
+            "4",
+            "5",
+            "{pearls} 1,200",
+            "{pearls} 6,000"
+          ],
+          [
+            "5",
+            "5",
+            "{pearls} 5,000",
+            "{pearls} 25,000"
+          ],
+          [
+            "6",
+            "1",
+            "{pearls} 20,000",
+            ""
+          ]
+        ]
+      },
+      {
+        "label": "Spell / Unit",
+        "columns": [
+          "Level",
+          "Runes Required",
+          "Pearls Required for 1 Rune",
+          "For 5 Runes"
+        ],
+        "rows": [
+          [
+            "2",
+            "5",
+            "{pearls} 125",
+            "{pearls} 625"
+          ],
+          [
+            "3",
+            "5",
+            "{pearls} 500",
+            "{pearls} 2,500"
+          ],
+          [
+            "4",
+            "5",
+            "{pearls} 2,000",
+            "{pearls} 10,000"
+          ],
+          [
+            "5",
+            "5",
+            "{pearls} 8,000",
+            "{pearls} 40,000"
+          ],
+          [
+            "6",
+            "1",
+            "{pearls} 32,000",
+            ""
+          ]
+        ]
+      }
+    ],
+    "apply": [
+      {
+        "label": "Items",
+        "columns": [
+          "Level",
+          "Pearls Cost",
+          "Unique Rune Pearls Cost"
+        ],
+        "rows": [
+          [
+            "1",
+            "{pearls} 50",
+            "{pearls} 50"
+          ],
+          [
+            "2",
+            "{pearls} 125",
+            "{pearls} 125"
+          ],
+          [
+            "3",
+            "{pearls} 250",
+            "{pearls} 250"
+          ],
+          [
+            "4",
+            "{pearls} 500",
+            "{pearls} 500"
+          ],
+          [
+            "5",
+            "{pearls} 1,000",
+            "{pearls} 1,000"
+          ],
+          [
+            "6",
+            "{pearls} 2,000",
+            "{pearls} 2,000"
+          ]
+        ]
+      },
+      {
+        "label": "Spell / Unit / Obstacle",
+        "columns": [
+          "Level",
+          "Pearls Cost",
+          "Unique Rune Pearls Cost"
+        ],
+        "rows": [
+          [
+            "1",
+            "{pearls} 100",
+            "{pearls} 250"
+          ],
+          [
+            "2",
+            "{pearls} 250",
+            "{pearls} 500"
+          ],
+          [
+            "3",
+            "{pearls} 500",
+            "{pearls} 1,000"
+          ],
+          [
+            "4",
+            "{pearls} 1,000",
+            "{pearls} 1,750"
+          ],
+          [
+            "5",
+            "{pearls} 2,000",
+            "{pearls} 2,500"
+          ],
+          [
+            "6",
+            "{pearls} 3,000",
+            "{pearls} 3,500"
+          ]
+        ]
+      }
+    ]
+  }
+}

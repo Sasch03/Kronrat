@@ -72,7 +72,7 @@ export type Cell = {
  * Teilt einen Text an einem Trenner, aber nicht innerhalb von
  * [[Links]] oder {{Vorlagen}}.
  */
-function splitTopLevel(text: string, separator: string): string[] {
+export function splitTopLevel(text: string, separator: string): string[] {
   const parts: string[] = []
   let depth = 0
   let start = 0
@@ -483,7 +483,24 @@ const ignoredFields = new Set(["name", "image", "caption", "video"])
  * Schriftrollen (im Wiki auch mit Unterstrich geschrieben)
  */
 /** Inhalt der Vorlage, die bei start mit "{{" beginnt, bis zur passenden "}}" */
-function templateBody(text: string, start: number): string {
+/**
+ * Benannte Parameter der Vorlage, die bei `start` beginnt, z. B.
+ * {{ {{{1|RuneTable}}} |name = Knight }} → name: "Knight". Schlüssel in
+ * Kleinbuchstaben, Werte ohne Leerraum am Rand.
+ */
+export function templateFields(
+  text: string,
+  start: number
+): Map<string, string> {
+  const fields = new Map<string, string>()
+  for (const part of splitTopLevel(templateBody(text, start), "|")) {
+    const field = part.match(/^\s*([a-z0-9_]+)\s*=([\s\S]*)$/i)
+    if (field) fields.set(field[1].toLowerCase(), field[2].trim())
+  }
+  return fields
+}
+
+export function templateBody(text: string, start: number): string {
   let depth = 0
   for (let i = start; i < text.length - 1; i++) {
     const pair = text.slice(i, i + 2)
@@ -636,7 +653,7 @@ export function extractLevelTables(wikitext: string): LabeledLevelTable[] {
 }
 
 /** Teilt den Wikitext in Abschnitte; Reiter eines <tabber> tragen ihren Namen */
-function tabSections(
+export function tabSections(
   wikitext: string
 ): { label: string | null; text: string }[] {
   const sections: { label: string | null; text: string }[] = []

@@ -22,6 +22,24 @@ export const router = createHashRouter([
       { path: "rechner", element: <Navigate to="/calculator" replace /> },
       { path: "wiki", element: <Wiki /> },
       { path: "wiki/:entryId", element: <Wiki /> },
+      // Runen: eine Unterseite je Gruppe, z. B. /wiki/runes/units
+      {
+        path: "wiki/runes",
+        element: <Navigate to="/wiki/runes/units" replace />,
+      },
+      { path: "wiki/runes/:runeSection", element: <Wiki /> },
+      // Ausrüstung: eine Unterseite je Platz, z. B. /wiki/equipment/helmet
+      {
+        path: "wiki/equipment",
+        element: <Navigate to="/wiki/equipment/helmet" replace />,
+      },
+      { path: "wiki/equipment/:equipmentSection", element: <Wiki /> },
+      // Heldensets: alle oder je Zweck, z. B. /wiki/hero-sets/xp
+      {
+        path: "wiki/hero-sets",
+        element: <Navigate to="/wiki/hero-sets/all" replace />,
+      },
+      { path: "wiki/hero-sets/:heroSetSection", element: <Wiki /> },
       { path: "simulator", element: <Simulator /> },
       { path: "*", element: <NotFound /> },
     ],

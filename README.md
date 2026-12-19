@@ -14,7 +14,7 @@ _English: Kronrat is an unofficial fan site with an upgrade calculator, a quick-
 | Werkzeug        | Was es kann                                                                                                                               | Stand     |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | Upgrade-Rechner | Gold und Bauzeit für die Upgrades von Türmen, Gebäuden, Truppen und Zaubern zwischen zwei Stufen                                          | verfügbar |
-| Wiki            | Steckbrief und alle Stufenwerte von Türmen, Gebäuden, Truppen, Zaubern und Schriftrollen zum schnellen Nachschlagen, mit Baukostenrechner | verfügbar |
+| Wiki            | Steckbrief und alle Stufenwerte von Türmen, Gebäuden, Truppen, Zaubern und Schriftrollen zum schnellen Nachschlagen, mit Baukostenrechner; dazu alle Runen mit ihren Werten je Stufe und Perlenkosten sowie die Ausrüstung des Helden (rund 450 Gegenstände mit Perks und Suche) und eigene Heldensets zum Farmen | verfügbar |
 | Simulator       | Karte des Eroberungsevents: Gelände abmalen, Wachtürme und Sonderfelder eintragen, Gebiete berechnen, Karte als Datei teilen              | in Arbeit |
 
 ### Simulator – Stand und Plan
@@ -101,15 +101,63 @@ herunterlädst:
 2. [Special:Export](https://royal-revolt-2.fandom.com/wiki/Special:Export) im Wiki öffnen und die Liste
    in das Feld „Add pages manually“ einfügen.
 3. „Include only the current revision“ angehakt lassen, „Include templates“ abwählen und exportieren.
+   Die Runen-Vorlagen („Template:DataRune …“) stehen schon in der Liste. Gegenstände und Perks
+   („Template:DataItem …“, „Template:PerkDetails …“) liest das Skript aus den Listen der
+   vorhandenen Export-Datei. Kommen im Wiki neue Gegenstände dazu, nach dem Import die Seitenliste
+   noch einmal erzeugen und erneut exportieren.
 4. Die heruntergeladene XML-Datei als `apps/web/data/wiki-export.xml` speichern.
 5. Importieren:
    ```bash
    npm run wiki:import --workspace=apps/web
    ```
    Das Skript zeigt pro Seite, wie viele Stufen es gefunden hat und welche Werte fehlen. Es schreibt
-   `apps/web/src/data/upgrades.json` (Rechner) und `apps/web/src/data/wiki.json` (Wiki).
+   `apps/web/src/data/upgrades.json` (Rechner), `apps/web/src/data/wiki.json` (Wiki),
+   `apps/web/src/data/runes.json` (Runen) und `apps/web/src/data/equipment.json` (Ausrüstung).
 
 Der Import braucht Node.js 22.18 oder neuer, weil er TypeScript direkt ausführt.
+
+## Heldensets eintragen
+
+Die Heldensets im Wiki stammen nicht aus dem Fandom-Wiki, sondern aus
+[`apps/web/src/data/hero-sets.json`](apps/web/src/data/hero-sets.json). Ein Set sieht so aus:
+
+```json
+{
+  "$schema": "./hero-sets.schema.json",
+  "sets": [
+    {
+      "name": "XP-Farm Midgame",
+      "purposes": ["xp", "medals"],
+      "description": "Kurz: wann und wie man das Set einsetzt.",
+      "items": {
+        "helmet": "Tourney Headgear",
+        "armor": "Tourney Plate",
+        "boots": "Pennant Chasers"
+      }
+    }
+  ]
+}
+```
+
+- **`name`**: Name des Sets. Er muss eindeutig sein.
+- **`purposes`**: Wofür das Set gedacht ist, einer oder mehrere Werte: `xp`, `gold`, `pearls` (Perlen),
+  `skulls` (Schädel), `medals` (Medaillen), `treasure` (Schätze).
+- **`description`**: Kurze Beschreibung. Sie ist optional und erscheint in beiden Sprachen so, wie sie
+  in der Datei steht.
+- **`items`**: Ein Gegenstand je Platz: `helmet`, `cape`, `armor`, `pauldrons`, `weapon`, `gauntlets`, `ring`,
+  `belt`, `boots`. Der Name muss so geschrieben sein wie unter Wiki › Ausrüstung. Die Groß- und
+  Kleinschreibung ist egal. Plätze ohne Angabe bleiben leer.
+
+Die Seite zeigt zu jedem Gegenstand automatisch Seltenheit, Perks und Set aus `equipment.json`.
+`npm test` prüft die Datei und nennt jeden Gegenstand, den es nicht gibt oder der auf dem falschen
+Platz steht. Das gilt auch für Namen, die mehrfach vorkommen; bei diesen gehört statt des Namens die
+genannte id in die Datei. Weil die Pipeline die Tests vor dem Deployment ausführt, kommt eine
+fehlerhafte Datei nicht auf die Live-Seite. Editoren wie VS Code schlagen über `hero-sets.schema.json`
+die erlaubten Felder und Werte vor.
+
+Solange die Datei leer ist, zeigt `npm run dev` zur Orientierung ein Beispiel aus
+`hero-sets.example.json`. Fehler in der Datei erscheinen dort direkt auf der Seite. Der Build für die
+Live-Seite enthält das Beispiel nicht.
 
 ## Texte und Übersetzungen
 
